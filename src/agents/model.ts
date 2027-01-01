@@ -26,7 +26,7 @@ export function describeModelError(error: unknown, env: Record<string, string | 
   const message = error instanceof Error ? error.message : String(error);
   const status = (error as { status?: number } | null)?.status;
   if (status === 401 || /api[_ ]key|authentication|x-api-key/i.test(message)) {
-    return 'Credencial do modelo ausente ou inválida. Defina ANTHROPIC_API_KEY ou rode "ant auth login".';
+    return 'Credencial do modelo ausente ou inválida. Defina ANTHROPIC_API_KEY no ambiente ou no arquivo .env.';
   }
   if (status === 404) return `Modelo não encontrado. Confira CRIVO_MODEL. (${message})`;
   if (env.ANTHROPIC_BASE_URL && /connection|fetch failed|ENOTFOUND|ECONNREFUSED/i.test(message)) {

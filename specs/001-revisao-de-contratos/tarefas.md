@@ -67,7 +67,7 @@ testes dela passando.
 - [x] T083 Script de rastreabilidade requisito → teste
 - [x] T084 Teste das dependências entre módulos
 - [x] T085 Revisão independente contra a especificação e refatoração
-- [ ] T086 Documentação: README, arquitetura, observabilidade, histórico de uso de IA
+- [x] T086 Documentação: README, arquitetura, observabilidade, histórico de uso de IA
 
 ## Ferramentas de IA do projeto (em paralelo)
 

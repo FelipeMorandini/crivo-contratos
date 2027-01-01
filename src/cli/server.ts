@@ -1,6 +1,7 @@
 /** Servidor do Crivo: API e interface. `npm run dev` */
 import { resolve } from 'node:path';
 import { buildApp } from '../api/app.js';
+import { describeModelError } from '../agents/model.js';
 import { SpecialistError } from '../agents/specialists.js';
 import { ConfigError, loadConfig, loadEnvFile } from '../config.js';
 import { loadManual, ManualError } from '../manual/parser.js';
@@ -58,6 +59,6 @@ async function main(): Promise<void> {
 
 main().catch((error: unknown) => {
   if (error instanceof ConfigError || error instanceof ManualError || error instanceof SpecialistError) console.error(error.message);
-  else console.error(error instanceof Error ? error.message : String(error));
+  else console.error(describeModelError(error));
   process.exit(1);
 });
