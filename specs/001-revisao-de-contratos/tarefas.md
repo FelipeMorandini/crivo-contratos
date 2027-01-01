@@ -38,16 +38,16 @@ testes dela passando.
 
 ## Fase 4 · Persistência, decisão e relatório (H3, H6)
 
-- [ ] T040 Esquema SQLite e repositórios
-- [ ] T041 Decisão por achado — RF-015
-- [ ] T042 `[T]` Relatório em Markdown — RF-016
+- [x] T040 Esquema SQLite e repositórios
+- [x] T041 Decisão por achado — RF-015
+- [x] T042 `[T]` Relatório em Markdown — RF-016
 
 ## Fase 5 · Observabilidade (H4)
 
-- [ ] T050 Rastro por execução via callbacks do LangChain, com custo — RF-018
-- [ ] T051 Métricas Prometheus — RF-022
-- [ ] T052 Logs estruturados sem texto de contrato — RF-023
-- [ ] T053 `/health` e `/ready` — RF-024
+- [x] T050 Rastro por execução via callbacks do LangChain, com custo — RF-018
+- [x] T051 Métricas Prometheus — RF-022
+- [x] T052 Logs estruturados sem texto de contrato — RF-023
+- [x] T053 `/health` e `/ready` — RF-024
 
 ## Fase 6 · Consulta ao manual (H5)
 
@@ -55,8 +55,8 @@ testes dela passando.
 
 ## Fase 7 · API e interface
 
-- [ ] T070 Rotas da API com validação de entrada
-- [ ] T071 Andamento em tempo real (SSE) — RF-017
+- [x] T070 Rotas da API com validação de entrada
+- [x] T071 Andamento em tempo real (SSE) — RF-017
 - [ ] T072 Interface: revisões, detalhe com achados e decisões, rastro, manual, consulta
 
 ## Fase 8 · Qualidade e entrega

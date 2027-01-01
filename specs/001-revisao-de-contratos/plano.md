@@ -174,8 +174,7 @@ havia 11; por isso a contagem deixou de ser pedida a ele.)
 
 | Tabela | Conteúdo |
 | --- | --- |
-| `contracts` | Nome, parte representada, texto, cláusulas (JSON) |
-| `reviews` | Contrato, estado (em andamento, concluída, parcial, falhou), resumo, falhas, totais de tokens e custo |
+| `reviews` | O contrato (nome, parte representada, texto, cláusulas em JSON), o estado (em andamento, concluída, parcial, falhou), resumo, falhas, totais de tokens e custo. Revisar de novo o mesmo contrato cria outra revisão |
 | `findings` | Revisão, especialista, tipo, cláusula, trecho, diretriz (código, título e texto copiados no momento), severidade, explicação, sugestão, decisão, nota |
 | `questions` | Pergunta, resposta, especialista, diretrizes citadas |
 | `trace_events` | Execução (revisão ou consulta), sequência, tipo, agente, duração, tokens, custo, detalhe (JSON) |
