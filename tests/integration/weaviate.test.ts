@@ -77,6 +77,14 @@ describe('índice de diretrizes no Weaviate', () => {
     assert.ok(onlyData.every((hit) => hit.guideline.area === 'dados'));
   });
 
+  it('RF-003: a busca é híbrida: acha por significado sem palavra em comum e por palavra-chave exata', async () => {
+    // "LGPD" não aparece em nenhuma diretriz: só a parte vetorial pode levar à área de dados.
+    const semantic = await index.search('LGPD', { limit: 3 });
+    assert.ok(semantic.length > 0 && semantic.every((hit) => hit.guideline.area === 'dados'), `veio ${semantic.map((hit) => hit.guideline.code).join(', ')}`);
+    // "gross-up" aparece em uma diretriz só: a parte de palavra-chave a põe em primeiro.
+    assert.equal((await index.search('gross-up', { limit: 1 }))[0]?.guideline.code, 'TB-02');
+  });
+
   it('RF-003: acha uma diretriz pelo código, e consulta vazia não devolve nada', async () => {
     assert.equal((await index.search('TB-05', { limit: 1 }))[0]?.guideline.code, 'TB-05');
     assert.deepEqual(await index.search('   '), []);

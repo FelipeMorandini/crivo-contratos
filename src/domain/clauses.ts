@@ -5,24 +5,32 @@ import type { Clause } from './types.js';
 
 const UNITS: Record<string, number> = { primeira: 1, segunda: 2, terceira: 3, quarta: 4, quinta: 5, sexta: 6, setima: 7, oitava: 8, nona: 9 };
 const TENS: Record<string, number> = { decima: 10, vigesima: 20, trigesima: 30, quadragesima: 40, quinquagesima: 50 };
+const ORDINAL = new RegExp(`^(unica|${[...Object.keys(UNITS), ...Object.keys(TENS)].join('|')})(?:\\s+(${Object.keys(UNITS).join('|')}))?(?![a-z])`);
 
 export const PREAMBLE = 'preâmbulo';
 
-/** "décima primeira" → 11. Devolve null se as palavras não formam um ordinal. */
-function ordinal(tokens: string[]): number | null {
-  const [first, second] = tokens;
-  if (first === undefined) return null;
-  if (first === 'unica') return 1;
-  if (first in UNITS) return UNITS[first] ?? null;
-  if (first in TENS) return (TENS[first] ?? 0) + (second !== undefined && second in UNITS ? (UNITS[second] ?? 0) : 0);
-  return null;
+/**
+ * O número no começo de um texto, escrito como "1", "1ª", "12." ou por extenso ("décima
+ * primeira"), e quantos caracteres ele ocupa. Devolve null se o texto não começa por um número.
+ */
+export function parseClauseNumber(text: string): { number: number; length: number } | null {
+  // NFC para que o texto sem acentos tenha o mesmo comprimento do original.
+  const rest = text.normalize('NFC');
+  const digits = /^(\d{1,3})(?!\d)\s*[ªº]?/.exec(rest);
+  if (digits) return { number: Number(digits[1]), length: digits[0].length };
+  const words = ORDINAL.exec(fold(rest));
+  if (!words) return null;
+  const [matched, first = '', second] = words;
+  if (first === 'unica') return { number: 1, length: matched.length };
+  const value = first in TENS ? (TENS[first] ?? 0) + (second ? (UNITS[second] ?? 0) : 0) : (UNITS[first] ?? 0);
+  // "primeira segunda" não é um ordinal composto: a segunda palavra só soma depois de uma dezena.
+  const length = first in TENS ? matched.length : first.length;
+  return { number: value, length };
 }
 
 /** Número de uma cláusula escrita como "1", "1ª", "12." ou por extenso. */
 export function clauseNumber(rest: string): number | null {
-  const digits = /^(\d{1,3})\s*[ªºa-z]?(?![\d])/i.exec(rest.trim());
-  if (digits) return Number(digits[1]);
-  return ordinal(fold(rest).split(/[^a-z]+/).filter(Boolean));
+  return parseClauseNumber(rest.trim())?.number ?? null;
 }
 
 /**

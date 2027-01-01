@@ -9,6 +9,8 @@ export interface GoldItem {
   clausula: string;
   tipo: 'desvio' | 'ausencia';
   nota: string;
+  /** Outras cláusulas em que o mesmo desvio pode ser apontado. */
+  clausulasAlternativas?: string[];
 }
 
 /** Achado que não foi plantado, mas que a leitura considerou pertinente. */
@@ -114,7 +116,7 @@ export interface Score {
 function matches(finding: Finding, item: GoldItem): boolean {
   if (finding.guideline !== item.diretriz) return false;
   // Um desvio plantado pode ser achado como ausência (a cláusula existe, mas não diz o que a diretriz exige), e vice-versa.
-  return item.tipo === 'ausencia' || finding.kind === 'ausencia' || finding.clause === item.clausula;
+  return item.tipo === 'ausencia' || finding.kind === 'ausencia' || finding.clause === item.clausula || (item.clausulasAlternativas ?? []).includes(finding.clause);
 }
 
 const list = (value: unknown): string[] => (Array.isArray(value) ? value.map(String) : []);

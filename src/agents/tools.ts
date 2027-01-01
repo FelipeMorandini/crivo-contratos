@@ -49,7 +49,7 @@ export function createSearchTool(search: GuidelineSearch, ledger: Pick<EvidenceL
     {
       name: TOOL.search,
       description:
-        'Busca diretrizes no manual do escritório, por significado e por palavras-chave. Devolve o código, o título e o texto de cada diretriz encontrada. Use quando as diretrizes que você já recebeu não tratam do assunto.',
+        'Busca diretrizes no manual do escritório, por significado e por palavras-chave. Devolve o código, o título e o texto de cada diretriz encontrada. Em uma revisão de contrato, a busca alcança só as diretrizes da sua área.',
       schema: z.object({
         consulta: z.string().describe('O assunto a procurar, com as palavras que o manual usaria. Exemplo: "multa por rescisão antecipada".'),
       }),
@@ -81,7 +81,7 @@ export function createRegisterTool(ledger: Pick<EvidenceLedger, 'submit'>) {
     {
       name: TOOL.register,
       description:
-        'Registra um ponto em que o contrato se afasta de uma diretriz do manual. A ferramenta confere o registro e responde REGISTRADO ou REPROVADO com o motivo. Um achado reprovado não conta: corrija e registre de novo.',
+        'Registra um ponto em que o contrato se afasta de uma diretriz do manual. A ferramenta confere o registro e responde REGISTRADO, REPROVADO com o motivo, ou JÁ REGISTRADO quando o par de cláusula e diretriz já existe. Um achado reprovado não conta.',
       schema: z.object({
         tipo: z.enum(FINDING_KINDS).describe('"desvio": uma cláusula do contrato contraria a diretriz. "ausencia": o contrato não tem a cláusula que uma diretriz obrigatória exige.'),
         clausula: z.string().describe('Número da cláusula, como aparece entre colchetes no contrato (por exemplo "8"). Deixe vazio em ausência.'),

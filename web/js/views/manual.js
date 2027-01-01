@@ -50,7 +50,8 @@ export async function manualView() {
         replace(indexFeedback);
         try {
           const report = await api.post('/api/manual/indexar');
-          status.textContent = `${report.indexed} diretrizes indexadas agora; ${report.removed} removida(s) por terem saído do manual. Recarregue a página para ver o texto atualizado.`;
+          const byArea = Object.entries(report.byArea).map(([name, total]) => `${name}: ${total}`).join(', ');
+          status.textContent = `${report.indexed} diretrizes indexadas agora (${byArea}); ${report.removed} removida(s) por terem saído do manual. Recarregue a página para ver o texto atualizado.`;
           window.dispatchEvent(new Event('crivo:indexed'));
         } catch (error) {
           const issues = (error.issues ?? []).map((issue) => h('li', {}, `${issue.file}${issue.guideline ? ` (${issue.guideline})` : ''}: ${issue.problem}`));

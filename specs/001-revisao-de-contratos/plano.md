@@ -139,8 +139,8 @@ Um arquivo por especialista em `especialistas/`, com identificador, nome, área,
 | --- | --- | --- | --- |
 | 1. Segmentação | Código | Texto → cláusulas numeradas | Contrato sem numeração: parágrafos |
 | 2. Triagem | Modelo, saída por esquema | Cláusulas e descrições dos especialistas → cláusulas por especialista | Tudo para todos (RF-007) |
-| 3. Recuperação inicial | Código + Weaviate | Cada cláusula atribuída → 3 diretrizes mais próximas da área | Segue sem diretrizes iniciais |
-| 4. Especialistas, em paralelo | Agente LangChain por especialista | Contrato, cláusulas marcadas, diretrizes → chamadas a `registrar_achado` | Revisão parcial (RF-013) |
+| 3. Recuperação inicial | Código + Weaviate | Cada cláusula atribuída → 3 diretrizes mais próximas da área, com o texto lido do manual carregado | O especialista falha: sem o manual ele não tem como trabalhar (RF-013) |
+| 4. Especialistas, em paralelo | Agente LangChain por especialista | Contrato, cláusulas marcadas, diretrizes → chamadas a `registrar_achado` | Revisão parcial; o que já foi conferido é mantido (RF-013) |
 | 5. Conferência | Código, dentro de `registrar_achado` | Achado proposto → aceito ou reprovado com motivo (RF-010) | Reprovado fica no rastro |
 | 6. Consolidação | Código | Achados aceitos → sem duplicados, ordenados, com severidade do manual (RF-011, RF-012) | |
 | 7. Resumo | Modelo | Achados consolidados → um parágrafo | Resumo montado por código |

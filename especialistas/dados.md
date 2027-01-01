@@ -12,6 +12,6 @@ Atenção especial a:
 - Dados tratados sem que o contrato use a palavra "dados pessoais". Cadastro de clientes, folha de pagamento, registros de acesso e informações de usuários são dados pessoais. Se o objeto do contrato envolve esse tipo de informação, as diretrizes obrigatórias se aplicam.
 - Permissões de uso disfarçadas. "Melhoria dos serviços", "fins estatísticos" e "aprimoramento da plataforma" são usos para finalidade própria da contratada.
 - Prazos vagos. "Prazo razoável", "assim que possível" e "sem demora injustificada" não são prazos.
-- Local de armazenamento. Menção a nuvem, data centers ou provedores sem indicar o país pode significar transferência internacional.
+- Local de armazenamento. A palavra "nuvem", sozinha, não prova transferência internacional. Registre quando o texto admitir servidores fora do Brasil ou deixar o local à escolha da contratada.
 
 Se o contrato não envolve tratamento de dados pessoais por uma parte em nome da outra, diga isso na resposta final e não registre ausências.

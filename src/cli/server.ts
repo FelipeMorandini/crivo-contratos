@@ -29,11 +29,15 @@ async function main(): Promise<void> {
   if (interrupted > 0) app.log.warn({ interrupted }, 'revisões interrompidas marcadas como falhas');
   if (process.env.ANTHROPIC_BASE_URL) app.log.warn({ baseUrl: process.env.ANTHROPIC_BASE_URL }, 'ANTHROPIC_BASE_URL está definida: as chamadas ao modelo vão para esse endereço');
 
-  // Primeira execução: o índice está vazio. Indexar aqui evita um passo manual antes de usar.
-  if ((await container.index.count()) === 0) {
-    app.log.info({}, 'índice vazio: indexando o manual (o primeiro uso baixa o modelo de vetores)');
+  // Índice vazio (primeira execução) ou com outra quantidade de diretrizes: indexa aqui, para não
+  // exigir um passo manual. Uma edição que não muda a quantidade não é percebida; nesse caso a
+  // busca pode usar o texto antigo até a próxima indexação, mas o que é entregue aos agentes e a
+  // severidade dos achados vêm sempre do manual carregado dos arquivos.
+  const indexed = await container.index.count();
+  if (indexed !== container.manual.guidelines.length) {
+    app.log.info({ indexed, manual: container.manual.guidelines.length }, 'índice diferente do manual: indexando (o primeiro uso baixa o modelo de vetores)');
     const report = await container.index.index(container.manual);
-    app.log.info({ indexed: report.indexed }, 'manual indexado');
+    app.log.info({ indexed: report.indexed, removed: report.removed }, 'manual indexado');
   } else {
     // Carrega o modelo de vetores em segundo plano, para a primeira revisão não esperar por ele.
     void container.embeddings.load().catch((error: unknown) => app.log.error({ err: error }, 'falha ao carregar o modelo de vetores'));

@@ -42,6 +42,7 @@ describe('definição dos especialistas', () => {
     const renamed = { ...file('a'), file: 'b.md' };
     assert.deepEqual(issuesOf([renamed]), ['b.md: o arquivo precisa se chamar a.md, como o "id"']);
     assert.deepEqual(issuesOf([]), ['nenhum especialista encontrado']);
+    assert.deepEqual(issuesOf([file('geral')]), ['geral.md: o id "geral" é reservado para o generalista das consultas']);
   });
 
   it('RF-021: um especialista novo é só um arquivo a mais', () => {

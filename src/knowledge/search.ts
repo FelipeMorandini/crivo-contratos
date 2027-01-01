@@ -27,3 +27,20 @@ export interface GuidelineIndex extends GuidelineSearch {
 }
 
 export const DEFAULT_LIMIT = 4;
+
+/**
+ * Busca cujo resultado é sempre a diretriz como está no manual carregado dos arquivos. O
+ * índice serve para achar; o texto, a severidade e a obrigatoriedade vêm do manual. Assim um
+ * índice desatualizado não muda a gravidade de um achado, e uma diretriz que saiu do manual
+ * não é entregue a ninguém, mesmo que ainda esteja indexada.
+ */
+export function anchoredToManual(search: GuidelineSearch, manual: Manual): GuidelineSearch {
+  const current = new Map(manual.guidelines.map((guideline) => [guideline.code, guideline]));
+  return {
+    search: async (query, options) =>
+      (await search.search(query, options)).flatMap((hit) => {
+        const guideline = current.get(hit.guideline.code);
+        return guideline ? [{ guideline, score: hit.score }] : [];
+      }),
+  };
+}

@@ -69,6 +69,34 @@ describe('conferência de achados', () => {
     assert.equal(reason(deviation({ guideline: 'lei 13.709' })), 'a diretriz lei 13.709 não foi entregue a você nesta revisão. Use buscar_no_manual e cite o código de uma diretriz que você recebeu.');
   });
 
+  it('RF-010: o trecho precisa casar em palavras inteiras: um pedaço de palavra pode inverter o sentido', () => {
+    const own = [{ number: '1', heading: '1.', text: '1. A responsabilidade da CONTRATADA é ilimitada ao valor do dano causado à CONTRATANTE.' }];
+    const verdict = verifyFinding(deviation({ clause: '1', excerpt: 'limitada ao valor do dano causado' }), own, delivered('CT-01'));
+    assert.deepEqual(verdict, { ok: false, reason: 'o trecho não está na cláusula 1, palavra por palavra. Copie o trecho exato do contrato, sem resumir nem corrigir.' });
+    assert.equal(verifyFinding(deviation({ clause: '1', excerpt: 'é ilimitada ao valor do dano causado' }), own, delivered('CT-01')).ok, true);
+  });
+
+  it('RF-010: uma omissão não pode esconder uma negação nem montar um trecho com palavras soltas', () => {
+    const own = [{ number: '1', heading: '1.', text: '1. A CONTRATADA não utilizará os dados pessoais para finalidade própria, de modo algum, a qualquer tempo, ainda que o contrato termine.' }];
+    const check = (excerpt: string) => {
+      const verdict = verifyFinding(deviation({ clause: '1', excerpt }), own, delivered('CT-01'));
+      return verdict.ok ? 'aceito' : verdict.reason;
+    };
+    assert.equal(check('A CONTRATADA [...] utilizará os dados pessoais para finalidade própria'), 'a omissão com [...] pulou só 5 caracteres do contrato. Copie esse pedaço inteiro em vez de omitir.');
+    assert.equal(check('utilizará os dados pessoais para finalidade própria'), 'o trecho começa logo depois de "não", o que muda o sentido. Inclua essa palavra no trecho.');
+    assert.equal(check('de [...] a [...] o contrato termine'), 'cada parte do trecho, entre as omissões, precisa ter ao menos duas palavras.');
+    assert.equal(check('A CONTRATADA não utilizará os dados pessoais [...] ainda que o contrato termine'), 'aceito', 'omissão longa, com a negação dentro do trecho');
+  });
+
+  it('RF-010: a explicação e a sugestão só podem citar diretrizes entregues', () => {
+    assert.equal(
+      reason(deviation({ explanation: 'O teto contraria a CT-01 e também a CT-09, sobre níveis de serviço.' })),
+      'a explicação ou a sugestão cita CT-09, que não foi entregue a você. Cite só diretrizes que você recebeu.',
+    );
+    assert.equal(reason(deviation({ suggestion: 'Adotar a redação da ct-07 e da CT 03.' })), 'aceito', 'códigos entregues, em qualquer grafia');
+    assert.equal(reason(deviation({ suggestion: 'Adotar a redação da CT 99.' })), 'a explicação ou a sugestão cita CT-99, que não foi entregue a você. Cite só diretrizes que você recebeu.');
+  });
+
   it('RF-009: achado sem explicação ou sem redação sugerida é reprovado', () => {
     assert.equal(reason(deviation({ explanation: '  ' })), 'falta a explicação: diga em que o contrato contraria a diretriz.');
     assert.equal(reason(deviation({ suggestion: '' })), 'falta a redação sugerida para a cláusula.');
@@ -79,7 +107,7 @@ describe('conferência de achados', () => {
     const verdict = verifyFinding({ ...absence, clause: '5', excerpt: 'texto que o modelo mandou por engano' }, clauses, delivered('CT-07'));
     assert.deepEqual(verdict.ok && [verdict.finding.kind, verdict.finding.clause, verdict.finding.excerpt], ['ausencia', '', ''], 'ausência não tem cláusula nem trecho (RF-009)');
 
-    assert.equal(reason({ ...absence, guideline: 'CT-03' }), 'a diretriz CT-03 não é obrigatória no manual. Ausência só vale para diretriz obrigatória; se há uma cláusula que a contraria, registre um desvio.');
+    assert.equal(reason({ ...absence, guideline: 'CT-03' }), 'a diretriz CT-03 não é obrigatória no manual, e ausência só vale para diretriz obrigatória. Não registre este ponto como desvio em outra cláusula: um desvio exige uma frase do contrato que contrarie a diretriz.');
     assert.match(reason({ ...absence, guideline: 'PD-01' }), /^a diretriz PD-01 não foi entregue/);
   });
 });
@@ -127,6 +155,8 @@ describe('consolidação', () => {
     assert.equal(fallbackSummary([]), 'A revisão não encontrou pontos de atenção em relação ao manual do escritório.');
     const allowed = findings.map((f) => f.guideline);
     assert.deepEqual(citedCodes('O teto [CT-01] e a multa (CT-03); ver também CT-01.'), ['CT-01', 'CT-03']);
+    assert.deepEqual(citedCodes('Ver ct-08 e CT 09, em até 30 dias, conforme a ISO-27001.'), ['CT-08', 'CT-09'], 'grafias que um modelo usa; números soltos não são códigos');
+    assert.equal(citesOnly('O foro (ct-08) é estrangeiro.', allowed), false);
     assert.equal(citesOnly('O teto [CT-01] está abaixo do manual.', allowed), true);
     assert.equal(citesOnly('O foro [CT-08] é estrangeiro.', allowed), false);
   });

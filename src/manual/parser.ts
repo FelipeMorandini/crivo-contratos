@@ -43,6 +43,11 @@ export function parseManualFile(file: string, content: string): { document: Manu
   }
   if (issues.length > 0) return { document: null, issues };
 
+  // "##CT-02" sem espaço não abre seção: sem este aviso a diretriz sumiria dentro da anterior.
+  for (const line of front.body.split(/\r?\n/)) {
+    if (/^##[^#\s]/.test(line)) issues.push({ file, problem: `a linha "${line.trim()}" precisa de um espaço depois de "##"` });
+  }
+
   const title = front.fields.titulo ?? '';
   const guidelines: Guideline[] = [];
   for (const section of splitSections(front.body)) {

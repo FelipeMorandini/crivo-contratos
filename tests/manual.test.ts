@@ -106,6 +106,11 @@ ${guideline('CT-01')}
     assert.deepEqual(clash, ['b.md CT-02: o prefixo "CT" já é da área "contratual"; cada área usa um prefixo próprio']);
   });
 
+  it('RF-001: título de diretriz sem espaço depois de "##" é erro, em vez de sumir dentro da diretriz anterior', () => {
+    const content = `${HEADER}${guideline('CT-01')}\n##CT-02 · Confidencialidade\n\n- Severidade: média\n- Obrigatória: sim\n\n${LONG}\n`;
+    assert.deepEqual(issuesOf([{ file: 'a.md', content }]), ['a.md: a linha "##CT-02 · Confidencialidade" precisa de um espaço depois de "##"']);
+  });
+
   it('RF-001: todos os problemas aparecem de uma vez, não só o primeiro', () => {
     const content = `${HEADER}\n## CT-01 · A\n\n- Obrigatória: não\n\n${LONG}\n\n## CT-02 · B\n\n- Severidade: alta\n- Obrigatória: talvez\n\n${LONG}\n`;
     assert.equal(issuesOf([{ file: 'a.md', content }]).length, 2);

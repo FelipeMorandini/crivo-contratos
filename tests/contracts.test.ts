@@ -53,6 +53,22 @@ describe('divisão do contrato em cláusulas', () => {
     assert.deepEqual(segmentContract(loose).map((c) => c.number), ['1', '2']);
   });
 
+  it('RF-005: um salto na numeração (cláusula retirada na negociação) não engole as cláusulas seguintes', () => {
+    const text = ['1. OBJETO', 'Serviços.', '2. PREÇO', 'R$ 10,00.', '4. PRAZO', 'Doze meses.', '5. FORO', 'Campinas.'].join('\n');
+    assert.deepEqual(segmentContract(text).map((c) => c.number), ['1', '2', '4', '5']);
+    assert.equal(segmentContract(text)[1]?.text, '2. PREÇO\nR$ 10,00.');
+  });
+
+  it('RF-005: uma frase que começa por "Cláusula 8 deste contrato" é texto, não o início de uma cláusula', () => {
+    const numeric = ['1. OBJETO', 'Serviços, observado o limite da', 'Cláusula 8 deste contrato.', '2. PREÇO', 'R$ 10,00.'].join('\n');
+    assert.deepEqual(segmentContract(numeric).map((c) => c.number), ['1', '2']);
+
+    const worded = ['CLÁUSULA PRIMEIRA – OBJETO', 'Serviços, nos termos da', 'Cláusula 1 deste contrato e da', 'cláusula segunda abaixo.', 'CLÁUSULA SEGUNDA DO PREÇO', 'R$ 10,00.'].join('\n');
+    const clauses = segmentContract(worded);
+    assert.deepEqual(clauses.map((c) => c.number), ['1', '2'], 'sem número repetido');
+    assert.equal(clauses[1]?.heading, 'CLÁUSULA SEGUNDA DO PREÇO', 'título em maiúsculas sem travessão também vale');
+  });
+
   it('RF-005: contrato sem cláusulas numeradas é dividido por parágrafos', () => {
     const text = 'As partes ajustam a prestação de serviços de limpeza.\n\nO preço é de R$ 5.000,00 por mês.\n\n\nO foro é o de Santos.';
     const clauses = segmentContract(text);
@@ -79,6 +95,12 @@ describe('entrada do contrato', () => {
     const bytes = new TextEncoder().encode('\uFEFFCLÁUSULA PRIMEIRA – OBJETO\r\nServiços.');
     assert.equal(await readContractText({ file: { name: 'Minuta.TXT', data: bytes } }, LIMITS), 'CLÁUSULA PRIMEIRA – OBJETO\nServiços.');
     assert.equal(await readContractText({ file: { name: 'minuta.md', data: bytes } }, LIMITS), 'CLÁUSULA PRIMEIRA – OBJETO\nServiços.');
+  });
+
+  it('RF-004: arquivo de texto fora de UTF-8 (Windows-1252) é lido sem corromper os acentos', async () => {
+    const latin1 = Uint8Array.from(Buffer.from('CLÁUSULA PRIMEIRA – OBJETO\nPrestação de serviços à CONTRATANTE.', 'latin1'));
+    latin1[latin1.indexOf(0x13)] = 0x96; // o travessão não existe em Latin-1; em Windows-1252 ele é o byte 0x96
+    assert.equal(await readContractText({ file: { name: 'minuta.txt', data: latin1 } }, LIMITS), 'CLÁUSULA PRIMEIRA – OBJETO\nPrestação de serviços à CONTRATANTE.');
   });
 
   it('RF-004: recusa contrato vazio, contrato grande demais e formato desconhecido, com mensagem clara', async () => {

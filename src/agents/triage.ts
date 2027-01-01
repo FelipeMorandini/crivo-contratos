@@ -13,7 +13,7 @@ export interface TriageResult {
 
 const TRIAGE_PROMPT = `Você distribui as cláusulas de um contrato entre os especialistas de um escritório de advocacia. Cada especialista revisará só as cláusulas que receber.
 
-Para cada cláusula, liste os especialistas cuja área ela toca. Uma cláusula pode ir a mais de um especialista, ou a nenhum (qualificação das partes, assinaturas, definições sem conteúdo).
+Para cada cláusula, liste os especialistas cuja área ela toca. Uma cláusula pode ir a mais de um especialista. Deixe sem especialista apenas a qualificação das partes e as assinaturas: uma definição que concede um direito, fixa um prazo ou um valor é cláusula como as outras.
 
 Na dúvida, inclua o especialista: mandar uma cláusula a mais custa pouco, e deixar de mandar faz o problema passar sem revisão.
 

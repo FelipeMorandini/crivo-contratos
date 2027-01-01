@@ -1,4 +1,4 @@
-import { PREAMBLE, clauseNumber } from '../domain/clauses.js';
+import { PREAMBLE, parseClauseNumber } from '../domain/clauses.js';
 import type { Clause } from '../domain/types.js';
 
 /** Tira a marcação de Markdown que às vezes envolve o título: "## ...", "**...**". */
@@ -11,10 +11,21 @@ function undecorate(line: string): string {
     .trim();
 }
 
-/** "CLÁUSULA PRIMEIRA – DO OBJETO", "Cláusula 2ª" */
+/**
+ * "CLÁUSULA PRIMEIRA – DO OBJETO", "Cláusula 2ª", "CLÁUSULA TERCEIRA DO PREÇO".
+ * Depois do número só pode vir o fim da linha, um separador ou um título em maiúsculas: uma
+ * frase como "Cláusula 8 deste contrato" é texto corrido, não o início de uma cláusula.
+ */
 function worded(line: string): number | null {
-  const match = /^cl[aá]usula\s+(.+)$/i.exec(undecorate(line));
-  return match ? clauseNumber(match[1] ?? '') : null;
+  const clean = undecorate(line).normalize('NFC');
+  const opening = /^cl[aá]usula\s+/i.exec(clean);
+  if (!opening) return null;
+  const rest = clean.slice(opening[0].length);
+  const parsed = parseClauseNumber(rest);
+  if (!parsed) return null;
+  const tail = rest.slice(parsed.length).trim();
+  const isHeading = tail === '' || /^[.:\u2013\u2014-]/.test(tail) || !/\p{Ll}/u.test(tail);
+  return isHeading ? parsed.number : null;
 }
 
 /** "1. OBJETO", "2 - PREÇO", "3) Prazo". Um subitem como "1.1." não é início de cláusula. */
@@ -25,26 +36,33 @@ function numbered(line: string): number | null {
   return match ? Number(match[1]) : null;
 }
 
+/** Quantos números a sequência pode pular sem deixar de ser a numeração das cláusulas. */
+const MAX_GAP = 2;
+
 interface Start {
   line: number;
   number: number;
 }
 
 function findStarts(lines: string[]): Start[] {
-  const byWord = lines.flatMap((line, index) => {
-    const number = worded(line);
-    return number === null ? [] : [{ line: index, number }];
-  });
   // Se o contrato usa "CLÁUSULA", só isso abre cláusula: listas numeradas dentro dela ficam no texto.
+  // O número precisa crescer: uma linha que repete um número já visto é remissão, não cláusula nova.
+  const byWord: Start[] = [];
+  lines.forEach((line, index) => {
+    const number = worded(line);
+    if (number !== null && number > (byWord.at(-1)?.number ?? 0)) byWord.push({ line: index, number });
+  });
   if (byWord.length > 0) return byWord;
 
-  // Sem "CLÁUSULA", vale a sequência 1, 2, 3...: um número fora dela é lista, valor ou prazo.
+  // Sem "CLÁUSULA", vale a sequência 1, 2, 3..., tolerando o salto de uma cláusula retirada na
+  // negociação. Um número mais distante do esperado é lista, valor ou prazo.
   const starts: Start[] = [];
   let expected = 1;
   lines.forEach((line, index) => {
-    if (numbered(line) === expected) {
-      starts.push({ line: index, number: expected });
-      expected += 1;
+    const number = numbered(line);
+    if (number !== null && number >= expected && number <= expected + MAX_GAP) {
+      starts.push({ line: index, number });
+      expected = number + 1;
     }
   });
   return starts.length >= 2 ? starts : [];

@@ -38,6 +38,18 @@ async function fromPdf(data: Uint8Array): Promise<string> {
 const EXTRACTORS: Record<string, (data: Uint8Array) => Promise<string>> = { '.docx': fromDocx, '.pdf': fromPdf };
 const PLAIN = new Set(['.txt', '.md']);
 
+/**
+ * Arquivo de texto salvo em Windows-1252, comum em minutas antigas, não é UTF-8 válido. Lido
+ * como UTF-8 ele perderia os acentos sem aviso, e nenhum trecho citado bateria com o contrato.
+ */
+function decodeText(data: Uint8Array): string {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(data);
+  } catch {
+    return new TextDecoder('windows-1252').decode(data);
+  }
+}
+
 function tidy(text: string): string {
   return text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').trim();
 }
@@ -56,7 +68,7 @@ export async function readContractText(input: ContractInput, limits: { maxChars:
       }
       if (text.length < MIN_EXTRACTED) throw new ContractError('sem_texto', NO_TEXT);
     } else if (PLAIN.has(extension)) {
-      text = tidy(new TextDecoder('utf-8').decode(input.file.data));
+      text = tidy(decodeText(input.file.data));
     } else {
       throw new ContractError('formato', `Formato "${extension || input.file.name}" não aceito. Envie .txt, .md, .docx ou .pdf.`);
     }

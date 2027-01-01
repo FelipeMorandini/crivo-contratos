@@ -17,6 +17,7 @@ function progressPanel(id, onDone) {
     return lines.get(key);
   };
   const source = new EventSource(`/api/revisoes/${id}/eventos`);
+  let retry = null;
   source.onmessage = (message) => {
     const update = JSON.parse(message.data);
     if (update.type === 'etapa') {
@@ -31,11 +32,17 @@ function progressPanel(id, onDone) {
       onDone();
     }
   };
+  // Se o fluxo cai com a revisão ainda rodando, espera antes de recarregar: sem a espera, a
+  // tela reabriria o fluxo em laço.
   source.onerror = () => {
     source.close();
-    onDone();
+    retry = setTimeout(onDone, 2000);
   };
-  return { node: h('section', { class: 'card' }, h('h2', {}, 'Revisão em andamento'), steps), close: () => source.close() };
+  const close = () => {
+    source.close();
+    clearTimeout(retry);
+  };
+  return { node: h('section', { class: 'card' }, h('h2', {}, 'Revisão em andamento'), steps), close };
 }
 
 function findingCard(reviewId, finding, focusClause, refreshCounts) {
@@ -172,6 +179,7 @@ export async function reviewView(id) {
       h('div', { class: 'chips' }, statusChip(review.status)),
     );
 
+    progress?.close();
     if (review.status === 'em_andamento') {
       progress = progressPanel(id, () => render().catch((error) => replace(root, errorBox(error))));
       return replace(root, header, progress.node);

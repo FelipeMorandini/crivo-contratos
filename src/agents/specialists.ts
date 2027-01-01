@@ -12,6 +12,8 @@ export class SpecialistError extends Error {
 
 const REQUIRED_FIELDS = ['id', 'nome', 'area', 'descricao'] as const;
 const IDENTIFIER = /^[a-z][a-z0-9_]*$/;
+/** Nome de quem responde às consultas quando nenhum especialista é escolhido. */
+const RESERVED_ID = 'geral';
 const MIN_DESCRIPTION = 30;
 const MIN_INSTRUCTIONS = 40;
 
@@ -30,6 +32,7 @@ function parseSpecialist(file: string, content: string): Specialist | string[] {
   const description = front.fields.descricao ?? '';
   const instructions = front.body.trim();
   if (!IDENTIFIER.test(id)) issues.push(`${file}: "id" precisa ser uma palavra em minúsculas, sem acento nem espaço`);
+  else if (id === RESERVED_ID) issues.push(`${file}: o id "${RESERVED_ID}" é reservado para o generalista das consultas`);
   else if (file !== `${id}.md`) issues.push(`${file}: o arquivo precisa se chamar ${id}.md, como o "id"`);
   if (!IDENTIFIER.test(area)) issues.push(`${file}: "area" precisa ser uma palavra em minúsculas, sem acento nem espaço`);
   if (description.length < MIN_DESCRIPTION) issues.push(`${file}: descrição com ${description.length} caracteres; o mínimo é ${MIN_DESCRIPTION} (a triagem decide por ela)`);

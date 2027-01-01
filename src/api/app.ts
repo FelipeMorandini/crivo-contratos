@@ -148,7 +148,7 @@ export async function buildApp(deps: AppDeps): Promise<CrivoApp> {
     if (!input.file && body.text !== undefined) input.text = body.text;
     const text = await readContractText(input, { maxChars: deps.maxContractChars });
     const name = body.name || input.file?.name || 'Contrato sem nome';
-    const id = reviews.start({ name, party: body.party, text });
+    const id = reviews.start({ name, party: body.party, text }, request.log);
     return reply.status(202).send({ id });
   });
 
@@ -204,9 +204,12 @@ export async function buildApp(deps: AppDeps): Promise<CrivoApp> {
   app.post('/api/consultas', async (request) => {
     const { question } = parse(questionBody, request.body);
     try {
-      return await reviews.ask(question);
+      return await reviews.ask(question, request.log);
     } catch (error) {
-      throw new HttpError(502, 'modelo_indisponivel', describeModelError(error));
+      // A causa mais comum é o modelo ou a busca fora do ar, mas pode ser outra: o log guarda qual foi.
+      const message = describeModelError(error);
+      request.log.error({ error: message }, 'consulta falhou');
+      throw new HttpError(502, 'consulta_falhou', message);
     }
   });
 

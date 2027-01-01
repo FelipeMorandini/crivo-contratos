@@ -18,12 +18,15 @@ export function messageText(message: BaseMessage | undefined): string {
     .trim();
 }
 
+/** O "<" que abre ou fecha uma das marcas usadas nos prompts, com ou sem espaços: "</contrato>", "< / contrato >", "<diretrizes_obrigatorias>". */
+const RESERVED_TAG = /<(?=\s*\/?\s*(?:contrato|diretrizes))/gi;
+
 /**
  * O contrato como é entregue a um modelo: cada cláusula com o número entre colchetes, tudo
  * entre marcas. Uma marca de fechamento escrita dentro do contrato é desfeita, para que o
  * texto de terceiros não consiga "sair" da área delimitada.
  */
 export function renderContract(clauses: Clause[]): string {
-  const body = clauses.map((clause) => `[cláusula ${clause.number}]\n${clause.text.replace(/<\/?contrato/gi, (tag) => tag.replace('<', '<\u200b'))}`).join('\n\n');
+  const body = clauses.map((clause) => `[cláusula ${clause.number}]\n${clause.text.replace(RESERVED_TAG, '<\u200b')}`).join('\n\n');
   return `<contrato>\n${body}\n</contrato>`;
 }

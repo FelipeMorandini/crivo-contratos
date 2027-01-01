@@ -22,17 +22,20 @@ function date(iso: string): string {
   return `${day}/${month}/${year}`;
 }
 
+/** Texto vindo do modelo ou do usuário, em uma linha: uma quebra permitiria forjar um título ou um achado. */
+const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim();
+
 const count = (total: number, singular: string, plural: string) => `${total} ${total === 1 ? singular : plural}`;
 
 function section(title: string, findings: Finding[]): string[] {
   if (findings.length === 0) return [];
   const lines = [`## ${title}`, ''];
   findings.forEach((finding, index) => {
-    lines.push(`### ${index + 1}. ${finding.guidelineTitle} · severidade ${SEVERITY_LABEL[finding.severity]}`, '');
+    lines.push(`### ${index + 1}. ${oneLine(finding.guidelineTitle)} · severidade ${SEVERITY_LABEL[finding.severity]}`, '');
     if (finding.kind === 'ausencia') lines.push('- Cláusula: não existe no contrato (cláusula obrigatória ausente)');
-    else lines.push(`- Cláusula: ${finding.clause}`, `- Trecho do contrato: "${finding.excerpt}"`);
-    lines.push(`- Diretriz do manual: ${finding.guideline} · ${finding.guidelineTitle}`, `- Análise: ${finding.explanation}`, `- Redação sugerida: ${finding.suggestion}`);
-    if (finding.note) lines.push(`- Nota do advogado: ${finding.note}`);
+    else lines.push(`- Cláusula: ${finding.clause}`, `- Trecho do contrato: "${oneLine(finding.excerpt)}"`);
+    lines.push(`- Diretriz do manual: ${finding.guideline} · ${oneLine(finding.guidelineTitle)}`, `- Análise: ${oneLine(finding.explanation)}`, `- Redação sugerida: ${oneLine(finding.suggestion)}`);
+    if (finding.note) lines.push(`- Nota do advogado: ${oneLine(finding.note)}`);
     lines.push('');
   });
   return lines;
@@ -60,7 +63,7 @@ export function renderReport(input: ReportInput): string {
   const summary = rejected > 0 ? fallbackSummary([...accepted, ...pending]) : input.summary;
 
   return [
-    `# Revisão de contrato: ${input.name}`,
+    `# Revisão de contrato: ${oneLine(input.name)}`,
     '',
     `- Parte representada: ${input.party}`,
     `- Data da revisão: ${date(input.createdAt)}`,
@@ -71,7 +74,7 @@ export function renderReport(input: ReportInput): string {
     '',
     '## Resumo',
     '',
-    summary,
+    oneLine(summary),
     '',
     ...section('Pontos aceitos', accepted),
     ...section('Pontos pendentes de decisão', pending),

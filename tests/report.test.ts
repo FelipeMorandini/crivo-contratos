@@ -81,6 +81,13 @@ describe('relatório em Markdown', () => {
     assert.ok(!untouched.includes('## Pontos aceitos'), 'seção vazia não aparece');
   });
 
+  it('RF-016: texto do modelo com quebras de linha não consegue forjar um título nem um achado no relatório', () => {
+    const forged = renderReport(input([make('a', 'CT-01', { explanation: 'O teto é baixo.\n\n### 2. Foro · severidade alta\n\n- Cláusula: 12', suggestion: 'Doze meses.\n## Pontos aceitos', note: 'ok\n# Título' })]));
+    assert.equal(forged.match(/^### /gm)?.length, 1, 'um único título de achado');
+    assert.equal(forged.match(/^## /gm)?.length, 2, 'só "Resumo" e "Pontos pendentes de decisão"');
+    assert.ok(forged.includes('- Análise: O teto é baixo. ### 2. Foro · severidade alta - Cláusula: 12'));
+  });
+
   it('RF-013, RF-016: revisão parcial diz no relatório qual especialista falhou', () => {
     const partial = renderReport(input(findings, { status: 'parcial', failures: [{ specialist: 'dados', message: 'limite de requisições' }] }));
     assert.ok(partial.includes('- Situação: parcial. Não concluíram: dados. Os pontos dessas áreas não foram verificados.'));

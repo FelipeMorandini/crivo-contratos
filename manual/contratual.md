@@ -19,6 +19,8 @@ de tecnologia. Documento fictício, escrito para demonstrar o Crivo.
 
 **Quando representamos a contratada.** Buscamos teto de doze meses e a exclusão de lucros cessantes e danos indiretos. Teto acima de vinte e quatro meses depende de aprovação do sócio.
 
+**Reclamações trabalhistas.** O reembolso de condenações trabalhistas segue a diretriz própria do manual de terceirização e fica fora do teto, qualquer que seja a parte representada. A cláusula que o exclui do teto está de acordo com esta diretriz.
+
 **Redação sugerida.** "A responsabilidade total de cada parte fica limitada ao valor pago nos doze meses anteriores ao evento, exceto nos casos de dolo, culpa grave, violação de confidencialidade, de proteção de dados pessoais ou de propriedade intelectual."
 
 ## CT-02 · Rescisão sem justa causa e aviso prévio

@@ -23,7 +23,9 @@ class MemoryIndex extends MemorySearch implements GuidelineIndex {
   }
   async index(source: Manual): Promise<IndexReport> {
     this.indexed = source.guidelines.length;
-    return { indexed: source.guidelines.length, removed: 0, byArea: { contratual: 10 } };
+    const byArea: Record<string, number> = {};
+    for (const item of source.guidelines) byArea[item.area] = (byArea[item.area] ?? 0) + 1;
+    return { indexed: source.guidelines.length, removed: 0, byArea };
   }
   async count(): Promise<number> {
     return this.indexed;
@@ -253,6 +255,7 @@ describe('API: manual, especialistas e consultas', () => {
     const { app } = await setup();
     const indexed = await app.inject({ method: 'POST', url: '/api/manual/indexar' });
     assert.deepEqual([indexed.statusCode, indexed.json().indexed], [200, manual.guidelines.length]);
+    assert.deepEqual(indexed.json().byArea, { contratual: 10, dados: 7, trabalhista: 6, tributaria: 6 }, 'quantas diretrizes por área (H1)');
     const listed = await get(app, '/api/manual');
     assert.equal(listed.body.documents.length, 4);
     assert.equal(listed.body.indexed, manual.guidelines.length);
@@ -296,6 +299,13 @@ describe('API: manual, especialistas e consultas', () => {
     const outside = await setup({ script: (request) => (caller(request) === 'consulta' ? 'O escritório cobra R$ 900 por hora.' : defaultScript(request)) });
     const refused = await outside.app.inject({ method: 'POST', url: '/api/consultas', payload: { question: 'Quanto custa a hora de um sócio?' } });
     assert.deepEqual([refused.json().answer, refused.json().grounded], ['O manual do escritório não trata desse assunto.', false]);
+
+    const down = await setup({ script: (request) => (caller(request) === 'consulta' ? new Error('limite de requisições') : defaultScript(request)) });
+    const failed = await down.app.inject({ method: 'POST', url: '/api/consultas', payload: { question: 'Qual o teto de responsabilidade?' } });
+    assert.deepEqual([failed.statusCode, failed.json().error.code, failed.json().error.message], [502, 'consulta_falhou', 'limite de requisições']);
+    const logged = down.logs.map((line) => JSON.parse(line) as Record<string, unknown>).find((entry) => entry.msg === 'consulta falhou');
+    assert.ok(logged?.reqId && logged.level === 50, 'a falha fica no log, com o identificador da requisição');
+    assert.ok(!down.logs.join('').includes('Qual o teto'), 'sem o texto da pergunta');
 
     const history = await get(app, '/api/consultas');
     assert.deepEqual(history.body.questions.map((item: { question: string }) => item.question), ['Qual o teto de responsabilidade?']);
@@ -361,6 +371,7 @@ describe('API: operação', () => {
     assert.deepEqual([finished?.reviewId, finished?.status, finished?.findings, finished?.failures], ['id-1', 'parcial', 2, ['dados']]);
     assert.ok(typeof finished?.costUsd === 'number' && typeof finished.durationMs === 'number');
     assert.ok(entries.some((entry) => entry.msg === 'achado decidido' && entry.reviewId === 'id-1' && entry.decision === 'aceito'));
+    assert.ok(started?.reqId && started.reqId === finished?.reqId && started.reqId === created.headers['x-request-id'], 'os logs da revisão levam o identificador da requisição que a criou');
 
     const requestLogs = entries.filter((entry) => entry.reqId);
     assert.ok(requestLogs.length >= 6, 'toda requisição é registrada com identificador');

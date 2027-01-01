@@ -147,7 +147,7 @@ export function caller(request: ScriptRequest): 'triagem' | 'resumo' | 'roteador
   if (request.system.startsWith('Você encaminha perguntas')) return 'roteador';
   if (request.system.startsWith('Você responde a perguntas')) return 'consulta';
   const area = /# Sua área: (.+)/.exec(request.system)?.[1] ?? '';
-  return specialists.find((specialist) => specialist.name === area)?.id ?? 'desconhecido';
+  return specialists.find((specialist) => specialist.name === area)?.id ?? (area === 'Especialista societário' ? 'societario' : 'desconhecido');
 }
 
 export const finding = (args: { tipo?: string; clausula?: string; trecho?: string; diretriz: string; explicacao?: string; sugestao?: string }): ToolCallSpec => ({

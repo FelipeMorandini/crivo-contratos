@@ -43,6 +43,16 @@ export function consolidate(accepted: AcceptedFinding[], guidelines: ReadonlyMap
   return findings.sort((a, b) => rank(a.severity) - rank(b.severity) || place(a) - place(b) || a.guideline.localeCompare(b.guideline));
 }
 
+/**
+ * O que o resumo precisa dizer antes de qualquer outra coisa quando a revisão não cobriu tudo.
+ * Sem isso, uma revisão em que ninguém terminou diria "nenhum ponto de atenção".
+ */
+export function completionNote(status: 'concluida' | 'parcial' | 'falhou', failed: string[]): string {
+  if (status === 'falhou') return 'A revisão não foi concluída: nenhum especialista terminou, e nada foi verificado.';
+  if (status === 'parcial') return `Revisão parcial: não concluíram ${failed.join(', ')}, e os pontos dessas áreas não foram verificados.`;
+  return '';
+}
+
 /** Resumo montado por código, usado quando o resumo do modelo falha ou cita o que não foi conferido. */
 export function fallbackSummary(findings: Finding[]): string {
   if (findings.length === 0) return 'A revisão não encontrou pontos de atenção em relação ao manual do escritório.';

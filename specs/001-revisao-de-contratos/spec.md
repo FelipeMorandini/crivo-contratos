@@ -123,9 +123,12 @@ Como advogado, envio o `.docx` ou o `.pdf` que recebi, sem copiar e colar.
 ### Contrato
 
 - **RF-004** O sistema aceita o contrato como texto colado ou como arquivo `.txt` ou `.md`.
-  Recusa contrato vazio e contrato acima do limite de tamanho, com mensagem clara.
+  Recusa contrato vazio e contrato acima do limite de tamanho, com mensagem clara. Um arquivo
+  de texto que não esteja em UTF-8 é lido como Windows-1252, sem perder os acentos.
 - **RF-005** O sistema divide o contrato em cláusulas, preservando o texto literal e a
-  numeração original. Um contrato sem cláusulas numeradas é dividido por parágrafos.
+  numeração original. Um contrato sem cláusulas numeradas é dividido por parágrafos. Um salto
+  de até duas posições na numeração é tolerado, e uma linha só abre cláusula se tiver forma de
+  título: uma frase do texto que comece por "Cláusula 8 deste contrato" não abre.
 - **RF-006** O sistema aceita arquivos `.docx` e `.pdf` e extrai o texto. Arquivo sem texto
   extraível é recusado com mensagem clara.
 
@@ -144,15 +147,21 @@ Como advogado, envio o `.docx` ou o `.pdf` que recebi, sem copiar e colar.
   existir literalmente na cláusula indicada (ignorando diferenças de espaços, quebras de linha
   e tipo de aspas) e se a diretriz citada tiver sido entregue àquele especialista naquela
   revisão (na recuperação inicial, na lista de obrigatórias ou em uma busca). O trecho pode
-  omitir partes com `[...]`; cada parte precisa existir na cláusula, na ordem. Uma ausência só
+  omitir partes com `[...]`; cada parte precisa existir na cláusula, na ordem. O trecho casa
+  em palavras inteiras, cada parte tem ao menos duas palavras, uma omissão pula ao menos vinte
+  caracteres e o trecho não começa logo depois de uma negação. A explicação e a sugestão só
+  podem citar códigos de diretrizes entregues. Uma ausência só
   é aceita se a diretriz citada tiver sido entregue e for marcada como obrigatória no manual.
   Achado reprovado é descartado e registrado com o motivo. O especialista é avisado da
   reprovação e pode registrar de novo; a nova tentativa passa pela mesma conferência.
-- **RF-011** A severidade de um achado é a da diretriz citada. O modelo não a define.
+- **RF-011** A severidade de um achado é a da diretriz citada. O modelo não a define. A
+  diretriz é lida do manual carregado dos arquivos; o banco vetorial só serve para localizá-la.
 - **RF-012** O sistema consolida os achados: elimina duplicados (mesma cláusula e mesma
   diretriz), ordena por severidade e produz um resumo que só menciona achados conferidos.
+  Quando a revisão é parcial ou falha, o resumo começa dizendo isso.
 - **RF-013** A falha de um especialista não interrompe a revisão. A revisão termina como
-  parcial e informa qual especialista falhou.
+  parcial e informa qual especialista falhou. O que ele registrou e foi conferido antes de
+  falhar é mantido.
 - **RF-014** A revisão registra a parte que o escritório representa (contratante ou
   contratada), e os especialistas recebem essa informação.
 - **RF-025** O texto do contrato é tratado como dado. Uma instrução escrita dentro do contrato
@@ -241,5 +250,10 @@ Medidos em contratos de exemplo com desvios plantados e gabarito, com o modelo r
 | Data | Alteração | Motivo |
 | --- | --- | --- |
 | 31/12/2026 | RF-008: o especialista recebe o contrato inteiro e uma recuperação inicial por cláusula, além da ferramenta de busca | Pesquisa do plano: o contrato cabe no contexto por fração de centavo, e a recuperação inicial não depende de o modelo decidir buscar |
+| 01/01/2027 | RF-005: salto na numeração e forma de título | Revisão independente (agente `revisor-de-spec`): um contrato com a cláusula 3 retirada perdia as cláusulas seguintes, e uma frase iniciada por "Cláusula 8" virava cláusula |
+| 01/01/2027 | RF-010: palavras inteiras, recorte que esconde negação, códigos no texto livre | Revisão independente e auditoria de prompts: "limitada" casava dentro de "ilimitada", e `[...]` podia pular um "não" |
+| 01/01/2027 | RF-011: o manual carregado é a fonte, não o índice | Revisão independente: um índice desatualizado definia a severidade do achado |
+| 01/01/2027 | RF-012 e RF-013: resumo de revisão parcial ou falha; achados mantidos quando o especialista falha | Revisão independente: a revisão em que todos falhavam dizia "nenhum ponto de atenção" |
+| 01/01/2027 | RF-004: arquivo de texto em Windows-1252 | Revisão independente: os acentos eram corrompidos sem aviso |
 | 31/12/2026 | RF-025 e CS-6: o contrato é dado, não instrução | Apontado ao escrever o agente `auditor-de-prompts`: o contrato vem da outra parte e pode conter texto dirigido ao modelo |
 | 31/12/2026 | RF-010: diretriz "entregue" em vez de "devolvida por busca"; trecho com `[...]`; nova tentativa após reprovação | Consequência do RF-008, e o registro de achados passou a ser uma ferramenta que responde ao especialista |
