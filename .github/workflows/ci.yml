@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      # Testes de unidade: sem rede, sem Weaviate e sem credencial (RNF-01).
+      - run: npm test
+      # Todo requisito funcional precisa de um teste que o cite.
+      - run: npm run rastreabilidade
+      - run: npm run build

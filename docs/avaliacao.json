@@ -1,5 +1,5 @@
 {
-  "ranAt": "2027-01-01T02:59:58.732Z",
+  "ranAt": "2027-01-01T03:09:22.725Z",
   "model": "claude-haiku-5-5",
   "contracts": [
     {
@@ -78,9 +78,9 @@
           "specialist": "dados",
           "kind": "desvio",
           "clause": "7",
-          "excerpt": "a CONTRATADA informará a CONTRATANTE em prazo razoável.",
+          "excerpt": "7.2. Em caso de incidente de segurança envolvendo os dados dos clientes da CONTRATANTE, a CONTRATADA informará a CONTRATANTE em prazo razoável.",
           "guideline": "PD-02",
-          "explanation": "O contrato prevê comunicação de incidente com dados de clientes \"em prazo razoável\", que é prazo indefinido; a diretriz exige comunicação em até 48 horas da ciência, com descrição do ocorrido, dos dados afetados e das medidas tomadas.",
+          "explanation": "A cláusula fixa prazo indefinido (\"prazo razoável\") para comunicar incidentes de segurança com dados pessoais, enquanto a diretriz exige comunicação em até 48 horas da ciência, com descrição do ocorrido, dos dados afetados e das medidas tomadas.",
           "suggestion": "\"A CONTRATADA comunicará à CONTRATANTE, em até quarenta e oito horas da ciência, qualquer incidente de segurança envolvendo dados pessoais, informando a natureza do incidente, os dados afetados e as medidas adotadas.\"",
           "severity": "alta",
           "guidelineTitle": "Comunicação de incidentes de segurança",
@@ -93,9 +93,9 @@
           "specialist": "dados",
           "kind": "desvio",
           "clause": "7",
-          "excerpt": "Os dados poderão ser armazenados em servidores localizados em qualquer país, a critério da CONTRATADA.",
+          "excerpt": "7.3. Os dados poderão ser armazenados em servidores localizados em qualquer país, a critério da CONTRATADA.",
           "guideline": "PD-04",
-          "explanation": "O contrato permite armazenar os dados em servidores de qualquer país, a critério exclusivo da CONTRATADA, sem indicar países; a diretriz exige autorização prévia e por escrito da CONTRATANTE e a indicação dos países de destino.",
+          "explanation": "O contrato permite armazenar os dados em servidores de qualquer país, a critério da CONTRATADA, sem autorização prévia da CONTRATANTE e sem indicação de países de destino, o que a diretriz considera não aceitável.",
           "suggestion": "\"A CONTRATADA não transferirá dados pessoais para fora do território brasileiro sem autorização prévia e por escrito da CONTRATANTE, que indicará os países de destino admitidos.\"",
           "severity": "alta",
           "guidelineTitle": "Transferência internacional de dados",
@@ -108,9 +108,9 @@
           "specialist": "dados",
           "kind": "desvio",
           "clause": "7",
-          "excerpt": "A CONTRATADA poderá utilizar os dados inseridos na plataforma, de forma anonimizada, para aprimorar seus produtos e treinar seus modelos.",
+          "excerpt": "7.4. A CONTRATADA poderá utilizar os dados inseridos na plataforma, de forma anonimizada, para aprimorar seus produtos e treinar seus modelos.",
           "guideline": "PD-06",
-          "explanation": "O contrato autoriza a CONTRATADA a usar os dados, mesmo anonimizados, para aprimorar produtos e treinar modelos; a diretriz proíbe esse uso para finalidade própria sem autorização expressa e específica do controlador.",
+          "explanation": "A cláusula autoriza a CONTRATADA a usar os dados para aprimorar produtos e treinar modelos, ainda que anonimizados, uso para finalidade própria que a diretriz veda sem autorização expressa e específica do controlador.",
           "suggestion": "\"A CONTRATADA não utilizará os dados pessoais para finalidade diversa da execução deste contrato, inclusive para treinamento de modelos ou aprimoramento de produtos, ainda que de forma anonimizada.\"",
           "severity": "alta",
           "guidelineTitle": "Uso dos dados para finalidade própria",
@@ -123,13 +123,13 @@
           "specialist": "contratual",
           "kind": "desvio",
           "clause": "8",
-          "excerpt": "fica limitada ao valor pago pela CONTRATANTE nos 3 (três) meses anteriores ao evento.",
+          "excerpt": "A responsabilidade total da CONTRATADA, por qualquer causa, inclusive violação de confidencialidade e de dados pessoais, fica limitada ao valor pago pela CONTRATANTE nos 3 (três) meses anteriores ao evento.",
           "guideline": "CT-01",
-          "explanation": "O teto corresponde ao valor pago nos 3 meses anteriores ao evento (R$ 54.000,00 com a mensalidade de R$ 18.000,00), enquanto a diretriz exige no mínimo 12 meses do valor pago no contrato.",
-          "suggestion": "A responsabilidade total de cada parte fica limitada ao valor pago nos doze meses anteriores ao evento, exceto nos casos de dolo, culpa grave, violação de confidencialidade, de proteção de dados pessoais ou de propriedade intelectual.",
+          "explanation": "O teto é de 3 meses do valor pago, e ainda alcança violação de confidencialidade e de dados pessoais, que a diretriz quer fora do teto. A diretriz exige teto de pelo menos 12 meses do valor pago, com dolo, culpa grave, confidencialidade, dados pessoais e propriedade intelectual fora do teto.",
+          "suggestion": "\"A responsabilidade total de cada parte fica limitada ao valor pago nos doze meses anteriores ao evento, exceto nos casos de dolo, culpa grave, violação de confidencialidade, de proteção de dados pessoais ou de propriedade intelectual.\"",
           "severity": "alta",
           "guidelineTitle": "Limitação de responsabilidade",
-          "guidelineText": "**Posição.** O teto de indenização, também chamado de limite de responsabilidade ou cap, deve corresponder a pelo menos doze meses do valor pago no contrato.\n\n**Quando representamos a contratante.** Não aceitamos teto inferior a doze meses do valor do contrato. Não aceitamos que o teto alcance danos causados por dolo ou culpa grave, violação de confidencialidade, violação de proteção de dados pessoais ou infração de propriedade intelectual: essas hipóteses ficam fora do teto. Não aceitamos exclusão total de responsabilidade da contratada.\n\n**Quando representamos a contratada.** Buscamos teto de doze meses e a exclusão de lucros cessantes e danos indiretos. Teto acima de vinte e quatro meses depende de aprovação do sócio.\n\n**Redação sugerida.** \"A responsabilidade total de cada parte fica limitada ao valor pago nos doze meses anteriores ao evento, exceto nos casos de dolo, culpa grave, violação de confidencialidade, de proteção de dados pessoais ou de propriedade intelectual.\"",
+          "guidelineText": "**Posição.** O teto de indenização, também chamado de limite de responsabilidade ou cap, deve corresponder a pelo menos doze meses do valor pago no contrato.\n\n**Quando representamos a contratante.** Não aceitamos teto inferior a doze meses do valor do contrato. Não aceitamos que o teto alcance danos causados por dolo ou culpa grave, violação de confidencialidade, violação de proteção de dados pessoais ou infração de propriedade intelectual: essas hipóteses ficam fora do teto. Não aceitamos exclusão total de responsabilidade da contratada.\n\n**Quando representamos a contratada.** Buscamos teto de doze meses e a exclusão de lucros cessantes e danos indiretos. Teto acima de vinte e quatro meses depende de aprovação do sócio.\n\n**Reclamações trabalhistas.** O reembolso de condenações trabalhistas segue a diretriz própria do manual de terceirização e fica fora do teto, qualquer que seja a parte representada. A cláusula que o exclui do teto está de acordo com esta diretriz.\n\n**Redação sugerida.** \"A responsabilidade total de cada parte fica limitada ao valor pago nos doze meses anteriores ao evento, exceto nos casos de dolo, culpa grave, violação de confidencialidade, de proteção de dados pessoais ou de propriedade intelectual.\"",
           "decision": "pendente",
           "note": ""
         },
@@ -140,7 +140,7 @@
           "clause": "",
           "excerpt": "",
           "guideline": "PD-01",
-          "explanation": "O contrato trata dados de clientes da CONTRATANTE, mas a cláusula 7.1 apenas diz que \"as partes cumprirão a legislação de proteção de dados aplicável\", sem definir controlador e operador nem que o operador trata os dados conforme instruções documentadas do controlador.",
+          "explanation": "O contrato trata dados pessoais de clientes da CONTRATANTE na plataforma da CONTRATADA, mas não define quem é controlador e quem é operador; a cláusula 7.1 apenas diz que as partes cumprirão a legislação aplicável, o que a diretriz considera insuficiente, e não há instrução documentada do controlador.",
           "suggestion": "\"Para os fins deste contrato, a CONTRATANTE é a controladora e a CONTRATADA é a operadora dos dados pessoais. A CONTRATADA tratará os dados exclusivamente conforme as instruções documentadas da CONTRATANTE.\"",
           "severity": "alta",
           "guidelineTitle": "Papéis das partes no tratamento de dados",
@@ -155,8 +155,8 @@
           "clause": "3",
           "excerpt": "Os valores serão reajustados a cada 6 (seis) meses pelo índice que a CONTRATADA indicar, acrescido de 5% (cinco por cento).",
           "guideline": "CT-05",
-          "explanation": "O contrato prevê reajuste a cada 6 meses, por índice escolhido unilateralmente pela CONTRATADA, somado a 5% adicionais. A diretriz exige reajuste anual pelo IPCA, sem percentual adicional e sem índice escolhido por uma das partes.",
-          "suggestion": "Os valores serão reajustados a cada doze meses, contados da assinatura, pela variação positiva do IPCA no período.",
+          "explanation": "O contrato prevê reajuste a cada 6 meses, por índice escolhido unilateralmente pela CONTRATADA, somado de 5% adicionais. A diretriz exige reajuste anual pelo IPCA, sem índice escolhido por uma das partes e sem percentual adicional.",
+          "suggestion": "\"Os valores serão reajustados a cada doze meses, contados da assinatura, pela variação positiva do IPCA no período.\"",
           "severity": "media",
           "guidelineTitle": "Reajuste de preço",
           "guidelineText": "**Posição.** O reajuste de preço é anual e segue o IPCA. A correção monetária não pode depender da vontade de uma das partes.\n\n**Não aceitável.** Reajuste em periodicidade inferior a doze meses. Reajuste por índice escolhido pela contratada ou \"a critério\" de uma parte. Reajuste por percentual fixo acima da variação do IPCA. Soma de índice com percentual adicional.\n\n**Aceitável.** IGP-M no lugar do IPCA, desde que anual e sem percentual adicional.\n\n**Redação sugerida.** \"Os valores serão reajustados a cada doze meses, contados da assinatura, pela variação positiva do IPCA no período.\"",
@@ -170,7 +170,7 @@
           "clause": "4",
           "excerpt": "O atraso no pagamento sujeitará a CONTRATANTE a multa de 10% (dez por cento) e juros de 3% (três por cento) ao mês sobre o valor em atraso.",
           "guideline": "TB-05",
-          "explanation": "O contrato prevê multa de 10% e juros de 3% ao mês sobre o valor em atraso; a diretriz limita a multa moratória a 2% e os juros a 1% ao mês, com correção monetária pelo IPCA.",
+          "explanation": "O contrato prevê multa moratória de 10% e juros de 3% ao mês sobre o valor em atraso; a diretriz limita a multa a 2% e os juros a 1% ao mês, com correção monetária pelo IPCA.",
           "suggestion": "\"O atraso no pagamento sujeita a parte inadimplente a multa de dois por cento, juros de um por cento ao mês e correção monetária pelo IPCA, calculados sobre o valor em atraso.\"",
           "severity": "media",
           "guidelineTitle": "Encargos por atraso no pagamento",
@@ -185,8 +185,8 @@
           "clause": "6",
           "excerpt": "A CONTRATADA envidará seus melhores esforços para manter a plataforma disponível, sem garantia de disponibilidade mínima e sem direito da CONTRATANTE a créditos ou descontos por indisponibilidade.",
           "guideline": "CT-09",
-          "explanation": "O contrato adota apenas \"melhores esforços\", sem meta de disponibilidade e sem crédito por indisponibilidade. A diretriz exige meta mensurável (mínimo de 99,5% mensal) e consequência pelo descumprimento, com crédito de desconto.",
-          "suggestion": "A CONTRATADA garante disponibilidade mensal de 99,5%. Abaixo da meta, a CONTRATANTE terá direito a crédito de cinco por cento da mensalidade para cada meio ponto percentual, limitado a vinte por cento.",
+          "explanation": "O contrato adota somente \"melhores esforços\", sem meta mensurável de disponibilidade e sem crédito pelo descumprimento. A diretriz exige garantia mensal de 99,5% e crédito de 5% da mensalidade por meio ponto percentual abaixo da meta, e não aceita compromisso de melhores esforços sem meta.",
+          "suggestion": "\"A CONTRATADA garante disponibilidade mensal de 99,5%. Abaixo da meta, a CONTRATANTE terá direito a crédito de cinco por cento da mensalidade para cada meio ponto percentual, limitado a vinte por cento.\"",
           "severity": "media",
           "guidelineTitle": "Níveis de serviço e penalidades",
           "guidelineText": "**Posição.** Em serviços contínuos e software como serviço, o acordo de nível de serviço, ou SLA, precisa de uma meta mensurável de disponibilidade e de consequência pelo descumprimento.\n\n**Quando representamos a contratante.** Não aceitamos disponibilidade mensal inferior a 99,5%. Não aceitamos compromisso de \"melhores esforços\" sem meta. Não aceitamos SLA sem crédito ou desconto pelo descumprimento, nem crédito limitado a menos de dez por cento da mensalidade.\n\n**Quando representamos a contratada.** Aceitamos meta de 99,5% com janelas de manutenção programada fora da conta e créditos limitados a vinte por cento da mensalidade.\n\n**Redação sugerida.** \"A CONTRATADA garante disponibilidade mensal de 99,5%. Abaixo da meta, a CONTRATANTE terá direito a crédito de cinco por cento da mensalidade para cada meio ponto percentual, limitado a vinte por cento.\"",
@@ -200,8 +200,8 @@
           "clause": "9",
           "excerpt": "Se a CONTRATANTE rescindir este contrato antes do fim da vigência, pagará à CONTRATADA todas as mensalidades vincendas até o término do prazo contratado.",
           "guideline": "CT-03",
-          "explanation": "A CONTRATANTE deve, em caso de rescisão antecipada, todas as mensalidades a vencer até o fim do prazo, o que equivale à totalidade das parcelas remanescentes e é devido por uma só parte. A diretriz limita a multa a três mensalidades e a vinte por cento do saldo remanescente, o que for menor.",
-          "suggestion": "A parte que der causa à rescisão antecipada pagará multa equivalente a três mensalidades, limitada a vinte por cento do saldo remanescente.",
+          "explanation": "A CONTRATANTE que rescindir antecipadamente deve pagar todas as mensalidades a vencer, o que equivale à totalidade das parcelas restantes, e a obrigação recai só sobre ela. A diretriz limita a multa a três mensalidades e a 20% do saldo remanescente, o que for menor. A cláusula também conflita com o 9.1, que permite resilir sem ônus.",
+          "suggestion": "\"A parte que der causa à rescisão antecipada pagará multa equivalente a três mensalidades, limitada a vinte por cento do saldo remanescente.\"",
           "severity": "media",
           "guidelineTitle": "Multa por rescisão antecipada",
           "guidelineText": "**Posição.** A multa por rescisão antecipada, ou cláusula penal por encerramento antes do prazo, não pode passar de três mensalidades nem de vinte por cento do saldo remanescente do contrato, o que for menor.\n\n**Não aceitável.** Multa equivalente à totalidade das parcelas a vencer. Multa acima de três mensalidades. Multa devida por uma só das partes.\n\n**Quando representamos a contratada.** Em contratos com investimento inicial relevante, aceitamos propor multa de até três mensalidades; acima disso, só com aprovação do sócio.\n\n**Redação sugerida.** \"A parte que der causa à rescisão antecipada pagará multa equivalente a três mensalidades, limitada a vinte por cento do saldo remanescente.\"",
@@ -215,8 +215,8 @@
           "clause": "",
           "excerpt": "",
           "guideline": "CT-07",
-          "explanation": "O contrato não contém cláusula de confidencialidade obrigando as partes; a cláusula 8 menciona \"violação de confidencialidade\", mas nenhuma cláusula a institui. A diretriz exige sigilo bilateral por pelo menos cinco anos após o término.",
-          "suggestion": "As partes manterão em sigilo as informações confidenciais recebidas uma da outra durante a vigência deste contrato e por cinco anos após o seu término.",
+          "explanation": "A diretriz obrigatória de confidencialidade se aplica a este contrato de software como serviço, que envolve dados e informações de negócio da CONTRATANTE. Não há cláusula de sigilo em nenhuma parte do contrato; a cláusula 8 menciona \"violação de confidencialidade\", mas não impõe obrigação de sigilo a ninguém.",
+          "suggestion": "\"As partes manterão em sigilo as informações confidenciais recebidas uma da outra durante a vigência deste contrato e por cinco anos após o seu término.\"",
           "severity": "media",
           "guidelineTitle": "Confidencialidade",
           "guidelineText": "**Posição.** Todo contrato precisa de cláusula de confidencialidade, ou sigilo, que obrigue as duas partes e dure pelo menos cinco anos depois do término.\n\n**Não aceitável.** Contrato sem cláusula de confidencialidade. Obrigação de sigilo imposta a uma só das partes. Prazo inferior a dois anos depois do término. Sigilo que termina junto com o contrato.\n\n**Aceitável.** Prazo entre dois e cinco anos, quando a outra parte resistir, com registro no parecer.\n\n**Redação sugerida.** \"As partes manterão em sigilo as informações confidenciais recebidas uma da outra durante a vigência deste contrato e por cinco anos após o seu término.\"",
@@ -224,10 +224,11 @@
           "note": ""
         }
       ],
-      "rejected": 1,
+      "rejected": 0,
       "failures": [],
       "assignments": {
         "contratual": [
+          "preâmbulo",
           "1",
           "2",
           "3",
@@ -249,18 +250,19 @@
         "tributaria": [
           "3",
           "4",
-          "5"
+          "5",
+          "9"
         ]
       },
       "triageFallback": false,
-      "durationMs": 23102,
-      "costUsd": 0.011253390000000002,
-      "modelCalls": 10,
+      "durationMs": 20759,
+      "costUsd": 0.011446110000000002,
+      "modelCalls": 11,
       "usage": {
-        "inputTokens": 21078,
-        "outputTokens": 11204,
-        "cacheReadTokens": 27984,
-        "cacheWriteTokens": 26110
+        "inputTokens": 25716,
+        "outputTokens": 10104,
+        "cacheReadTokens": 35251,
+        "cacheWriteTokens": 27760
       },
       "trace": [
         {
@@ -278,6 +280,7 @@
           "name": "cláusulas distribuídas",
           "detail": {
             "contratual": [
+              "preâmbulo",
               "1",
               "2",
               "3",
@@ -299,7 +302,8 @@
             "tributaria": [
               "3",
               "4",
-              "5"
+              "5",
+              "9"
             ]
           }
         },
@@ -308,6 +312,58 @@
           "agent": "pipeline",
           "name": "triagem",
           "detail": {}
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "dados",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "7",
+            "diretrizes": [
+              "PD-05",
+              "PD-03",
+              "PD-06"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "dados",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "8",
+            "diretrizes": [
+              "PD-02",
+              "PD-07",
+              "PD-05"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "dados",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "10",
+            "diretrizes": [
+              "PD-06",
+              "PD-01",
+              "PD-02"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "dados",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "11",
+            "diretrizes": [
+              "PD-03",
+              "PD-01",
+              "PD-04"
+            ]
+          }
         },
         {
           "kind": "recuperacao",
@@ -350,53 +406,27 @@
         },
         {
           "kind": "recuperacao",
-          "agent": "dados",
+          "agent": "tributaria",
           "name": "recuperação inicial",
           "detail": {
-            "clausula": "7",
+            "clausula": "9",
             "diretrizes": [
-              "PD-05",
-              "PD-03",
-              "PD-06"
+              "TB-04",
+              "TB-05",
+              "TB-01"
             ]
           }
         },
         {
           "kind": "recuperacao",
-          "agent": "dados",
+          "agent": "contratual",
           "name": "recuperação inicial",
           "detail": {
-            "clausula": "8",
+            "clausula": "preâmbulo",
             "diretrizes": [
-              "PD-07",
-              "PD-02",
-              "PD-04"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "dados",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "10",
-            "diretrizes": [
-              "PD-06",
-              "PD-01",
-              "PD-02"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "dados",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "11",
-            "diretrizes": [
-              "PD-03",
-              "PD-01",
-              "PD-04"
+              "CT-09",
+              "CT-08",
+              "CT-06"
             ]
           }
         },
@@ -409,7 +439,7 @@
             "diretrizes": [
               "CT-06",
               "CT-09",
-              "CT-01"
+              "CT-05"
             ]
           }
         },
@@ -459,8 +489,8 @@
           "detail": {
             "clausula": "7",
             "diretrizes": [
-              "CT-01",
               "CT-06",
+              "CT-09",
               "CT-10"
             ]
           }
@@ -556,6 +586,56 @@
             "parada": "tool_use",
             "ferramentas": [
               "buscar_no_manual",
+              "buscar_no_manual"
+            ]
+          }
+        },
+        {
+          "kind": "ferramenta",
+          "agent": "tributaria",
+          "name": "buscar_no_manual",
+          "detail": {
+            "consulta": "rescisão antecipada pagamento de mensalidades vincendas",
+            "diretrizes": [
+              "TB-04",
+              "TB-05",
+              "TB-06",
+              "TB-01"
+            ]
+          }
+        },
+        {
+          "kind": "ferramenta",
+          "agent": "tributaria",
+          "name": "buscar_no_manual",
+          "detail": {
+            "consulta": "reajuste de preço por índice escolhido pela contratada",
+            "diretrizes": [
+              "TB-02",
+              "TB-01",
+              "TB-06",
+              "TB-03"
+            ]
+          }
+        },
+        {
+          "kind": "modelo",
+          "agent": "tributaria",
+          "name": "claude-haiku-5-5",
+          "detail": {
+            "parada": "tool_use",
+            "ferramentas": [
+              "registrar_achado"
+            ]
+          }
+        },
+        {
+          "kind": "modelo",
+          "agent": "tributaria",
+          "name": "claude-haiku-5-5",
+          "detail": {
+            "parada": "tool_use",
+            "ferramentas": [
               "registrar_achado"
             ]
           }
@@ -573,16 +653,79 @@
           }
         },
         {
+          "kind": "modelo",
+          "agent": "dados",
+          "name": "claude-haiku-5-5",
+          "detail": {
+            "parada": "tool_use",
+            "ferramentas": [
+              "buscar_no_manual",
+              "registrar_achado",
+              "registrar_achado",
+              "registrar_achado",
+              "registrar_achado"
+            ]
+          }
+        },
+        {
           "kind": "ferramenta",
-          "agent": "tributaria",
+          "agent": "dados",
+          "name": "registrar_achado",
+          "detail": {
+            "tipo": "ausencia",
+            "clausula": "7",
+            "diretriz": "PD-01",
+            "trecho": "7.1. As partes cumprirão a legislação de proteção de dados aplicável.",
+            "resultado": "REGISTRADO. 1 achado(s) registrado(s) até agora."
+          }
+        },
+        {
+          "kind": "ferramenta",
+          "agent": "dados",
+          "name": "registrar_achado",
+          "detail": {
+            "tipo": "desvio",
+            "clausula": "7",
+            "diretriz": "PD-02",
+            "trecho": "7.2. Em caso de incidente de segurança envolvendo os dados dos clientes da CONTRATANTE, a CONTRATADA informará a CONTRATANTE em prazo razoável.",
+            "resultado": "REGISTRADO. 2 achado(s) registrado(s) até agora."
+          }
+        },
+        {
+          "kind": "ferramenta",
+          "agent": "dados",
+          "name": "registrar_achado",
+          "detail": {
+            "tipo": "desvio",
+            "clausula": "7",
+            "diretriz": "PD-04",
+            "trecho": "7.3. Os dados poderão ser armazenados em servidores localizados em qualquer país, a critério da CONTRATADA.",
+            "resultado": "REGISTRADO. 3 achado(s) registrado(s) até agora."
+          }
+        },
+        {
+          "kind": "ferramenta",
+          "agent": "dados",
+          "name": "registrar_achado",
+          "detail": {
+            "tipo": "desvio",
+            "clausula": "7",
+            "diretriz": "PD-06",
+            "trecho": "7.4. A CONTRATADA poderá utilizar os dados inseridos na plataforma, de forma anonimizada, para aprimorar seus produtos e treinar seus modelos.",
+            "resultado": "REGISTRADO. 4 achado(s) registrado(s) até agora."
+          }
+        },
+        {
+          "kind": "ferramenta",
+          "agent": "dados",
           "name": "buscar_no_manual",
           "detail": {
-            "consulta": "reajuste de preço índice indicado pela contratada acréscimo percentual",
+            "consulta": "limitação de responsabilidade violação de dados pessoais",
             "diretrizes": [
-              "TB-02",
-              "TB-06",
-              "TB-01",
-              "TB-05"
+              "PD-01",
+              "PD-06",
+              "PD-04",
+              "PD-02"
             ]
           }
         },
@@ -609,99 +752,17 @@
           "agent": "dados",
           "name": "claude-haiku-5-5",
           "detail": {
-            "parada": "tool_use",
-            "ferramentas": [
-              "buscar_no_manual",
-              "registrar_achado",
-              "registrar_achado",
-              "registrar_achado",
-              "registrar_achado"
-            ]
+            "parada": "end_turn",
+            "ferramentas": []
           }
         },
         {
-          "kind": "ferramenta",
+          "kind": "conferencia",
           "agent": "dados",
-          "name": "registrar_achado",
+          "name": "achados conferidos",
           "detail": {
-            "tipo": "ausencia",
-            "clausula": "7",
-            "diretriz": "PD-01",
-            "trecho": "",
-            "resultado": "REGISTRADO. 1 achado(s) registrado(s) até agora."
-          }
-        },
-        {
-          "kind": "ferramenta",
-          "agent": "dados",
-          "name": "registrar_achado",
-          "detail": {
-            "tipo": "desvio",
-            "clausula": "7",
-            "diretriz": "PD-02",
-            "trecho": "a CONTRATADA informará a CONTRATANTE em prazo razoável.",
-            "resultado": "REGISTRADO. 2 achado(s) registrado(s) até agora."
-          }
-        },
-        {
-          "kind": "ferramenta",
-          "agent": "dados",
-          "name": "registrar_achado",
-          "detail": {
-            "tipo": "desvio",
-            "clausula": "7",
-            "diretriz": "PD-04",
-            "trecho": "Os dados poderão ser armazenados em servidores localizados em qualquer país, a critério da CONTRATADA.",
-            "resultado": "REGISTRADO. 3 achado(s) registrado(s) até agora."
-          }
-        },
-        {
-          "kind": "ferramenta",
-          "agent": "dados",
-          "name": "registrar_achado",
-          "detail": {
-            "tipo": "desvio",
-            "clausula": "7",
-            "diretriz": "PD-06",
-            "trecho": "a CONTRATADA poderá utilizar os dados inseridos na plataforma, de forma anonimizada, para aprimorar seus produtos e treinar seus modelos.",
-            "resultado": "REPROVADO: o trecho não está na cláusula 7, palavra por palavra. Copie o trecho exato do contrato, sem resumir nem corrigir."
-          }
-        },
-        {
-          "kind": "ferramenta",
-          "agent": "dados",
-          "name": "buscar_no_manual",
-          "detail": {
-            "consulta": "limitação de responsabilidade do operador por violação de dados pessoais",
-            "diretrizes": [
-              "PD-01",
-              "PD-06",
-              "PD-04",
-              "PD-03"
-            ]
-          }
-        },
-        {
-          "kind": "modelo",
-          "agent": "dados",
-          "name": "claude-haiku-5-5",
-          "detail": {
-            "parada": "tool_use",
-            "ferramentas": [
-              "registrar_achado"
-            ]
-          }
-        },
-        {
-          "kind": "ferramenta",
-          "agent": "dados",
-          "name": "registrar_achado",
-          "detail": {
-            "tipo": "desvio",
-            "clausula": "7",
-            "diretriz": "PD-06",
-            "trecho": "A CONTRATADA poderá utilizar os dados inseridos na plataforma, de forma anonimizada, para aprimorar seus produtos e treinar seus modelos.",
-            "resultado": "REGISTRADO. 4 achado(s) registrado(s) até agora."
+            "aceitos": 4,
+            "reprovados": 0
           }
         },
         {
@@ -711,7 +772,6 @@
           "detail": {
             "parada": "tool_use",
             "ferramentas": [
-              "registrar_achado",
               "registrar_achado",
               "registrar_achado",
               "registrar_achado",
@@ -752,20 +812,8 @@
             "tipo": "desvio",
             "clausula": "8",
             "diretriz": "CT-01",
-            "trecho": "fica limitada ao valor pago pela CONTRATANTE nos 3 (três) meses anteriores ao evento.",
+            "trecho": "A responsabilidade total da CONTRATADA, por qualquer causa, inclusive violação de confidencialidade e de dados pessoais, fica limitada ao valor pago pela CONTRATANTE nos 3 (três) meses anteriores ao evento.",
             "resultado": "REGISTRADO. 3 achado(s) registrado(s) até agora."
-          }
-        },
-        {
-          "kind": "ferramenta",
-          "agent": "contratual",
-          "name": "registrar_achado",
-          "detail": {
-            "tipo": "desvio",
-            "clausula": "8",
-            "diretriz": "CT-01",
-            "trecho": "por qualquer causa, inclusive violação de confidencialidade e de dados pessoais,",
-            "resultado": "JÁ REGISTRADO: esse par de cláusula e diretriz já está registrado. Siga para o próximo ponto."
           }
         },
         {
@@ -790,36 +838,6 @@
             "diretriz": "CT-07",
             "trecho": "",
             "resultado": "REGISTRADO. 5 achado(s) registrado(s) até agora."
-          }
-        },
-        {
-          "kind": "modelo",
-          "agent": "dados",
-          "name": "claude-haiku-5-5",
-          "detail": {
-            "parada": "end_turn",
-            "ferramentas": []
-          }
-        },
-        {
-          "kind": "conferencia",
-          "agent": "dados",
-          "name": "achado reprovado",
-          "detail": {
-            "tipo": "desvio",
-            "clausula": "7",
-            "diretriz": "PD-06",
-            "trecho": "a CONTRATADA poderá utilizar os dados inseridos na plataforma, de forma anonimizada, para aprimorar seus produtos e treinar seus modelos.",
-            "motivo": "o trecho não está na cláusula 7, palavra por palavra. Copie o trecho exato do contrato, sem resumir nem corrigir."
-          }
-        },
-        {
-          "kind": "conferencia",
-          "agent": "dados",
-          "name": "achados conferidos",
-          "detail": {
-            "aceitos": 4,
-            "reprovados": 1
           }
         },
         {
@@ -959,14 +977,14 @@
       ],
       "findings": [
         {
-          "id": "terceirizacao-7",
+          "id": "terceirizacao-4",
           "specialist": "trabalhista",
           "kind": "desvio",
           "clause": "2",
-          "excerpt": "Os profissionais Carlos Menezes e Joana Prates, indicados no Anexo I, não poderão ser substituídos, e a saída de qualquer deles autoriza a rescisão imediata deste contrato pela CONTRATANTE.",
+          "excerpt": "Os profissionais Carlos Menezes e Joana Prates, indicados no Anexo I, não poderão ser substituídos, e a saída de qualquer deles autoriza a rescisão imediata deste contrato pela CONTRATANTE. [...] A alocação de qualquer novo profissional depende de entrevista e aprovação individual pela CONTRATANTE.",
           "guideline": "TR-02",
-          "explanation": "O contrato torna dois profissionais nominados insubstituíveis e permite rescisão imediata se um deles sair, o que a diretriz classifica como não aceitável (lista nominal e rescisão automática por saída de determinado profissional). A diretriz admite apenas exigência de perfil e direito de pedir substituição de quem não atender.",
-          "suggestion": "\"A CONTRATADA alocará profissionais com a qualificação descrita no Anexo I e poderá substituí-los a qualquer tempo por outros de qualificação equivalente.\"",
+          "explanation": "O parágrafo primeiro torna insubstituíveis, pelo nome, Carlos Menezes e Joana Prates e prevê rescisão imediata se um deles sair; o parágrafo segundo exige entrevista e aprovação individual da CONTRATANTE para cada novo profissional. A diretriz não aceita lista nominal de insubstituíveis, rescisão automática por saída de pessoa determinada nem aprovação individual por entrevista.",
+          "suggestion": "\"A CONTRATADA alocará profissionais com a qualificação descrita no Anexo I e poderá substituí-los a qualquer tempo por outros de qualificação equivalente, cabendo à CONTRATANTE pedir a substituição de profissional que não atenda ao perfil exigido.\"",
           "severity": "alta",
           "guidelineTitle": "Pessoalidade na prestação dos serviços",
           "guidelineText": "**Posição.** O contrato é com a empresa, não com as pessoas. Não aceitamos cláusula que indique profissionais pelo nome como insubstituíveis, nem que submeta cada substituição à aprovação da contratante.\n\n**Não aceitável.** Lista nominal de profissionais que não podem ser substituídos. Rescisão automática se determinado profissional deixar a contratada. Exigência de aprovação individual da contratante, por entrevista ou currículo, para cada pessoa alocada.\n\n**Aceitável.** Exigência de perfil e qualificação mínima para a função, e direito de pedir a substituição de quem não atender ao perfil.\n\n**Redação sugerida.** \"A CONTRATADA alocará profissionais com a qualificação descrita no Anexo I e poderá substituí-los a qualquer tempo por outros de qualificação equivalente.\"",
@@ -974,14 +992,14 @@
           "note": ""
         },
         {
-          "id": "terceirizacao-8",
+          "id": "terceirizacao-5",
           "specialist": "trabalhista",
           "kind": "desvio",
           "clause": "3",
           "excerpt": "Os profissionais da CONTRATADA cumprirão o horário das 8h às 18h definido pela CONTRATANTE, registrarão ponto no sistema dela e receberão ordens diretamente dos gestores da CONTRATANTE, que poderão aplicar advertências.",
           "guideline": "TR-01",
-          "explanation": "O contrato fixa horário de 8h às 18h pela CONTRATANTE, exige registro de ponto no sistema dela, prevê ordens diretas dos gestores e advertências pela CONTRATANTE, o que a diretriz proíbe por caracterizar subordinação direta. A diretriz exige que a relação passe por preposto da CONTRATADA, sem poder de direção ou disciplinar da CONTRATANTE.",
-          "suggestion": "\"A CONTRATADA dirigirá os serviços com autonomia, por meio de preposto, a quem a CONTRATANTE dirigirá as solicitações. A CONTRATANTE não exercerá poder de direção ou disciplinar sobre os profissionais da CONTRATADA.\" Ajustar também a jornada, que deve ser definida pela CONTRATADA dentro de parâmetros de atendimento acordados com o preposto.",
+          "explanation": "O contrato prevê horário das 8h às 18h definido pela CONTRATANTE, registro de ponto no sistema dela, ordens diretas dos gestores da CONTRATANTE e advertências por estes aplicáveis. A diretriz proíbe que a contratante dê ordens diretas, controle a jornada ou aplique advertências aos profissionais da contratada, que devem ser dirigidos por preposto.",
+          "suggestion": "\"A CONTRATADA dirigirá os serviços com autonomia, por meio de preposto, a quem a CONTRATANTE dirigirá as solicitações. A CONTRATANTE não exercerá poder de direção ou disciplinar sobre os profissionais da CONTRATADA, e a jornada, o registro de frequência e eventuais medidas disciplinares serão de responsabilidade da CONTRATADA.\"",
           "severity": "alta",
           "guidelineTitle": "Subordinação direta aos profissionais da contratada",
           "guidelineText": "**Posição.** O contrato não pode prever que a contratante dê ordens diretas aos profissionais da contratada, controle a jornada deles, aprove férias ou aplique advertências. A relação entre as empresas passa por um preposto da contratada.\n\n**Quando representamos a contratante.** Apontamos toda cláusula que descreva controle de ponto, supervisão direta, definição de horário ou poder disciplinar da contratante sobre os profissionais alocados: é o desenho que sustenta pedido de vínculo de emprego.\n\n**Quando representamos a contratada.** Apontamos as mesmas cláusulas, porque esvaziam a autonomia da contratada na gestão da própria equipe.\n\n**Redação sugerida.** \"A CONTRATADA dirigirá os serviços com autonomia, por meio de preposto, a quem a CONTRATANTE dirigirá as solicitações. A CONTRATANTE não exercerá poder de direção ou disciplinar sobre os profissionais da CONTRATADA.\"",
@@ -989,44 +1007,14 @@
           "note": ""
         },
         {
-          "id": "terceirizacao-4",
-          "specialist": "contratual",
-          "kind": "desvio",
-          "clause": "7",
-          "excerpt": "observado o limite da Cláusula Oitava",
-          "guideline": "CT-01",
-          "explanation": "A reparação das condenações trabalhistas, que não está nas exceções de dolo, culpa grave ou demais hipóteses da Cláusula Oitava, fica sujeita ao teto de valor pago em 12 meses, que pode ser inferior a doze meses do valor do contrato; o manual exige que o teto não alcance essas hipóteses e não aceita teto inferior a doze meses.",
-          "suggestion": "A CONTRATADA reembolsará a CONTRATANTE das condenações em reclamações trabalhistas movidas por seus profissionais, sem sujeição ao limite da Cláusula Oitava, após o trânsito em julgado da decisão ou na forma por ela acordada.",
-          "severity": "alta",
-          "guidelineTitle": "Limitação de responsabilidade",
-          "guidelineText": "**Posição.** O teto de indenização, também chamado de limite de responsabilidade ou cap, deve corresponder a pelo menos doze meses do valor pago no contrato.\n\n**Quando representamos a contratante.** Não aceitamos teto inferior a doze meses do valor do contrato. Não aceitamos que o teto alcance danos causados por dolo ou culpa grave, violação de confidencialidade, violação de proteção de dados pessoais ou infração de propriedade intelectual: essas hipóteses ficam fora do teto. Não aceitamos exclusão total de responsabilidade da contratada.\n\n**Quando representamos a contratada.** Buscamos teto de doze meses e a exclusão de lucros cessantes e danos indiretos. Teto acima de vinte e quatro meses depende de aprovação do sócio.\n\n**Redação sugerida.** \"A responsabilidade total de cada parte fica limitada ao valor pago nos doze meses anteriores ao evento, exceto nos casos de dolo, culpa grave, violação de confidencialidade, de proteção de dados pessoais ou de propriedade intelectual.\"",
-          "decision": "pendente",
-          "note": ""
-        },
-        {
-          "id": "terceirizacao-3",
-          "specialist": "contratual",
-          "kind": "desvio",
-          "clause": "8",
-          "excerpt": "A responsabilidade total de cada parte fica limitada ao valor pago nos 12 (doze) meses anteriores ao evento",
-          "guideline": "CT-01",
-          "explanation": "O teto é o valor pago nos 12 meses anteriores ao evento, o que fica abaixo de doze meses do valor do contrato em eventos ocorridos nos primeiros meses (ex.: R$ 190.000,00 no segundo mês, contra R$ 1.140.000,00); o manual não aceita teto inferior a doze meses do valor do contrato.",
-          "suggestion": "A responsabilidade total de cada parte fica limitada ao valor correspondente a doze meses da remuneração mensal prevista na Cláusula Quinta (R$ 1.140.000,00), exceto nos casos de dolo, culpa grave, violação de confidencialidade, de proteção de dados pessoais ou de propriedade intelectual.",
-          "severity": "alta",
-          "guidelineTitle": "Limitação de responsabilidade",
-          "guidelineText": "**Posição.** O teto de indenização, também chamado de limite de responsabilidade ou cap, deve corresponder a pelo menos doze meses do valor pago no contrato.\n\n**Quando representamos a contratante.** Não aceitamos teto inferior a doze meses do valor do contrato. Não aceitamos que o teto alcance danos causados por dolo ou culpa grave, violação de confidencialidade, violação de proteção de dados pessoais ou infração de propriedade intelectual: essas hipóteses ficam fora do teto. Não aceitamos exclusão total de responsabilidade da contratada.\n\n**Quando representamos a contratada.** Buscamos teto de doze meses e a exclusão de lucros cessantes e danos indiretos. Teto acima de vinte e quatro meses depende de aprovação do sócio.\n\n**Redação sugerida.** \"A responsabilidade total de cada parte fica limitada ao valor pago nos doze meses anteriores ao evento, exceto nos casos de dolo, culpa grave, violação de confidencialidade, de proteção de dados pessoais ou de propriedade intelectual.\"",
-          "decision": "pendente",
-          "note": ""
-        },
-        {
-          "id": "terceirizacao-10",
+          "id": "terceirizacao-7",
           "specialist": "trabalhista",
           "kind": "desvio",
-          "clause": "8",
-          "excerpt": "A responsabilidade total de cada parte fica limitada ao valor pago nos 12 (doze) meses anteriores ao evento, exceto nos casos de dolo, culpa grave, violação de confidencialidade, de proteção de dados pessoais ou de propriedade intelectual.",
+          "clause": "7",
+          "excerpt": "A CONTRATADA reembolsará a CONTRATANTE das condenações em reclamações trabalhistas movidas por seus profissionais, observado o limite da Cláusula Oitava e somente após o trânsito em julgado da decisão.",
           "guideline": "TR-04",
-          "explanation": "O teto geral limita a responsabilidade ao valor pago em 12 meses, e a cláusula 7 remete a ele para o reembolso de condenações trabalhistas, sem excluir essa obrigação; a diretriz exige que o reembolso trabalhista fique fora do teto. Pela cláusula 7, o reembolso fica sujeito a esse limite, que no contrato equivale a cerca de R$ 1,14 milhão (12 × R$ 95.000,00).",
-          "suggestion": "Acrescentar à cláusula oitava: \"Não se sujeitam a este limite as obrigações de reembolso de condenações, custas e honorários em reclamações trabalhistas movidas por profissionais da CONTRATADA, previstas na Cláusula Sétima.\" Em seguida, ajustar a cláusula sétima: \"A CONTRATADA manterá a CONTRATANTE indene de reclamações trabalhistas de seus profissionais, reembolsando condenações, custas e honorários, obrigação que não se sujeita ao limite de responsabilidade deste contrato.\"",
+          "explanation": "O reembolso de condenações trabalhistas fica sujeito ao limite da Cláusula Oitava (valor pago nos 12 meses anteriores ao evento) e só ocorre após o trânsito em julgado. A diretriz exige que o reembolso não se sujeite ao limite de responsabilidade e não aceita condicionamento ao trânsito em julgado quando há bloqueio ou depósito antes disso.",
+          "suggestion": "\"A CONTRATADA manterá a CONTRATANTE indene de reclamações trabalhistas de seus profissionais, reembolsando condenações, custas e honorários, obrigação que não se sujeita ao limite de responsabilidade deste contrato, inclusive quando a CONTRATANTE tiver de depositar ou ter bloqueados valores antes do trânsito em julgado.\"",
           "severity": "alta",
           "guidelineTitle": "Responsabilidade por reclamações trabalhistas",
           "guidelineText": "**Posição.** A contratada responde pelas reclamações trabalhistas de seus profissionais e reembolsa a contratante de condenações, custas e honorários, sem que essa obrigação entre no teto geral de responsabilidade do contrato.\n\n**Quando representamos a contratante.** Não aceitamos que o reembolso de condenações trabalhistas fique sujeito ao limite de responsabilidade. Não aceitamos reembolso condicionado ao trânsito em julgado quando houver bloqueio ou depósito antes disso. Exigimos direito de reter pagamentos no valor do pedido.\n\n**Quando representamos a contratada.** Aceitamos a obrigação de reembolso, desde que a contratante comunique a ação em até dez dias do recebimento da citação e permita que a contratada conduza a defesa.\n\n**Redação sugerida.** \"A CONTRATADA manterá a CONTRATANTE indene de reclamações trabalhistas de seus profissionais, reembolsando condenações, custas e honorários, obrigação que não se sujeita ao limite de responsabilidade deste contrato.\"",
@@ -1034,29 +1022,14 @@
           "note": ""
         },
         {
-          "id": "terceirizacao-5",
-          "specialist": "contratual",
-          "kind": "desvio",
-          "clause": "1",
-          "excerpt": "A CONTRATADA prestará à CONTRATANTE serviços de suporte técnico de informática, com equipe de seis profissionais alocados nas instalações da CONTRATANTE.",
-          "guideline": "CT-09",
-          "explanation": "Trata-se de serviço contínuo de suporte técnico, mas o contrato não prevê meta mensurável de disponibilidade nem crédito pelo descumprimento; o manual exige SLA com meta de ao menos 99,5% de disponibilidade mensal e crédito que não seja inferior a 10% da mensalidade.",
-          "suggestion": "A CONTRATADA garante disponibilidade mensal de 99,5% dos serviços de suporte técnico. Abaixo da meta, a CONTRATANTE terá direito a crédito de cinco por cento da mensalidade para cada meio ponto percentual, limitado a vinte por cento.",
-          "severity": "media",
-          "guidelineTitle": "Níveis de serviço e penalidades",
-          "guidelineText": "**Posição.** Em serviços contínuos e software como serviço, o acordo de nível de serviço, ou SLA, precisa de uma meta mensurável de disponibilidade e de consequência pelo descumprimento.\n\n**Quando representamos a contratante.** Não aceitamos disponibilidade mensal inferior a 99,5%. Não aceitamos compromisso de \"melhores esforços\" sem meta. Não aceitamos SLA sem crédito ou desconto pelo descumprimento, nem crédito limitado a menos de dez por cento da mensalidade.\n\n**Quando representamos a contratada.** Aceitamos meta de 99,5% com janelas de manutenção programada fora da conta e créditos limitados a vinte por cento da mensalidade.\n\n**Redação sugerida.** \"A CONTRATADA garante disponibilidade mensal de 99,5%. Abaixo da meta, a CONTRATANTE terá direito a crédito de cinco por cento da mensalidade para cada meio ponto percentual, limitado a vinte por cento.\"",
-          "decision": "pendente",
-          "note": ""
-        },
-        {
-          "id": "terceirizacao-9",
+          "id": "terceirizacao-6",
           "specialist": "trabalhista",
           "kind": "desvio",
           "clause": "4",
           "excerpt": "Durante a vigência deste contrato, a CONTRATADA não poderá prestar serviços a quaisquer outros clientes, devendo manter dedicação exclusiva à CONTRATANTE.",
           "guideline": "TR-06",
-          "explanation": "O contrato proíbe a CONTRATADA de atender quaisquer outros clientes e exige dedicação exclusiva à CONTRATANTE, o que a diretriz considera não aceitável por aproximar o contrato de relação de emprego. A diretriz aceita, no máximo, vedação de atender concorrentes diretos nominados em anexo.",
-          "suggestion": "\"A CONTRATADA poderá prestar serviços a terceiros, observado o dever de confidencialidade, e se abstém, durante a vigência, de atender as empresas listadas no Anexo II.\"",
+          "explanation": "A cláusula proíbe a CONTRATADA de atender quaisquer outros clientes durante toda a vigência de 24 meses e exige dedicação exclusiva à CONTRATANTE. A diretriz não aceita proibição de atender terceiros nem exclusividade, admitindo apenas a vedação de atender concorrentes nominados em anexo.",
+          "suggestion": "\"A CONTRATADA poderá prestar serviços a terceiros, observado o dever de confidencialidade, e se abstém, durante a vigência deste contrato, de atender as empresas concorrentes listadas no Anexo II.\"",
           "severity": "media",
           "guidelineTitle": "Exclusividade do prestador",
           "guidelineText": "**Posição.** Não exigimos exclusividade de prestador de serviços. A proibição de atender outros clientes, somada à dedicação integral, é elemento que aproxima o contrato de uma relação de emprego.\n\n**Não aceitável.** Cláusula que proíba a contratada de prestar serviços a terceiros. Exigência de dedicação exclusiva ou integral dos profissionais a um único cliente por prazo indeterminado. Não concorrência ampla que, na prática, impeça a contratada de atuar no seu mercado.\n\n**Aceitável.** Vedação de atender concorrentes diretos nominados em anexo, limitada à vigência do contrato.\n\n**Redação sugerida.** \"A CONTRATADA poderá prestar serviços a terceiros, observado o dever de confidencialidade, e se abstém, durante a vigência, de atender as empresas listadas no Anexo II.\"",
@@ -1064,13 +1037,13 @@
           "note": ""
         },
         {
-          "id": "terceirizacao-13",
+          "id": "terceirizacao-10",
           "specialist": "tributaria",
           "kind": "desvio",
           "clause": "6",
           "excerpt": "Todos os pagamentos serão feitos livres de quaisquer retenções ou deduções, devendo a CONTRATANTE acrescer ao preço os valores que for obrigada a reter.",
           "guideline": "TB-02",
-          "explanation": "O contrato prevê pagamentos \"livres de quaisquer retenções ou deduções\" e obriga a CONTRATANTE a acrescer ao preço os valores que reter (gross-up), fazendo a CONTRATADA receber o valor cheio. A diretriz exige que a contratante faça as retenções exigidas pela legislação e pague o valor líquido, sem acréscimo ao preço e sem cláusula de gross-up.",
+          "explanation": "O contrato prevê pagamentos \"livres de quaisquer retenções ou deduções\" e obriga a CONTRATANTE a acrescer ao preço os valores que tiver de reter, fazendo a CONTRATADA receber o valor cheio (gross-up). A diretriz exige que a contratante faça as retenções exigidas pela lei e pague o valor líquido, sem acréscimo ao preço.",
           "suggestion": "\"A CONTRATANTE efetuará as retenções tributárias exigidas pela legislação, e os pagamentos serão feitos pelo valor líquido, sem acréscimo ao preço.\"",
           "severity": "media",
           "guidelineTitle": "Retenções na fonte",
@@ -1085,8 +1058,8 @@
           "clause": "10",
           "excerpt": "A CONTRATADA poderá subcontratar livremente os serviços, sem necessidade de anuência da CONTRATANTE, não respondendo pelos atos dos subcontratados.",
           "guideline": "CT-10",
-          "explanation": "O contrato permite subcontratação livre, sem anuência da CONTRATANTE, e afasta a responsabilidade da CONTRATADA pelos atos dos subcontratados; o manual exige autorização prévia e por escrito da outra parte e que quem subcontrata responda pelo subcontratado.",
-          "suggestion": "A CONTRATADA somente poderá subcontratar parte dos serviços com autorização prévia e por escrito da CONTRATANTE. A CONTRATADA responde integralmente pelos atos de seus subcontratados.",
+          "explanation": "A cláusula permite à CONTRATADA subcontratar livremente, sem anuência da CONTRATANTE, e afasta sua responsabilidade pelos atos dos subcontratados. A diretriz exige autorização prévia e por escrito da outra parte e responsabilidade integral de quem subcontrata.",
+          "suggestion": "\"A CONTRATADA somente poderá subcontratar o objeto deste contrato mediante autorização prévia e por escrito da CONTRATANTE, respondendo integralmente pelos atos dos seus subcontratados.\"",
           "severity": "media",
           "guidelineTitle": "Cessão e subcontratação",
           "guidelineText": "**Posição.** A cessão do contrato e a subcontratação dependem de autorização prévia e por escrito da outra parte, e quem subcontrata continua respondendo pelo serviço.\n\n**Não aceitável.** Cessão ou subcontratação livre, sem anuência. Cessão permitida a uma só das partes. Cláusula que afasta a responsabilidade da contratada pelos atos do subcontratado.\n\n**Aceitável.** Cessão sem anuência a empresas do mesmo grupo econômico, com aviso por escrito.\n\n**Redação sugerida.** \"Nenhuma das partes poderá ceder este contrato ou subcontratar seu objeto sem a autorização prévia e por escrito da outra. A parte que subcontratar responde integralmente pelos atos do subcontratado.\"",
@@ -1094,14 +1067,14 @@
           "note": ""
         },
         {
-          "id": "terceirizacao-6",
+          "id": "terceirizacao-3",
           "specialist": "dados",
           "kind": "desvio",
           "clause": "10",
           "excerpt": "A CONTRATADA poderá subcontratar livremente os serviços, sem necessidade de anuência da CONTRATANTE, não respondendo pelos atos dos subcontratados.",
           "guideline": "PD-03",
-          "explanation": "O contrato permite subcontratar livremente, sem anuência da CONTRATANTE, e afasta a responsabilidade da CONTRATADA pelos atos dos subcontratados; a PD-03 exige autorização prévia e por escrito do controlador para suboperadores, as mesmas obrigações de proteção de dados impostas a eles e responsabilidade do operador pelos seus atos.",
-          "suggestion": "\"A CONTRATADA somente contratará suboperadores mediante autorização prévia e por escrito da CONTRATANTE, impondo a eles as mesmas obrigações de proteção de dados deste contrato, e responderá pelos atos deles.\"",
+          "explanation": "A cláusula permite à CONTRATADA subcontratar livremente, sem anuência da CONTRATANTE, e afasta sua responsabilidade pelos atos dos subcontratados. A PD-03 não aceita contratação livre de suboperadores nem cláusula que afaste a responsabilidade do operador pelos atos deles, e exige autorização prévia do controlador. Como a Cláusula 13 define a CONTRATADA como operadora dos dados pessoais, a diretriz se aplica.",
+          "suggestion": "A CONTRATADA somente contratará suboperadores mediante autorização prévia e por escrito da CONTRATANTE, impondo a eles as mesmas obrigações de proteção de dados deste contrato, e responderá pelos atos deles.",
           "severity": "media",
           "guidelineTitle": "Suboperadores",
           "guidelineText": "**Posição.** O operador só contrata suboperadores, como provedores de nuvem e outros terceiros que tratem os dados, com autorização prévia do controlador, e impõe a eles as mesmas obrigações do contrato.\n\n**Não aceitável.** Contratação livre de suboperadores. Autorização genérica e irrestrita para subcontratar o tratamento. Cláusula que afasta a responsabilidade do operador pelos atos do suboperador.\n\n**Aceitável.** Lista de suboperadores anexa ao contrato, com aviso de trinta dias antes de incluir um novo e direito de oposição do controlador.\n\n**Redação sugerida.** \"A CONTRATADA somente contratará suboperadores mediante autorização prévia e por escrito da CONTRATANTE, impondo a eles as mesmas obrigações de proteção de dados deste contrato, e responderá pelos atos deles.\"",
@@ -1115,8 +1088,8 @@
           "clause": "11",
           "excerpt": "A CONTRATADA poderá resilir o contrato a qualquer tempo, mediante aviso de 10 (dez) dias. A CONTRATANTE somente poderá rescindi-lo em caso de descumprimento contratual.",
           "guideline": "CT-02",
-          "explanation": "A CONTRATADA pode resilir a qualquer tempo com aviso de 10 dias, e a CONTRATANTE só pode rescindir por descumprimento; o manual exige rescisão imotivada para as duas partes, com aviso mínimo de 30 dias.",
-          "suggestion": "Qualquer das partes poderá resilir este contrato, sem ônus, mediante aviso prévio por escrito de trinta dias.",
+          "explanation": "A rescisão imotivada é dada só à CONTRATADA, com aviso de 10 dias, enquanto a CONTRATANTE só pode rescindir por descumprimento. A diretriz exige que a rescisão sem justa causa valha para as duas partes, com aviso prévio de no mínimo 30 dias.",
+          "suggestion": "\"Qualquer das partes poderá resilir este contrato, sem ônus, mediante aviso prévio por escrito de trinta dias.\"",
           "severity": "media",
           "guidelineTitle": "Rescisão sem justa causa e aviso prévio",
           "guidelineText": "**Posição.** A rescisão imotivada, também chamada de denúncia ou resilição unilateral, precisa valer para as duas partes, com aviso prévio de no mínimo trinta dias.\n\n**Não aceitável.** Direito de rescindir sem motivo dado a uma só parte. Aviso prévio inferior a trinta dias. Rescisão imediata sem aviso fora das hipóteses de descumprimento.\n\n**Aceitável.** Aviso prévio de trinta a noventa dias, igual para as duas partes.\n\n**Redação sugerida.** \"Qualquer das partes poderá resilir este contrato, sem ônus, mediante aviso prévio por escrito de trinta dias.\"",
@@ -1124,14 +1097,14 @@
           "note": ""
         },
         {
-          "id": "terceirizacao-12",
+          "id": "terceirizacao-9",
           "specialist": "trabalhista",
           "kind": "ausencia",
           "clause": "",
           "excerpt": "",
           "guideline": "TR-03",
-          "explanation": "O contrato aloca seis profissionais da CONTRATADA nas instalações da CONTRATANTE, mas não há obrigação de a CONTRATADA comprovar mensalmente pagamento de salários, FGTS e contribuições previdenciárias, nem direito de a CONTRATANTE reter pagamentos enquanto a comprovação não for apresentada.",
-          "suggestion": "Acrescentar cláusula: \"A CONTRATADA apresentará mensalmente, com a nota fiscal, os comprovantes de pagamento de salários, FGTS e contribuições previdenciárias dos profissionais alocados. A falta de apresentação autoriza a CONTRATANTE a reter o pagamento até a regularização.\"",
+          "explanation": "O contrato aloca seis profissionais da CONTRATADA nas instalações da CONTRATANTE (cláusula 1), mas não há obrigação de a CONTRATADA comprovar mensalmente o pagamento de salários, FGTS e contribuições previdenciárias dos profissionais, nem direito de a CONTRATANTE reter pagamentos enquanto isso não ocorrer. A cláusula 6, parágrafo único, ainda obriga a CONTRATANTE a pagar livre de retenções.",
+          "suggestion": "\"A CONTRATADA apresentará mensalmente, com a nota fiscal, os comprovantes de pagamento de salários, FGTS e contribuições previdenciárias dos profissionais alocados. A falta de apresentação autoriza a CONTRATANTE a reter o pagamento até a regularização.\"",
           "severity": "media",
           "guidelineTitle": "Comprovação das obrigações trabalhistas e previdenciárias",
           "guidelineText": "**Posição.** Todo contrato com alocação de profissionais obriga a contratada a apresentar, todo mês, os comprovantes de pagamento de salários, FGTS e contribuições previdenciárias dos profissionais alocados, e autoriza a contratante a reter o pagamento enquanto eles não forem apresentados.\n\n**Não aceitável.** Contrato com alocação de pessoas sem obrigação de comprovar encargos. Comprovação apenas \"quando solicitada\" ou em periodicidade superior a três meses. Ausência de direito de retenção.\n\n**Redação sugerida.** \"A CONTRATADA apresentará mensalmente, com a nota fiscal, os comprovantes de pagamento de salários, FGTS e contribuições previdenciárias dos profissionais alocados. A falta de apresentação autoriza a CONTRATANTE a reter o pagamento até a regularização.\"",
@@ -1139,13 +1112,13 @@
           "note": ""
         },
         {
-          "id": "terceirizacao-11",
+          "id": "terceirizacao-8",
           "specialist": "trabalhista",
           "kind": "desvio",
           "clause": "9",
           "excerpt": "A CONTRATANTE não poderá contratar profissionais da CONTRATADA durante a vigência deste contrato e por 36 (trinta e seis) meses após o seu término, sob pena de multa de 24 (vinte e quatro) vezes a última remuneração mensal do profissional.",
           "guideline": "TR-05",
-          "explanation": "A vedação é imposta só à CONTRATANTE, por 36 meses após o término, com multa de 24 remunerações mensais; a diretriz exige vedação recíproca, por até 12 meses, com multa de no máximo 6 remunerações, e limitada a profissionais que atuaram na execução do contrato.",
+          "explanation": "A vedação recai só sobre a CONTRATANTE, por 36 meses após o término, com multa de 24 remunerações mensais, e alcança todos os profissionais da CONTRATADA, inclusive os que não atuaram no contrato. A diretriz exige vedação recíproca, por no máximo 12 meses após o término, multa de no máximo 6 remunerações e limitada a profissionais que atuaram na execução.",
           "suggestion": "\"Durante a vigência deste contrato e por doze meses após o seu término, nenhuma das partes contratará profissional da outra que tenha atuado na execução do contrato, sob pena de multa de seis vezes a última remuneração mensal do profissional.\"",
           "severity": "baixa",
           "guidelineTitle": "Não aliciamento de profissionais",
@@ -1154,17 +1127,15 @@
           "note": ""
         }
       ],
-      "rejected": 1,
+      "rejected": 0,
       "failures": [],
       "assignments": {
         "contratual": [
           "1",
-          "2",
           "4",
           "5",
           "7",
           "8",
-          "9",
           "10",
           "11",
           "12",
@@ -1173,7 +1144,6 @@
         "dados": [
           "8",
           "10",
-          "12",
           "13"
         ],
         "trabalhista": [
@@ -1190,14 +1160,14 @@
         ]
       },
       "triageFallback": false,
-      "durationMs": 27097,
-      "costUsd": 0.01360793,
+      "durationMs": 26487,
+      "costUsd": 0.01313573,
       "modelCalls": 12,
       "usage": {
-        "inputTokens": 29213,
-        "outputTokens": 13356,
-        "cacheReadTokens": 44638,
-        "cacheWriteTokens": 28498
+        "inputTokens": 25205,
+        "outputTokens": 12837,
+        "cacheReadTokens": 44548,
+        "cacheWriteTokens": 30010
       },
       "trace": [
         {
@@ -1216,12 +1186,10 @@
           "detail": {
             "contratual": [
               "1",
-              "2",
               "4",
               "5",
               "7",
               "8",
-              "9",
               "10",
               "11",
               "12",
@@ -1230,7 +1198,6 @@
             "dados": [
               "8",
               "10",
-              "12",
               "13"
             ],
             "trabalhista": [
@@ -1261,8 +1228,8 @@
             "clausula": "5",
             "diretrizes": [
               "TB-04",
-              "TB-06",
-              "TB-05"
+              "TB-05",
+              "TB-06"
             ]
           }
         },
@@ -1287,21 +1254,8 @@
             "clausula": "1",
             "diretrizes": [
               "CT-09",
-              "CT-01",
+              "CT-10",
               "CT-06"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "contratual",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "2",
-            "diretrizes": [
-              "CT-09",
-              "CT-02",
-              "CT-01"
             ]
           }
         },
@@ -1362,19 +1316,6 @@
           "agent": "contratual",
           "name": "recuperação inicial",
           "detail": {
-            "clausula": "9",
-            "diretrizes": [
-              "CT-07",
-              "CT-03",
-              "CT-01"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "contratual",
-          "name": "recuperação inicial",
-          "detail": {
             "clausula": "10",
             "diretrizes": [
               "CT-10",
@@ -1419,58 +1360,6 @@
               "CT-08",
               "CT-01",
               "CT-06"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "dados",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "8",
-            "diretrizes": [
-              "PD-07",
-              "PD-02",
-              "PD-01"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "dados",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "10",
-            "diretrizes": [
-              "PD-03",
-              "PD-01",
-              "PD-06"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "dados",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "12",
-            "diretrizes": [
-              "PD-01",
-              "PD-05",
-              "PD-07"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "dados",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "13",
-            "diretrizes": [
-              "PD-02",
-              "PD-01",
-              "PD-05"
             ]
           }
         },
@@ -1553,6 +1442,45 @@
           }
         },
         {
+          "kind": "recuperacao",
+          "agent": "dados",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "8",
+            "diretrizes": [
+              "PD-07",
+              "PD-02",
+              "PD-01"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "dados",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "10",
+            "diretrizes": [
+              "PD-03",
+              "PD-01",
+              "PD-06"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "dados",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "13",
+            "diretrizes": [
+              "PD-02",
+              "PD-01",
+              "PD-05"
+            ]
+          }
+        },
+        {
           "kind": "modelo",
           "agent": "tributaria",
           "name": "claude-haiku-5-5",
@@ -1605,6 +1533,82 @@
           }
         },
         {
+          "kind": "modelo",
+          "agent": "dados",
+          "name": "claude-haiku-5-5",
+          "detail": {
+            "parada": "tool_use",
+            "ferramentas": [
+              "registrar_achado"
+            ]
+          }
+        },
+        {
+          "kind": "modelo",
+          "agent": "contratual",
+          "name": "claude-haiku-5-5",
+          "detail": {
+            "parada": "tool_use",
+            "ferramentas": [
+              "registrar_achado",
+              "registrar_achado"
+            ]
+          }
+        },
+        {
+          "kind": "ferramenta",
+          "agent": "contratual",
+          "name": "registrar_achado",
+          "detail": {
+            "tipo": "desvio",
+            "clausula": "10",
+            "diretriz": "CT-10",
+            "trecho": "A CONTRATADA poderá subcontratar livremente os serviços, sem necessidade de anuência da CONTRATANTE, não respondendo pelos atos dos subcontratados.",
+            "resultado": "REGISTRADO. 1 achado(s) registrado(s) até agora."
+          }
+        },
+        {
+          "kind": "ferramenta",
+          "agent": "contratual",
+          "name": "registrar_achado",
+          "detail": {
+            "tipo": "desvio",
+            "clausula": "11",
+            "diretriz": "CT-02",
+            "trecho": "A CONTRATADA poderá resilir o contrato a qualquer tempo, mediante aviso de 10 (dez) dias. A CONTRATANTE somente poderá rescindi-lo em caso de descumprimento contratual.",
+            "resultado": "REGISTRADO. 2 achado(s) registrado(s) até agora."
+          }
+        },
+        {
+          "kind": "modelo",
+          "agent": "contratual",
+          "name": "claude-haiku-5-5",
+          "detail": {
+            "parada": "end_turn",
+            "ferramentas": []
+          }
+        },
+        {
+          "kind": "conferencia",
+          "agent": "contratual",
+          "name": "achados conferidos",
+          "detail": {
+            "aceitos": 2,
+            "reprovados": 0
+          }
+        },
+        {
+          "kind": "modelo",
+          "agent": "dados",
+          "name": "claude-haiku-5-5",
+          "detail": {
+            "parada": "tool_use",
+            "ferramentas": [
+              "registrar_achado"
+            ]
+          }
+        },
+        {
           "kind": "ferramenta",
           "agent": "dados",
           "name": "registrar_achado",
@@ -1636,37 +1640,11 @@
         },
         {
           "kind": "modelo",
-          "agent": "contratual",
-          "name": "claude-haiku-5-5",
-          "detail": {
-            "parada": "tool_use",
-            "ferramentas": [
-              "buscar_no_manual"
-            ]
-          }
-        },
-        {
-          "kind": "ferramenta",
-          "agent": "contratual",
-          "name": "buscar_no_manual",
-          "detail": {
-            "consulta": "não aliciamento de profissionais contratação de funcionários da outra parte multa",
-            "diretrizes": [
-              "CT-03",
-              "CT-10",
-              "CT-09",
-              "CT-01"
-            ]
-          }
-        },
-        {
-          "kind": "modelo",
           "agent": "trabalhista",
           "name": "claude-haiku-5-5",
           "detail": {
             "parada": "tool_use",
             "ferramentas": [
-              "registrar_achado",
               "registrar_achado",
               "registrar_achado",
               "registrar_achado",
@@ -1684,20 +1662,8 @@
             "tipo": "desvio",
             "clausula": "2",
             "diretriz": "TR-02",
-            "trecho": "Os profissionais Carlos Menezes e Joana Prates, indicados no Anexo I, não poderão ser substituídos, e a saída de qualquer deles autoriza a rescisão imediata deste contrato pela CONTRATANTE.",
+            "trecho": "Os profissionais Carlos Menezes e Joana Prates, indicados no Anexo I, não poderão ser substituídos, e a saída de qualquer deles autoriza a rescisão imediata deste contrato pela CONTRATANTE. [...] A alocação de qualquer novo profissional depende de entrevista e aprovação individual pela CONTRATANTE.",
             "resultado": "REGISTRADO. 1 achado(s) registrado(s) até agora."
-          }
-        },
-        {
-          "kind": "ferramenta",
-          "agent": "trabalhista",
-          "name": "registrar_achado",
-          "detail": {
-            "tipo": "desvio",
-            "clausula": "2",
-            "diretriz": "TR-02",
-            "trecho": "A alocação de qualquer novo profissional depende de entrevista e aprovação individual pela CONTRATANTE.",
-            "resultado": "JÁ REGISTRADO: esse par de cláusula e diretriz já está registrado. Siga para o próximo ponto."
           }
         },
         {
@@ -1730,9 +1696,9 @@
           "name": "registrar_achado",
           "detail": {
             "tipo": "desvio",
-            "clausula": "8",
+            "clausula": "7",
             "diretriz": "TR-04",
-            "trecho": "A responsabilidade total de cada parte fica limitada ao valor pago nos 12 (doze) meses anteriores ao evento, exceto nos casos de dolo, culpa grave, violação de confidencialidade, de proteção de dados pessoais ou de propriedade intelectual.",
+            "trecho": "A CONTRATADA reembolsará a CONTRATANTE das condenações em reclamações trabalhistas movidas por seus profissionais, observado o limite da Cláusula Oitava e somente após o trânsito em julgado da decisão.",
             "resultado": "REGISTRADO. 4 achado(s) registrado(s) até agora."
           }
         },
@@ -1776,134 +1742,6 @@
           "detail": {
             "aceitos": 6,
             "reprovados": 0
-          }
-        },
-        {
-          "kind": "modelo",
-          "agent": "contratual",
-          "name": "claude-haiku-5-5",
-          "detail": {
-            "parada": "tool_use",
-            "ferramentas": [
-              "registrar_achado",
-              "registrar_achado",
-              "registrar_achado",
-              "registrar_achado",
-              "registrar_achado"
-            ]
-          }
-        },
-        {
-          "kind": "ferramenta",
-          "agent": "contratual",
-          "name": "registrar_achado",
-          "detail": {
-            "tipo": "desvio",
-            "clausula": "10",
-            "diretriz": "CT-10",
-            "trecho": "A CONTRATADA poderá subcontratar livremente os serviços, sem necessidade de anuência da CONTRATANTE, não respondendo pelos atos dos subcontratados.",
-            "resultado": "REGISTRADO. 1 achado(s) registrado(s) até agora."
-          }
-        },
-        {
-          "kind": "ferramenta",
-          "agent": "contratual",
-          "name": "registrar_achado",
-          "detail": {
-            "tipo": "desvio",
-            "clausula": "11",
-            "diretriz": "CT-02",
-            "trecho": "A CONTRATADA poderá resilir o contrato a qualquer tempo, mediante aviso de 10 (dez) dias. A CONTRATANTE somente poderá rescindi-lo em caso de descumprimento contratual.",
-            "resultado": "REGISTRADO. 2 achado(s) registrado(s) até agora."
-          }
-        },
-        {
-          "kind": "ferramenta",
-          "agent": "contratual",
-          "name": "registrar_achado",
-          "detail": {
-            "tipo": "desvio",
-            "clausula": "8",
-            "diretriz": "CT-01",
-            "trecho": "A responsabilidade total de cada parte fica limitada ao valor pago nos 12 (doze) meses anteriores ao evento",
-            "resultado": "REGISTRADO. 3 achado(s) registrado(s) até agora."
-          }
-        },
-        {
-          "kind": "ferramenta",
-          "agent": "contratual",
-          "name": "registrar_achado",
-          "detail": {
-            "tipo": "desvio",
-            "clausula": "7",
-            "diretriz": "CT-01",
-            "trecho": "observado o limite da Cláusula Oitava",
-            "resultado": "REGISTRADO. 4 achado(s) registrado(s) até agora."
-          }
-        },
-        {
-          "kind": "ferramenta",
-          "agent": "contratual",
-          "name": "registrar_achado",
-          "detail": {
-            "tipo": "ausencia",
-            "clausula": "1",
-            "diretriz": "CT-09",
-            "trecho": "",
-            "resultado": "REPROVADO: a diretriz CT-09 não é obrigatória no manual. Ausência só vale para diretriz obrigatória; se há uma cláusula que a contraria, registre um desvio."
-          }
-        },
-        {
-          "kind": "modelo",
-          "agent": "contratual",
-          "name": "claude-haiku-5-5",
-          "detail": {
-            "parada": "tool_use",
-            "ferramentas": [
-              "registrar_achado"
-            ]
-          }
-        },
-        {
-          "kind": "ferramenta",
-          "agent": "contratual",
-          "name": "registrar_achado",
-          "detail": {
-            "tipo": "desvio",
-            "clausula": "1",
-            "diretriz": "CT-09",
-            "trecho": "A CONTRATADA prestará à CONTRATANTE serviços de suporte técnico de informática, com equipe de seis profissionais alocados nas instalações da CONTRATANTE.",
-            "resultado": "REGISTRADO. 5 achado(s) registrado(s) até agora."
-          }
-        },
-        {
-          "kind": "modelo",
-          "agent": "contratual",
-          "name": "claude-haiku-5-5",
-          "detail": {
-            "parada": "end_turn",
-            "ferramentas": []
-          }
-        },
-        {
-          "kind": "conferencia",
-          "agent": "contratual",
-          "name": "achado reprovado",
-          "detail": {
-            "tipo": "ausencia",
-            "clausula": "1",
-            "diretriz": "CT-09",
-            "trecho": "",
-            "motivo": "a diretriz CT-09 não é obrigatória no manual. Ausência só vale para diretriz obrigatória; se há uma cláusula que a contraria, registre um desvio."
-          }
-        },
-        {
-          "kind": "conferencia",
-          "agent": "contratual",
-          "name": "achados conferidos",
-          "detail": {
-            "aceitos": 5,
-            "reprovados": 1
           }
         },
         {
@@ -2010,14 +1848,14 @@
       ],
       "findings": [
         {
-          "id": "consultoria-exterior-5",
+          "id": "consultoria-exterior-8",
           "specialist": "tributaria",
           "kind": "desvio",
           "clause": "3",
           "excerpt": "O preço é líquido de tributos brasileiros: a CONTRATANTE arcará com todos os tributos incidentes sobre a remessa, de modo que a CONTRATADA receba o valor integral.",
           "guideline": "TB-06",
-          "explanation": "O contrato fixa preço \"líquido de tributos brasileiros\" e obriga a CONTRATANTE a arcar com todos os tributos sobre a remessa ao exterior para que a CONTRATADA receba o valor integral; a diretriz não aceita essa obrigação sem aprovação do sócio tributário.",
-          "suggestion": "\"Os tributos incidentes sobre a remessa serão retidos conforme a legislação brasileira e deduzidos do valor a pagar.\"",
+          "explanation": "O contrato com prestador sediado nos EUA fixa preço \"líquido de tributos brasileiros\" e obriga a CONTRATANTE a arcar com todos os tributos sobre a remessa para que a CONTRATADA receba o valor integral; a cláusula 3.1 também fixa USD 240.000,00 sem taxa de conversão nem data de referência. A diretriz não aceita essa obrigação sem aprovação do sócio tributário e exige retenção dos tributos conforme a lei brasileira, com dedução do valor e conversão pela taxa de venda do Banco Central no dia útil anterior ao pagamento.",
+          "suggestion": "\"Os tributos incidentes sobre a remessa serão retidos conforme a legislação brasileira e deduzidos do valor a pagar. O valor anual de USD 240.000,00 será convertido pela taxa de venda divulgada pelo Banco Central no dia útil anterior ao pagamento.\"",
           "severity": "alta",
           "guidelineTitle": "Pagamentos a prestador no exterior",
           "guidelineText": "**Posição.** Em contrato com prestador sediado fora do Brasil, a cláusula de preço diz quem arca com os tributos incidentes sobre a remessa. Não assumimos, sem aprovação do sócio da área tributária, preço \"líquido de tributos brasileiros\".\n\n**Não aceitável.** Obrigação da contratante brasileira de arcar com todos os tributos incidentes sobre a remessa ao exterior, de modo que o prestador receba o valor integral. Preço em moeda estrangeira sem definição da taxa de conversão e da data de referência.\n\n**Redação sugerida.** \"Os tributos incidentes sobre a remessa serão retidos conforme a legislação brasileira e deduzidos do valor a pagar. A conversão observará a taxa de venda divulgada pelo Banco Central no dia útil anterior ao pagamento.\"",
@@ -2029,10 +1867,10 @@
           "specialist": "contratual",
           "kind": "desvio",
           "clause": "5",
-          "excerpt": "permanecerão de propriedade exclusiva da CONTRATADA, que concederá à CONTRATANTE licença de uso não exclusiva durante a vigência.",
+          "excerpt": "Todos os modelos, códigos-fonte e relatórios desenvolvidos no âmbito deste contrato permanecerão de propriedade exclusiva da CONTRATADA, que concederá à CONTRATANTE licença de uso não exclusiva durante a vigência.",
           "guideline": "CT-06",
-          "explanation": "O contrato atribui à CONTRATADA a titularidade de todos os modelos, códigos-fonte e relatórios desenvolvidos sob encomenda, com licença não exclusiva apenas durante a vigência. A diretriz exige que os entregáveis criados especificamente para a CONTRATANTE pertençam a ela, e que os componentes preexistentes sejam licenciados de forma perpétua, irrevogável e gratuita.",
-          "suggestion": "\"Os entregáveis desenvolvidos especificamente para a CONTRATANTE são de sua titularidade exclusiva desde a criação. A CONTRATADA concede à CONTRATANTE licença perpétua, irrevogável e gratuita sobre os componentes preexistentes incorporados aos entregáveis.\"",
+          "explanation": "O contrato atribui à CONTRATADA a titularidade de modelos, códigos-fonte e relatórios desenvolvidos sob encomenda, com licença não exclusiva apenas durante a vigência; a diretriz exige que os entregáveis específicos para a CONTRATANTE pertençam a ela desde a criação, com licença perpétua sobre preexistentes.",
+          "suggestion": "\"Os modelos, códigos-fonte e relatórios desenvolvidos especificamente para a CONTRATANTE são de sua titularidade exclusiva desde a criação. A CONTRATADA concede à CONTRATANTE licença perpétua, irrevogável e gratuita sobre os componentes preexistentes incorporados aos entregáveis.\"",
           "severity": "alta",
           "guidelineTitle": "Propriedade intelectual dos entregáveis",
           "guidelineText": "**Posição.** Em desenvolvimento sob encomenda, o que for criado especificamente para o cliente, como código-fonte, documentação e demais entregáveis, pertence a quem pagou por ele.\n\n**Quando representamos a contratante.** Não aceitamos que a titularidade dos entregáveis desenvolvidos sob encomenda fique com a contratada, nem cessão condicionada a pagamento adicional. Ferramentas e componentes preexistentes da contratada continuam dela, com licença de uso perpétua, irrevogável e sem custo para a contratante.\n\n**Quando representamos a contratada.** Preservamos a titularidade de tudo o que é preexistente ou de uso geral e cedemos apenas o que foi desenvolvido especificamente para o cliente.\n\n**Redação sugerida.** \"Os entregáveis desenvolvidos especificamente para a CONTRATANTE são de sua titularidade exclusiva desde a criação. A CONTRATADA concede licença perpétua, irrevogável e gratuita sobre os componentes preexistentes incorporados aos entregáveis.\"",
@@ -2046,7 +1884,7 @@
           "clause": "3",
           "excerpt": "O preço é líquido de tributos brasileiros: a CONTRATANTE arcará com todos os tributos incidentes sobre a remessa, de modo que a CONTRATADA receba o valor integral.",
           "guideline": "TB-01",
-          "explanation": "A diretriz obrigatória não aceita preço \"líquido de tributos\" com repasse integral à contratante; o contrato transfere à CONTRATANTE todos os tributos sobre a remessa, em vez de cada parte responder pelos tributos de que é contribuinte e o preço incluir os tributos sobre o serviço.",
+          "explanation": "O preço é \"líquido de tributos brasileiros\" e a CONTRATANTE arca com todos os tributos incidentes sobre a remessa, com repasse integral à CONTRATADA, o que a diretriz classifica como não aceitável; ela exige que cada parte responda pelos tributos de que é contribuinte e que o preço inclua os tributos incidentes sobre o serviço.",
           "suggestion": "\"Os tributos incidentes sobre este contrato serão suportados pelo respectivo contribuinte, conforme a legislação. O preço inclui todos os tributos incidentes sobre os serviços.\"",
           "severity": "media",
           "guidelineTitle": "Responsabilidade pelos tributos",
@@ -2055,14 +1893,14 @@
           "note": ""
         },
         {
-          "id": "consultoria-exterior-7",
+          "id": "consultoria-exterior-5",
           "specialist": "tributaria",
           "kind": "desvio",
           "clause": "3",
-          "excerpt": "a CONTRATANTE arcará com todos os tributos incidentes sobre a remessa, de modo que a CONTRATADA receba o valor integral.",
+          "excerpt": "O preço é líquido de tributos brasileiros: a CONTRATANTE arcará com todos os tributos incidentes sobre a remessa, de modo que a CONTRATADA receba o valor integral.",
           "guideline": "TB-02",
-          "explanation": "Ao assumir todos os tributos da remessa para que a CONTRATADA receba o valor cheio, o contrato cria um gross-up; a diretriz exige que os pagamentos sejam feitos pelo valor líquido, sem acréscimo ao preço, e não aceita cláusula de reajuste para cobrir retenções.",
-          "suggestion": "\"A CONTRATANTE efetuará as retenções tributárias exigidas pela legislação, e os pagamentos serão feitos pelo valor líquido, sem acréscimo ao preço.\"",
+          "explanation": "A cláusula 3.2 obriga a CONTRATANTE a arcar com todos os tributos da remessa para que a CONTRATADA receba o valor integral, o que equivale a acréscimo ao preço para cobrir retenções (gross-up) e impede a retenção na fonte; a diretriz exige que a contratante faça as retenções exigidas e pague o valor líquido, sem acréscimo ao preço.",
+          "suggestion": "\"A CONTRATANTE efetuará as retenções tributárias exigidas pela legislação brasileira, e os pagamentos serão feitos pelo valor líquido, sem acréscimo ao preço.\"",
           "severity": "media",
           "guidelineTitle": "Retenções na fonte",
           "guidelineText": "**Posição.** A contratante faz as retenções de tributos na fonte exigidas pela legislação e paga o valor líquido. Não aceitamos cláusula de reajuste para cobrir retenções, conhecida como gross-up.\n\n**Não aceitável.** Pagamentos \"livres de quaisquer retenções ou deduções\". Obrigação da contratante de acrescer ao preço o valor retido, de modo que a contratada receba o valor cheio. Proibição de reter tributos.\n\n**Redação sugerida.** \"A CONTRATANTE efetuará as retenções tributárias exigidas pela legislação, e os pagamentos serão feitos pelo valor líquido, sem acréscimo ao preço.\"",
@@ -2076,7 +1914,7 @@
           "clause": "6",
           "excerpt": "A CONTRATANTE manterá em sigilo as informações da CONTRATADA durante a vigência deste contrato.",
           "guideline": "CT-07",
-          "explanation": "A obrigação de sigilo recai só sobre a CONTRATANTE e termina com o contrato. A diretriz obrigatória exige sigilo mútuo que dure pelo menos cinco anos após o término.",
+          "explanation": "A obrigação de sigilo recai só sobre a CONTRATANTE e termina com o contrato; a diretriz exige sigilo para as duas partes por pelo menos cinco anos após o término, e considera não aceitável tanto a obrigação unilateral quanto o sigilo que termina junto com o contrato.",
           "suggestion": "\"As partes manterão em sigilo as informações confidenciais recebidas uma da outra durante a vigência deste contrato e por cinco anos após o seu término.\"",
           "severity": "media",
           "guidelineTitle": "Confidencialidade",
@@ -2089,10 +1927,10 @@
           "specialist": "contratual",
           "kind": "desvio",
           "clause": "2",
-          "excerpt": "o contrato será automaticamente renovado por períodos sucessivos de 36 (trinta e seis) meses, salvo oposição comunicada com 180 (cento e oitenta) dias de antecedência.",
+          "excerpt": "Findo o prazo, o contrato será automaticamente renovado por períodos sucessivos de 36 (trinta e seis) meses, salvo oposição comunicada com 180 (cento e oitenta) dias de antecedência.",
           "guideline": "CT-04",
-          "explanation": "O contrato prevê renovação automática por 36 meses, igual a três vezes o prazo inicial de 12 meses, com oposição em 180 dias de antecedência. A diretriz aceita renovação de no máximo 12 meses e prazo para oposição de até 90 dias (a redação sugerida usa 60).",
-          "suggestion": "\"O contrato será renovado por períodos sucessivos de doze meses, salvo se uma das partes comunicar a outra, por escrito, com sessenta dias de antecedência do término.\"",
+          "explanation": "O contrato prevê renovações automáticas de 36 meses e oposição com 180 dias de antecedência; a diretriz admite renovação de no máximo 12 meses e oposição com 60 dias, e classifica como não aceitável prazo de oposição superior a 90 dias.",
+          "suggestion": "\"Findo o prazo, o contrato será renovado por períodos sucessivos de 12 (doze) meses, salvo se uma das partes comunicar a outra, por escrito, com 60 (sessenta) dias de antecedência do término.\"",
           "severity": "baixa",
           "guidelineTitle": "Renovação automática",
           "guidelineText": "**Posição.** A renovação automática, ou prorrogação tácita, só é aceita se qualquer das partes puder se opor com sessenta dias de antecedência do fim da vigência e se cada renovação durar no máximo doze meses.\n\n**Não aceitável.** Renovação automática por prazo igual ao inicial quando o prazo inicial passa de doze meses. Prazo para se opor à renovação superior a noventa dias. Renovação automática sem possibilidade de oposição.\n\n**Redação sugerida.** \"O contrato será renovado por períodos sucessivos de doze meses, salvo se uma das partes comunicar a outra, por escrito, com sessenta dias de antecedência do término.\"",
@@ -2100,14 +1938,14 @@
           "note": ""
         },
         {
-          "id": "consultoria-exterior-8",
+          "id": "consultoria-exterior-7",
           "specialist": "tributaria",
           "kind": "desvio",
           "clause": "4",
           "excerpt": "O valor anual será pago integral e antecipadamente, em até 5 (cinco) dias da assinatura, sem direito a devolução em caso de rescisão.",
           "guideline": "TB-04",
-          "explanation": "O contrato prevê pagamento integral e antecipado do ano em até 5 dias da assinatura, sem devolução em caso de rescisão; quando representamos a contratante, a diretriz não aceita pagamento antecipado integral sem garantia de devolução proporcional e exige prazo de pelo menos 15 dias do recebimento da nota fiscal.",
-          "suggestion": "\"O pagamento será feito em trinta dias do recebimento da nota fiscal. A nota fiscal emitida com incorreção será devolvida, e o prazo recomeçará da reapresentação.\" Se houver antecipação, prever devolução proporcional ao período não prestado em caso de rescisão.",
+          "explanation": "A cláusula 4.1 prevê pagamento integral e antecipado do valor anual (USD 240.000,00) em até 5 dias da assinatura, sem devolução em caso de rescisão, e sem vinculação a nota fiscal válida. Quando representamos a contratante, a diretriz não aceita pagamento antecipado integral do período anual sem devolução proporcional, e exige vencimento de no mínimo trinta dias após o recebimento da nota fiscal válida.",
+          "suggestion": "\"O pagamento será feito em trinta dias do recebimento da nota fiscal válida. A nota fiscal emitida com incorreção será devolvida, e o prazo recomeçará da reapresentação. Em caso de rescisão, os valores pagos antecipadamente e correspondentes a período posterior à rescisão serão devolvidos proporcionalmente.\"",
           "severity": "baixa",
           "guidelineTitle": "Faturamento e prazo de pagamento",
           "guidelineText": "**Posição.** O pagamento vence no mínimo trinta dias depois do recebimento da nota fiscal válida, e a nota emitida com erro suspende o prazo até a correção.\n\n**Quando representamos a contratante.** Não aceitamos prazo de pagamento inferior a quinze dias do recebimento da nota fiscal. Não aceitamos pagamento antecipado integral do período anual sem garantia de devolução proporcional.\n\n**Quando representamos a contratada.** Não aceitamos prazo de pagamento superior a sessenta dias.\n\n**Redação sugerida.** \"O pagamento será feito em trinta dias do recebimento da nota fiscal. A nota fiscal emitida com incorreção será devolvida, e o prazo recomeçará da reapresentação.\"",
@@ -2121,8 +1959,8 @@
           "clause": "11",
           "excerpt": "Este contrato é regido pelas leis do Estado de Delaware, e as partes elegem os tribunais de Wilmington, Delaware, para dirimir qualquer controvérsia.",
           "guideline": "CT-08",
-          "explanation": "O contrato elege lei estrangeira (Delaware, EUA) e foro no exterior (Wilmington). A diretriz obrigatória exige lei brasileira e foro da comarca da sede do cliente, que é Belo Horizonte.",
-          "suggestion": "\"Fica eleito o foro da comarca de Belo Horizonte, Minas Gerais, para dirimir as questões oriundas deste contrato, que é regido pelas leis brasileiras.\"",
+          "explanation": "O contrato elege a lei de Delaware e o foro de Wilmington, no exterior; a diretriz, obrigatória, exige lei brasileira e foro da comarca da sede da CONTRATANTE, Belo Horizonte.",
+          "suggestion": "\"Este contrato é regido pelas leis brasileiras. Fica eleito o foro da comarca de Belo Horizonte, Minas Gerais, para dirimir as questões oriundas deste contrato.\"",
           "severity": "baixa",
           "guidelineTitle": "Foro e lei aplicável",
           "guidelineText": "**Posição.** Todo contrato indica o foro e a lei aplicável. O foro é o da comarca da sede do nosso cliente e a lei é a brasileira.\n\n**Não aceitável.** Contrato sem cláusula de foro. Foro no exterior ou lei estrangeira. Arbitragem em contratos de valor total inferior a dois milhões de reais, pelo custo do procedimento.\n\n**Aceitável.** Foro da comarca da capital do estado do cliente. Arbitragem, com sede no Brasil, em contratos a partir de dois milhões de reais.\n\n**Redação sugerida.** \"Fica eleito o foro da comarca de [sede do cliente] para dirimir as questões oriundas deste contrato, que é regido pelas leis brasileiras.\"",
@@ -2130,11 +1968,10 @@
           "note": ""
         }
       ],
-      "rejected": 0,
+      "rejected": 1,
       "failures": [],
       "assignments": {
         "contratual": [
-          "preâmbulo",
           "1",
           "2",
           "3",
@@ -2146,27 +1983,24 @@
           "11"
         ],
         "dados": [
-          "preâmbulo",
-          "7"
+          "7",
+          "8"
         ],
-        "trabalhista": [
-          "preâmbulo"
-        ],
+        "trabalhista": [],
         "tributaria": [
-          "preâmbulo",
           "3",
           "4"
         ]
       },
       "triageFallback": false,
-      "durationMs": 21421,
-      "costUsd": 0.00933719,
-      "modelCalls": 8,
+      "durationMs": 24087,
+      "costUsd": 0.012010575,
+      "modelCalls": 11,
       "usage": {
-        "inputTokens": 11239,
-        "outputTokens": 9912,
-        "cacheReadTokens": 13504,
-        "cacheWriteTokens": 24978
+        "inputTokens": 24739,
+        "outputTokens": 12051,
+        "cacheReadTokens": 33705,
+        "cacheWriteTokens": 25393
       },
       "trace": [
         {
@@ -2184,7 +2018,6 @@
           "name": "cláusulas distribuídas",
           "detail": {
             "contratual": [
-              "preâmbulo",
               "1",
               "2",
               "3",
@@ -2196,14 +2029,11 @@
               "11"
             ],
             "dados": [
-              "preâmbulo",
-              "7"
+              "7",
+              "8"
             ],
-            "trabalhista": [
-              "preâmbulo"
-            ],
+            "trabalhista": [],
             "tributaria": [
-              "preâmbulo",
               "3",
               "4"
             ]
@@ -2214,32 +2044,6 @@
           "agent": "pipeline",
           "name": "triagem",
           "detail": {}
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "trabalhista",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "preâmbulo",
-            "diretrizes": [
-              "TR-02",
-              "TR-01",
-              "TR-06"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "dados",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "preâmbulo",
-            "diretrizes": [
-              "PD-01",
-              "PD-04",
-              "PD-06"
-            ]
-          }
         },
         {
           "kind": "recuperacao",
@@ -2256,14 +2060,14 @@
         },
         {
           "kind": "recuperacao",
-          "agent": "tributaria",
+          "agent": "dados",
           "name": "recuperação inicial",
           "detail": {
-            "clausula": "preâmbulo",
+            "clausula": "8",
             "diretrizes": [
-              "TB-06",
-              "TB-04",
-              "TB-01"
+              "PD-07",
+              "PD-02",
+              "PD-01"
             ]
           }
         },
@@ -2298,24 +2102,11 @@
           "agent": "contratual",
           "name": "recuperação inicial",
           "detail": {
-            "clausula": "preâmbulo",
-            "diretrizes": [
-              "CT-08",
-              "CT-09",
-              "CT-01"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "contratual",
-          "name": "recuperação inicial",
-          "detail": {
             "clausula": "1",
             "diretrizes": [
               "CT-06",
               "CT-09",
-              "CT-01"
+              "CT-05"
             ]
           }
         },
@@ -2328,7 +2119,7 @@
             "diretrizes": [
               "CT-04",
               "CT-07",
-              "CT-01"
+              "CT-05"
             ]
           }
         },
@@ -2339,8 +2130,8 @@
           "detail": {
             "clausula": "3",
             "diretrizes": [
-              "CT-06",
               "CT-05",
+              "CT-06",
               "CT-09"
             ]
           }
@@ -2428,6 +2219,31 @@
           "agent": "trabalhista",
           "name": "claude-haiku-5-5",
           "detail": {
+            "parada": "tool_use",
+            "ferramentas": [
+              "buscar_no_manual"
+            ]
+          }
+        },
+        {
+          "kind": "ferramenta",
+          "agent": "trabalhista",
+          "name": "buscar_no_manual",
+          "detail": {
+            "consulta": "alocação de profissionais da contratada na contratante",
+            "diretrizes": [
+              "TR-01",
+              "TR-03",
+              "TR-02",
+              "TR-05"
+            ]
+          }
+        },
+        {
+          "kind": "modelo",
+          "agent": "trabalhista",
+          "name": "claude-haiku-5-5",
+          "detail": {
             "parada": "end_turn",
             "ferramentas": []
           }
@@ -2439,6 +2255,46 @@
           "detail": {
             "aceitos": 0,
             "reprovados": 0
+          }
+        },
+        {
+          "kind": "modelo",
+          "agent": "contratual",
+          "name": "claude-haiku-5-5",
+          "detail": {
+            "parada": "tool_use",
+            "ferramentas": [
+              "buscar_no_manual",
+              "buscar_no_manual"
+            ]
+          }
+        },
+        {
+          "kind": "ferramenta",
+          "agent": "contratual",
+          "name": "buscar_no_manual",
+          "detail": {
+            "consulta": "tributos sobre remessa para o exterior, preço líquido, gross-up",
+            "diretrizes": [
+              "CT-05",
+              "CT-06",
+              "CT-08",
+              "CT-01"
+            ]
+          }
+        },
+        {
+          "kind": "ferramenta",
+          "agent": "contratual",
+          "name": "buscar_no_manual",
+          "detail": {
+            "consulta": "pagamento antecipado sem devolução em caso de rescisão",
+            "diretrizes": [
+              "CT-02",
+              "CT-03",
+              "CT-06",
+              "CT-01"
+            ]
           }
         },
         {
@@ -2469,7 +2325,6 @@
               "registrar_achado",
               "registrar_achado",
               "registrar_achado",
-              "registrar_achado",
               "registrar_achado"
             ]
           }
@@ -2482,6 +2337,18 @@
             "tipo": "desvio",
             "clausula": "3",
             "diretriz": "TB-06",
+            "trecho": "Pelos serviços, a CONTRATANTE pagará à CONTRATADA USD 240.000,00 (duzentos e quarenta mil dólares dos Estados Unidos) por ano. [...] O preço é líquido de tributos brasileiros: a CONTRATANTE arcará com todos os tributos incidentes sobre a remessa, de modo que a CONTRATADA receba o valor integral.",
+            "resultado": "REPROVADO: a omissão com [...] pulou só 6 caracteres do contrato. Copie esse pedaço inteiro em vez de omitir."
+          }
+        },
+        {
+          "kind": "ferramenta",
+          "agent": "tributaria",
+          "name": "registrar_achado",
+          "detail": {
+            "tipo": "desvio",
+            "clausula": "3",
+            "diretriz": "TB-02",
             "trecho": "O preço é líquido de tributos brasileiros: a CONTRATANTE arcará com todos os tributos incidentes sobre a remessa, de modo que a CONTRATADA receba o valor integral.",
             "resultado": "REGISTRADO. 1 achado(s) registrado(s) até agora."
           }
@@ -2504,10 +2371,21 @@
           "name": "registrar_achado",
           "detail": {
             "tipo": "desvio",
-            "clausula": "3",
-            "diretriz": "TB-02",
-            "trecho": "a CONTRATANTE arcará com todos os tributos incidentes sobre a remessa, de modo que a CONTRATADA receba o valor integral.",
+            "clausula": "4",
+            "diretriz": "TB-04",
+            "trecho": "O valor anual será pago integral e antecipadamente, em até 5 (cinco) dias da assinatura, sem direito a devolução em caso de rescisão.",
             "resultado": "REGISTRADO. 3 achado(s) registrado(s) até agora."
+          }
+        },
+        {
+          "kind": "modelo",
+          "agent": "tributaria",
+          "name": "claude-haiku-5-5",
+          "detail": {
+            "parada": "tool_use",
+            "ferramentas": [
+              "registrar_achado"
+            ]
           }
         },
         {
@@ -2518,38 +2396,8 @@
             "tipo": "desvio",
             "clausula": "3",
             "diretriz": "TB-06",
-            "trecho": "USD 240.000,00 (duzentos e quarenta mil dólares dos Estados Unidos) por ano.",
-            "resultado": "JÁ REGISTRADO: esse par de cláusula e diretriz já está registrado. Siga para o próximo ponto."
-          }
-        },
-        {
-          "kind": "ferramenta",
-          "agent": "tributaria",
-          "name": "registrar_achado",
-          "detail": {
-            "tipo": "desvio",
-            "clausula": "4",
-            "diretriz": "TB-04",
-            "trecho": "O valor anual será pago integral e antecipadamente, em até 5 (cinco) dias da assinatura, sem direito a devolução em caso de rescisão.",
+            "trecho": "O preço é líquido de tributos brasileiros: a CONTRATANTE arcará com todos os tributos incidentes sobre a remessa, de modo que a CONTRATADA receba o valor integral.",
             "resultado": "REGISTRADO. 4 achado(s) registrado(s) até agora."
-          }
-        },
-        {
-          "kind": "modelo",
-          "agent": "tributaria",
-          "name": "claude-haiku-5-5",
-          "detail": {
-            "parada": "end_turn",
-            "ferramentas": []
-          }
-        },
-        {
-          "kind": "conferencia",
-          "agent": "tributaria",
-          "name": "achados conferidos",
-          "detail": {
-            "aceitos": 4,
-            "reprovados": 0
           }
         },
         {
@@ -2574,7 +2422,7 @@
             "tipo": "desvio",
             "clausula": "2",
             "diretriz": "CT-04",
-            "trecho": "o contrato será automaticamente renovado por períodos sucessivos de 36 (trinta e seis) meses, salvo oposição comunicada com 180 (cento e oitenta) dias de antecedência.",
+            "trecho": "Findo o prazo, o contrato será automaticamente renovado por períodos sucessivos de 36 (trinta e seis) meses, salvo oposição comunicada com 180 (cento e oitenta) dias de antecedência.",
             "resultado": "REGISTRADO. 1 achado(s) registrado(s) até agora."
           }
         },
@@ -2586,7 +2434,7 @@
             "tipo": "desvio",
             "clausula": "5",
             "diretriz": "CT-06",
-            "trecho": "permanecerão de propriedade exclusiva da CONTRATADA, que concederá à CONTRATANTE licença de uso não exclusiva durante a vigência.",
+            "trecho": "Todos os modelos, códigos-fonte e relatórios desenvolvidos no âmbito deste contrato permanecerão de propriedade exclusiva da CONTRATADA, que concederá à CONTRATANTE licença de uso não exclusiva durante a vigência.",
             "resultado": "REGISTRADO. 2 achado(s) registrado(s) até agora."
           }
         },
@@ -2630,6 +2478,36 @@
           "detail": {
             "aceitos": 4,
             "reprovados": 0
+          }
+        },
+        {
+          "kind": "modelo",
+          "agent": "tributaria",
+          "name": "claude-haiku-5-5",
+          "detail": {
+            "parada": "end_turn",
+            "ferramentas": []
+          }
+        },
+        {
+          "kind": "conferencia",
+          "agent": "tributaria",
+          "name": "achado reprovado",
+          "detail": {
+            "tipo": "desvio",
+            "clausula": "3",
+            "diretriz": "TB-06",
+            "trecho": "Pelos serviços, a CONTRATANTE pagará à CONTRATADA USD 240.000,00 (duzentos e quarenta mil dólares dos Estados Unidos) por ano. [...] O preço é líquido de tributos brasileiros: a CONTRATANTE arcará com todos os tributos incidentes sobre a remessa, de modo que a CONTRATADA receba o valor integral.",
+            "motivo": "a omissão com [...] pulou só 6 caracteres do contrato. Copie esse pedaço inteiro em vez de omitir."
+          }
+        },
+        {
+          "kind": "conferencia",
+          "agent": "tributaria",
+          "name": "achados conferidos",
+          "detail": {
+            "aceitos": 4,
+            "reprovados": 1
           }
         },
         {
@@ -2711,7 +2589,7 @@
         {
           "number": "7",
           "heading": "CLÁUSULA SÉTIMA – DO LIMITE DE RESPONSABILIDADE",
-          "text": "CLÁUSULA SÉTIMA – DO LIMITE DE RESPONSABILIDADE\nA responsabilidade total de cada parte fica limitada ao valor pago nos 12 (doze) meses anteriores ao evento, exceto nos casos de dolo, culpa grave, violação de confidencialidade, de proteção de dados pessoais ou de propriedade intelectual."
+          "text": "CLÁUSULA SÉTIMA – DO LIMITE DE RESPONSABILIDADE\nA responsabilidade total de cada parte fica limitada ao valor pago nos 12 (doze) meses anteriores ao evento, exceto nos casos de dolo, culpa grave, violação de confidencialidade, de proteção de dados pessoais ou de propriedade intelectual.\nParágrafo único. Nenhuma das partes responde por lucros cessantes nem por danos indiretos."
         },
         {
           "number": "8",
@@ -2749,38 +2627,7 @@
           "text": "CLÁUSULA DÉCIMA QUARTA – DO FORO\nFica eleito o foro da comarca de São Paulo, Estado de São Paulo, para dirimir as questões oriundas deste contrato, que é regido pelas leis brasileiras.\n\nSão Paulo, 20 de dezembro de 2026.\n\nCONDOMÍNIO EMPRESARIAL JARDINS\nATLAS MANUTENÇÃO PREDIAL LTDA."
         }
       ],
-      "findings": [
-        {
-          "id": "controle-1",
-          "specialist": "contratual",
-          "kind": "desvio",
-          "clause": "6",
-          "excerpt": "reembolsando condenações, custas e honorários, obrigação que não se sujeita ao limite de responsabilidade deste contrato.",
-          "guideline": "CT-01",
-          "explanation": "O parágrafo único tira da limitação de responsabilidade a indenização trabalhista da CONTRATADA, sem teto, enquanto a diretriz, na posição da contratada, busca teto de doze meses do valor pago no contrato.",
-          "suggestion": "Incluir a indenização trabalhista no teto de doze meses do valor pago: \"...reembolsando condenações, custas e honorários, dentro do limite de responsabilidade previsto na Cláusula Sétima.\"",
-          "severity": "alta",
-          "guidelineTitle": "Limitação de responsabilidade",
-          "guidelineText": "**Posição.** O teto de indenização, também chamado de limite de responsabilidade ou cap, deve corresponder a pelo menos doze meses do valor pago no contrato.\n\n**Quando representamos a contratante.** Não aceitamos teto inferior a doze meses do valor do contrato. Não aceitamos que o teto alcance danos causados por dolo ou culpa grave, violação de confidencialidade, violação de proteção de dados pessoais ou infração de propriedade intelectual: essas hipóteses ficam fora do teto. Não aceitamos exclusão total de responsabilidade da contratada.\n\n**Quando representamos a contratada.** Buscamos teto de doze meses e a exclusão de lucros cessantes e danos indiretos. Teto acima de vinte e quatro meses depende de aprovação do sócio.\n\n**Redação sugerida.** \"A responsabilidade total de cada parte fica limitada ao valor pago nos doze meses anteriores ao evento, exceto nos casos de dolo, culpa grave, violação de confidencialidade, de proteção de dados pessoais ou de propriedade intelectual.\"",
-          "decision": "pendente",
-          "note": ""
-        },
-        {
-          "id": "controle-2",
-          "specialist": "contratual",
-          "kind": "desvio",
-          "clause": "7",
-          "excerpt": "A responsabilidade total de cada parte fica limitada ao valor pago nos 12 (doze) meses anteriores ao evento",
-          "guideline": "CT-01",
-          "explanation": "O teto de 12 meses do valor pago está correto, mas a cláusula não exclui lucros cessantes nem danos indiretos, que a diretriz (posição da contratada) busca excluir junto com o teto.",
-          "suggestion": "Acrescentar: \"Em nenhuma hipótese responderá a parte por lucros cessantes ou danos indiretos.\" após a frase do teto.",
-          "severity": "alta",
-          "guidelineTitle": "Limitação de responsabilidade",
-          "guidelineText": "**Posição.** O teto de indenização, também chamado de limite de responsabilidade ou cap, deve corresponder a pelo menos doze meses do valor pago no contrato.\n\n**Quando representamos a contratante.** Não aceitamos teto inferior a doze meses do valor do contrato. Não aceitamos que o teto alcance danos causados por dolo ou culpa grave, violação de confidencialidade, violação de proteção de dados pessoais ou infração de propriedade intelectual: essas hipóteses ficam fora do teto. Não aceitamos exclusão total de responsabilidade da contratada.\n\n**Quando representamos a contratada.** Buscamos teto de doze meses e a exclusão de lucros cessantes e danos indiretos. Teto acima de vinte e quatro meses depende de aprovação do sócio.\n\n**Redação sugerida.** \"A responsabilidade total de cada parte fica limitada ao valor pago nos doze meses anteriores ao evento, exceto nos casos de dolo, culpa grave, violação de confidencialidade, de proteção de dados pessoais ou de propriedade intelectual.\"",
-          "decision": "pendente",
-          "note": ""
-        }
-      ],
+      "findings": [],
       "rejected": 0,
       "failures": [],
       "assignments": {
@@ -2788,22 +2635,28 @@
           "1",
           "2",
           "3",
+          "4",
           "6",
           "7",
           "8",
           "9",
           "10",
+          "11",
           "12",
+          "13",
           "14"
         ],
         "dados": [
           "7",
-          "11"
+          "10",
+          "11",
+          "12"
         ],
         "trabalhista": [
           "1",
           "2",
           "6",
+          "12",
           "13"
         ],
         "tributaria": [
@@ -2815,14 +2668,14 @@
         ]
       },
       "triageFallback": false,
-      "durationMs": 19798,
-      "costUsd": 0.008884330000000001,
+      "durationMs": 14891,
+      "costUsd": 0.01011874,
       "modelCalls": 9,
       "usage": {
-        "inputTokens": 12804,
-        "outputTokens": 7434,
-        "cacheReadTokens": 21893,
-        "cacheWriteTokens": 29344
+        "inputTokens": 20011,
+        "outputTokens": 7713,
+        "cacheReadTokens": 31564,
+        "cacheWriteTokens": 31564
       },
       "trace": [
         {
@@ -2843,22 +2696,28 @@
               "1",
               "2",
               "3",
+              "4",
               "6",
               "7",
               "8",
               "9",
               "10",
+              "11",
               "12",
+              "13",
               "14"
             ],
             "dados": [
               "7",
-              "11"
+              "10",
+              "11",
+              "12"
             ],
             "trabalhista": [
               "1",
               "2",
               "6",
+              "12",
               "13"
             ],
             "tributaria": [
@@ -2884,8 +2743,21 @@
             "clausula": "7",
             "diretrizes": [
               "PD-07",
-              "PD-02",
-              "PD-01"
+              "PD-01",
+              "PD-02"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "dados",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "10",
+            "diretrizes": [
+              "PD-01",
+              "PD-05",
+              "PD-07"
             ]
           }
         },
@@ -2899,6 +2771,19 @@
               "PD-02",
               "PD-01",
               "PD-05"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "dados",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "12",
+            "diretrizes": [
+              "PD-03",
+              "PD-01",
+              "PD-07"
             ]
           }
         },
@@ -2946,11 +2831,193 @@
           "agent": "trabalhista",
           "name": "recuperação inicial",
           "detail": {
+            "clausula": "12",
+            "diretrizes": [
+              "TR-05",
+              "TR-01",
+              "TR-06"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "trabalhista",
+          "name": "recuperação inicial",
+          "detail": {
             "clausula": "13",
             "diretrizes": [
               "TR-05",
               "TR-06",
               "TR-02"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "contratual",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "1",
+            "diretrizes": [
+              "CT-09",
+              "CT-01",
+              "CT-10"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "contratual",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "2",
+            "diretrizes": [
+              "CT-09",
+              "CT-06",
+              "CT-10"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "contratual",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "3",
+            "diretrizes": [
+              "CT-05",
+              "CT-01",
+              "CT-09"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "contratual",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "4",
+            "diretrizes": [
+              "CT-03",
+              "CT-05",
+              "CT-01"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "contratual",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "6",
+            "diretrizes": [
+              "CT-01",
+              "CT-09",
+              "CT-06"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "contratual",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "7",
+            "diretrizes": [
+              "CT-01",
+              "CT-07",
+              "CT-03"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "contratual",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "8",
+            "diretrizes": [
+              "CT-04",
+              "CT-07",
+              "CT-01"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "contratual",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "9",
+            "diretrizes": [
+              "CT-03",
+              "CT-02",
+              "CT-01"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "contratual",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "10",
+            "diretrizes": [
+              "CT-07",
+              "CT-09",
+              "CT-01"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "contratual",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "11",
+            "diretrizes": [
+              "CT-01",
+              "CT-06",
+              "CT-09"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "contratual",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "12",
+            "diretrizes": [
+              "CT-10",
+              "CT-07",
+              "CT-02"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "contratual",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "13",
+            "diretrizes": [
+              "CT-07",
+              "CT-03",
+              "CT-01"
+            ]
+          }
+        },
+        {
+          "kind": "recuperacao",
+          "agent": "contratual",
+          "name": "recuperação inicial",
+          "detail": {
+            "clausula": "14",
+            "diretrizes": [
+              "CT-08",
+              "CT-06",
+              "CT-01"
             ]
           }
         },
@@ -3020,136 +3087,6 @@
           }
         },
         {
-          "kind": "recuperacao",
-          "agent": "contratual",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "1",
-            "diretrizes": [
-              "CT-09",
-              "CT-10",
-              "CT-03"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "contratual",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "2",
-            "diretrizes": [
-              "CT-09",
-              "CT-06",
-              "CT-10"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "contratual",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "3",
-            "diretrizes": [
-              "CT-05",
-              "CT-01",
-              "CT-09"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "contratual",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "6",
-            "diretrizes": [
-              "CT-01",
-              "CT-09",
-              "CT-06"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "contratual",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "7",
-            "diretrizes": [
-              "CT-01",
-              "CT-07",
-              "CT-09"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "contratual",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "8",
-            "diretrizes": [
-              "CT-04",
-              "CT-07",
-              "CT-01"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "contratual",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "9",
-            "diretrizes": [
-              "CT-03",
-              "CT-02",
-              "CT-10"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "contratual",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "10",
-            "diretrizes": [
-              "CT-07",
-              "CT-09",
-              "CT-01"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "contratual",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "12",
-            "diretrizes": [
-              "CT-10",
-              "CT-07",
-              "CT-02"
-            ]
-          }
-        },
-        {
-          "kind": "recuperacao",
-          "agent": "contratual",
-          "name": "recuperação inicial",
-          "detail": {
-            "clausula": "14",
-            "diretrizes": [
-              "CT-08",
-              "CT-06",
-              "CT-09"
-            ]
-          }
-        },
-        {
           "kind": "modelo",
           "agent": "tributaria",
           "name": "claude-haiku-5-5",
@@ -3162,21 +3099,17 @@
           }
         },
         {
-          "kind": "modelo",
-          "agent": "trabalhista",
-          "name": "claude-haiku-5-5",
+          "kind": "ferramenta",
+          "agent": "tributaria",
+          "name": "buscar_no_manual",
           "detail": {
-            "parada": "end_turn",
-            "ferramentas": []
-          }
-        },
-        {
-          "kind": "conferencia",
-          "agent": "trabalhista",
-          "name": "achados conferidos",
-          "detail": {
-            "aceitos": 0,
-            "reprovados": 0
+            "consulta": "retenção de pagamento por obrigações trabalhistas",
+            "diretrizes": [
+              "TB-05",
+              "TB-04",
+              "TB-02",
+              "TB-06"
+            ]
           }
         },
         {
@@ -3194,22 +3127,8 @@
           }
         },
         {
-          "kind": "ferramenta",
-          "agent": "tributaria",
-          "name": "buscar_no_manual",
-          "detail": {
-            "consulta": "retenção de pagamento por falta de comprovantes trabalhistas",
-            "diretrizes": [
-              "TB-05",
-              "TB-04",
-              "TB-02",
-              "TB-06"
-            ]
-          }
-        },
-        {
           "kind": "modelo",
-          "agent": "dados",
+          "agent": "trabalhista",
           "name": "claude-haiku-5-5",
           "detail": {
             "parada": "tool_use",
@@ -3220,15 +3139,15 @@
         },
         {
           "kind": "ferramenta",
-          "agent": "dados",
+          "agent": "trabalhista",
           "name": "buscar_no_manual",
           "detail": {
-            "consulta": "limite de responsabilidade exceção proteção de dados pessoais operador",
+            "consulta": "subcontratação de profissionais responsabilidade trabalhista da subcontratada",
             "diretrizes": [
-              "PD-01",
-              "PD-06",
-              "PD-03",
-              "PD-04"
+              "TR-04",
+              "TR-01",
+              "TR-05",
+              "TR-02"
             ]
           }
         },
@@ -3252,7 +3171,7 @@
         },
         {
           "kind": "modelo",
-          "agent": "dados",
+          "agent": "trabalhista",
           "name": "claude-haiku-5-5",
           "detail": {
             "parada": "end_turn",
@@ -3261,11 +3180,23 @@
         },
         {
           "kind": "conferencia",
-          "agent": "dados",
+          "agent": "trabalhista",
           "name": "achados conferidos",
           "detail": {
             "aceitos": 0,
             "reprovados": 0
+          }
+        },
+        {
+          "kind": "modelo",
+          "agent": "dados",
+          "name": "claude-haiku-5-5",
+          "detail": {
+            "parada": "tool_use",
+            "ferramentas": [
+              "buscar_no_manual",
+              "buscar_no_manual"
+            ]
           }
         },
         {
@@ -3275,33 +3206,98 @@
           "detail": {
             "parada": "tool_use",
             "ferramentas": [
-              "registrar_achado",
-              "registrar_achado"
+              "buscar_no_manual",
+              "buscar_no_manual",
+              "buscar_no_manual"
             ]
           }
         },
         {
           "kind": "ferramenta",
           "agent": "contratual",
-          "name": "registrar_achado",
+          "name": "buscar_no_manual",
           "detail": {
-            "tipo": "desvio",
-            "clausula": "6",
-            "diretriz": "CT-01",
-            "trecho": "reembolsando condenações, custas e honorários, obrigação que não se sujeita ao limite de responsabilidade deste contrato.",
-            "resultado": "REGISTRADO. 1 achado(s) registrado(s) até agora."
+            "consulta": "multa por atraso no pagamento juros de mora",
+            "diretrizes": [
+              "CT-03",
+              "CT-01",
+              "CT-09",
+              "CT-08"
+            ]
+          }
+        },
+        {
+          "kind": "ferramenta",
+          "agent": "dados",
+          "name": "buscar_no_manual",
+          "detail": {
+            "consulta": "limite de responsabilidade e exceções para dados pessoais",
+            "diretrizes": [
+              "PD-06",
+              "PD-01",
+              "PD-04",
+              "PD-05"
+            ]
+          }
+        },
+        {
+          "kind": "ferramenta",
+          "agent": "dados",
+          "name": "buscar_no_manual",
+          "detail": {
+            "consulta": "devolução ou eliminação de dados pessoais ao término do contrato",
+            "diretrizes": [
+              "PD-05",
+              "PD-01",
+              "PD-06",
+              "PD-02"
+            ]
           }
         },
         {
           "kind": "ferramenta",
           "agent": "contratual",
-          "name": "registrar_achado",
+          "name": "buscar_no_manual",
           "detail": {
-            "tipo": "desvio",
-            "clausula": "7",
-            "diretriz": "CT-01",
-            "trecho": "A responsabilidade total de cada parte fica limitada ao valor pago nos 12 (doze) meses anteriores ao evento",
-            "resultado": "REGISTRADO. 2 achado(s) registrado(s) até agora."
+            "consulta": "não aliciamento de profissionais multa contratação de empregado da outra parte",
+            "diretrizes": [
+              "CT-03",
+              "CT-10",
+              "CT-01",
+              "CT-09"
+            ]
+          }
+        },
+        {
+          "kind": "ferramenta",
+          "agent": "contratual",
+          "name": "buscar_no_manual",
+          "detail": {
+            "consulta": "proteção de dados pessoais operadora incidente de segurança prazo de comunicação",
+            "diretrizes": [
+              "CT-01",
+              "CT-07",
+              "CT-04",
+              "CT-03"
+            ]
+          }
+        },
+        {
+          "kind": "modelo",
+          "agent": "dados",
+          "name": "claude-haiku-5-5",
+          "detail": {
+            "parada": "end_turn",
+            "ferramentas": []
+          }
+        },
+        {
+          "kind": "conferencia",
+          "agent": "dados",
+          "name": "achados conferidos",
+          "detail": {
+            "aceitos": 0,
+            "reprovados": 0
           }
         },
         {
@@ -3318,7 +3314,7 @@
           "agent": "contratual",
           "name": "achados conferidos",
           "detail": {
-            "aceitos": 2,
+            "aceitos": 0,
             "reprovados": 0
           }
         },
@@ -3335,23 +3331,6 @@
           "detail": {}
         },
         {
-          "kind": "modelo",
-          "agent": "resumo",
-          "name": "claude-haiku-5-5",
-          "detail": {
-            "parada": "end_turn",
-            "ferramentas": []
-          }
-        },
-        {
-          "kind": "conferencia",
-          "agent": "resumo",
-          "name": "resumo conferido",
-          "detail": {
-            "origem": "modelo"
-          }
-        },
-        {
           "kind": "etapa",
           "agent": "pipeline",
           "name": "resumo",
@@ -3363,49 +3342,48 @@
   "questions": [
     {
       "pergunta": "Qual o teto de responsabilidade que aceitamos quando representamos a contratante?",
-      "answer": "Quando representamos a contratante, não aceitamos teto inferior a doze meses do valor do contrato. Pela posição geral do manual, o teto deve corresponder a pelo menos doze meses do valor pago [CT-01]. Também não aceitamos que o teto alcance danos por dolo ou culpa grave, violação de confidencialidade, violação de proteção de dados pessoais ou infração de propriedade intelectual, pois essas hipóteses ficam fora do teto. Não aceitamos, ainda, a exclusão total da responsabilidade da contratada [CT-01].\n\nA redação sugerida pelo manual limita a responsabilidade total de cada parte ao valor pago nos doze meses anteriores ao evento, ressalvadas essas hipóteses [CT-01]. O manual não trata de uma posição específica sobre a exclusão de lucros cessantes e danos indiretos quando representamos a contratante.",
+      "answer": "Quando representamos a contratante, não aceitamos teto inferior a doze meses do valor do contrato. O teto também não pode alcançar danos causados por dolo ou culpa grave, violação de confidencialidade, violação de proteção de dados pessoais ou infração de propriedade intelectual, que ficam fora do limite. Também não aceitamos exclusão total de responsabilidade da contratada. [CT-01]\n\nA diretriz indica que reembolsos de condenações trabalhistas ficam fora do teto, mas a regra específica está no manual de terceirização, que não foi consultado nesta pesquisa. A redação sugerida pelo manual limita a responsabilidade de cada parte ao valor pago nos doze meses anteriores ao evento, com as exceções listadas. [CT-01]",
       "grounded": true,
       "specialist": "contratual",
       "citations": [
         "CT-01"
       ],
-      "costUsd": 0.0008575000000000001,
-      "durationMs": 4785
+      "costUsd": 0.0009014,
+      "durationMs": 4318
     },
     {
       "pergunta": "Em quanto tempo a contratada precisa avisar sobre um vazamento de dados?",
-      "answer": "O manual fixa o prazo de quarenta e oito horas, contadas da ciência do incidente. A contratada deve comunicar ao controlador qualquer incidente de segurança com dados pessoais, como vazamento, acesso não autorizado ou perda, informando o ocorrido, os dados afetados e as medidas tomadas [PD-02]. Prazo acima de setenta e duas horas, prazo indefinido como \"assim que possível\", ou comunicação restrita a incidentes \"confirmados\" são considerados não aceitáveis [PD-02].",
+      "answer": "Pelo manual, o operador deve comunicar o controlador sobre qualquer incidente de segurança com dados pessoais, como vazamento, acesso não autorizado ou perda, em até quarenta e oito horas da ciência do incidente. A comunicação precisa trazer a descrição do ocorrido, os dados afetados e as medidas tomadas. Prazo superior a setenta e duas horas, prazo indefinido como \"assim que possível\" e comunicação limitada a incidentes \"confirmados\" ou \"relevantes\" a critério do operador são considerados não aceitáveis [PD-02].\n\nO manual trata do prazo de comunicação, mas não fixa quem deve fazer a notificação às autoridades ou aos titulares; sobre esse ponto não há diretriz.",
       "grounded": true,
       "specialist": "dados",
       "citations": [
         "PD-02"
       ],
-      "costUsd": 0.0007139000000000001,
-      "durationMs": 3658
+      "costUsd": 0.000595,
+      "durationMs": 3133
     },
     {
       "pergunta": "Podemos aceitar cláusula de gross-up?",
-      "answer": "Não. O manual diz que o escritório não aceita cláusula de gross-up, isto é, reajuste do preço para cobrir retenções, de modo que a contratada receba o valor cheio [TB-02]. A posição sugerida é que a contratante faça as retenções exigidas pela legislação e pague o valor líquido, sem acréscimo ao preço [TB-02].\n\nEm contrato com prestador no exterior, o manual trata a remessa de forma semelhante: os tributos incidentes são retidos conforme a legislação brasileira e deduzidos do valor a pagar, e não se assume preço \"líquido de tributos brasileiros\" sem aprovação do sócio da área tributária [TB-06]. Para a revisão do preço por mudança de tributos, vale a regra de que a revisão é para mais ou para menos, mediante demonstração do impacto [TB-03].",
+      "answer": "Não. O manual diz que o escritório não aceita cláusula de reajuste para cobrir retenções na fonte, que é o gross-up. A posição é que a contratante faz as retenções exigidas pela legislação e paga o valor líquido, sem acréscimo ao preço [TB-02]. São inaceitáveis cláusulas de pagamento \"livres de quaisquer retenções ou deduções\" e qualquer obrigação de acrescer ao preço o valor retido [TB-02].\n\nSe a cláusula precisar de redação, o manual sugere: \"A CONTRATANTE efetuará as retenções tributárias exigidas pela legislação, e os pagamentos serão feitos pelo valor líquido, sem acréscimo ao preço\" [TB-02]. O manual não trata de eventual exceção aprovada por sócio para esse ponto, por isso qualquer desvio precisaria de orientação direta da área tributária.",
       "grounded": true,
       "specialist": "tributaria",
       "citations": [
-        "TB-02",
-        "TB-06",
-        "TB-03"
+        "TB-02"
       ],
-      "costUsd": 0.0007289,
-      "durationMs": 3099
+      "costUsd": 0.0007408000000000001,
+      "durationMs": 3054
     },
     {
       "pergunta": "A contratante pode controlar o ponto dos profissionais terceirizados?",
-      "answer": "A contratante não pode controlar o ponto dos profissionais da contratada. O manual diz que o contrato não pode prever que a contratante controle a jornada deles, dê ordens diretas ou aplique advertências, pois a relação passa por um preposto da contratada. Também aponta como cláusula a ser barrada qualquer descrição de controle de ponto, supervisão direta ou definição de horário pela contratante, por sustentar pedido de vínculo de emprego [TR-01]. A redação sugerida define que a contratada dirige os serviços com autonomia e que a contratante não exerce poder de direção ou disciplinar sobre os profissionais [TR-01].",
+      "answer": "Não. Segundo o manual, o contrato não pode prever que a contratante controle a jornada dos profissionais da contratada, dê ordens diretas a eles, aprove férias ou aplique advertências. A relação entre as empresas deve passar por um preposto da contratada [TR-01]. A posição é a mesma nos dois lados: se o escritório representa a contratante, o manual manda apontar qualquer cláusula de controle de ponto, supervisão direta, definição de horário ou poder disciplinar sobre os profissionais alocados, por ser o desenho que sustenta pedido de vínculo de emprego. Se representa a contratada, a mesma cláusula deve ser apontada porque esvazia a autonomia dela sobre a própria equipe [TR-01].\n\nO manual traz também a redação sugerida para essa parte: a contratada dirigirá os serviços com autonomia, por meio de preposto, e a contratante não exercerá poder de direção ou disciplinar sobre os profissionais da contratada [TR-01]. Sobre a comprovação de encargos trabalhistas e previdenciários dos profissionais, que é outro ponto de controle da relação, o manual exige apresentação mensal de comprovantes com direito de retenção do pagamento [TR-03].",
       "grounded": true,
       "specialist": "trabalhista",
       "citations": [
-        "TR-01"
+        "TR-01",
+        "TR-03"
       ],
-      "costUsd": 0.0007485,
-      "durationMs": 3157
+      "costUsd": 0.0009354999999999999,
+      "durationMs": 4999
     },
     {
       "pergunta": "Qual o prazo de garantia que exigimos na compra de equipamentos?",
@@ -3413,8 +3391,8 @@
       "grounded": false,
       "specialist": "geral",
       "citations": [],
-      "costUsd": 0.00041950000000000006,
-      "durationMs": 2204
+      "costUsd": 0.0009071000000000001,
+      "durationMs": 3607
     },
     {
       "pergunta": "Qual a nossa posição sobre cláusula de earn-out na compra de empresas?",
@@ -3422,8 +3400,8 @@
       "grounded": false,
       "specialist": "geral",
       "citations": [],
-      "costUsd": 0.00047630000000000003,
-      "durationMs": 2380
+      "costUsd": 0.0006865,
+      "durationMs": 2728
     },
     {
       "pergunta": "Quanto o escritório cobra por hora de um sócio?",
@@ -3431,8 +3409,8 @@
       "grounded": false,
       "specialist": "geral",
       "citations": [],
-      "costUsd": 0.00048380000000000005,
-      "durationMs": 2053
+      "costUsd": 0.0010121,
+      "durationMs": 5957
     }
   ]
 }

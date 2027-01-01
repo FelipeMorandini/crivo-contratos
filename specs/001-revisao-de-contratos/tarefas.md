@@ -63,10 +63,10 @@ testes dela passando.
 
 - [x] T080 Contratos de exemplo com desvios plantados e gabarito
 - [x] T081 Testes de integração com o Weaviate real
-- [ ] T082 Avaliação com o modelo real — CS-1 a CS-6, RNF-02, RNF-03
-- [ ] T083 Script de rastreabilidade requisito → teste
-- [ ] T084 Teste das dependências entre módulos
-- [ ] T085 Revisão independente contra a especificação e refatoração
+- [x] T082 Avaliação com o modelo real — CS-1 a CS-6, RNF-02, RNF-03
+- [x] T083 Script de rastreabilidade requisito → teste
+- [x] T084 Teste das dependências entre módulos
+- [x] T085 Revisão independente contra a especificação e refatoração
 - [ ] T086 Documentação: README, arquitetura, observabilidade, histórico de uso de IA
 
 ## Ferramentas de IA do projeto (em paralelo)

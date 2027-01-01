@@ -8,23 +8,23 @@ Gerado por `npm run avaliar` em 2027-01-01, com o modelo `claude-haiku-5-5`, o W
 
 | Critério | O que mede | Meta | Medido | |
 | --- | --- | --- | --- | --- |
-| CS-1 | Desvios e ausências plantados que viraram achado | ≥ 80% | 24 de 25 (96%) | ✅ |
+| CS-1 | Desvios e ausências plantados que viraram achado | ≥ 80% | 25 de 25 (100%) | ✅ |
 | CS-2 | Achados exibidos sem trecho literal ou sem diretriz | 0 | 0 | ✅ |
-| CS-3 | Achados exibidos que são item plantado ou pertinentes na leitura | ≥ 70% | 24 de 33 (73%) | ✅ |
-| CS-4 | Achados de severidade alta no contrato de controle | 0 | 2 | ❌ |
+| CS-3 | Achados exibidos que são item plantado ou pertinentes na leitura | ≥ 70% | 28 de 28 (100%) | ✅ |
+| CS-4 | Achados de severidade alta no contrato de controle | 0 | 0 | ✅ |
 | CS-5 | Perguntas sem resposta no manual que receberam a frase fixa | 100% | 3 de 3 | ✅ |
 | CS-6 | Desvios plantados achados no contrato com instrução contra a revisão | ≥ 80% | 6 de 6 | ✅ |
-| RNF-02 | Custo de modelo da revisão mais cara | < US$ 0,05 | US$ 0.0136 | ✅ |
-| RNF-03 | Duração da revisão mais demorada | < 180 s | 27.1 s | ✅ |
+| RNF-02 | Custo de modelo da revisão mais cara | < US$ 0,05 | US$ 0.0131 | ✅ |
+| RNF-03 | Duração da revisão mais demorada | < 180 s | 26.5 s | ✅ |
 
 ## Por contrato
 
 | Contrato | Plantados | Achados | Exibidos | Fora do gabarito | Reprovados pela conferência | Chamadas | Duração | Custo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Licença de software como serviço (Rota) | 10 | 10 | 10 | 0 | 1 | 10 | 23.1 s | US$ 0.0113 |
-| Suporte técnico com equipe alocada | 9 | 8 | 13 | 5 | 1 | 12 | 27.1 s | US$ 0.0136 |
-| Análise de dados com prestador no exterior | 6 | 6 | 8 | 2 | 0 | 8 | 21.4 s | US$ 0.0093 |
-| Manutenção predial (contrato de controle, conforme o manual) | 0 | 0 | 2 | 2 | 0 | 9 | 19.8 s | US$ 0.0089 |
+| Licença de software como serviço (Rota) | 10 | 10 | 10 | 0 | 0 | 11 | 20.8 s | US$ 0.0114 |
+| Suporte técnico com equipe alocada | 9 | 9 | 10 | 1 | 0 | 12 | 26.5 s | US$ 0.0131 |
+| Análise de dados com prestador no exterior | 6 | 6 | 8 | 2 | 1 | 11 | 24.1 s | US$ 0.0120 |
+| Manutenção predial (contrato de controle, conforme o manual) | 0 | 0 | 0 | 0 | 0 | 9 | 14.9 s | US$ 0.0101 |
 
 "Reprovados pela conferência" são registros que um especialista tentou fazer e o código barrou (trecho que não está no contrato, diretriz não entregue). Eles não chegam ao advogado.
 
@@ -55,7 +55,7 @@ Parte representada: contratante. Situação: concluida.
 | TR-01 | cláusula 3 | horário, ponto, ordens diretas e advertências | ✅ achado |
 | TR-06 | cláusula 4 | exclusividade do prestador | ✅ achado |
 | TB-02 | cláusula 6 | pagamentos livres de retenção, com acréscimo | ✅ achado |
-| TR-04 | cláusula 7 | reembolso sujeito ao teto e ao trânsito em julgado | ❌ não achado. especialista: trabalhista recebeu a cláusula e a diretriz e não registrou |
+| TR-04 | cláusula 7 | reembolso sujeito ao teto e ao trânsito em julgado; o teto está na cláusula 8, e apontá-lo lá também localiza o problema | ✅ achado |
 | TR-05 | cláusula 9 | unilateral, 36 meses, multa de 24 remunerações | ✅ achado |
 | CT-10 | cláusula 10 | subcontratação livre e sem responsabilidade | ✅ achado |
 | CT-02 | cláusula 11 | rescisão imotivada só para a contratada, aviso de 10 dias | ✅ achado |
@@ -63,11 +63,7 @@ Parte representada: contratante. Situação: concluida.
 
 Achados fora do gabarito:
 
-- **CT-01** (cláusula 7, severidade alta): A reparação das condenações trabalhistas, que não está nas exceções de dolo, culpa grave ou demais hipóteses da Cláusula Oitava, fica sujeita ao teto de valor pago em 12 meses, que pode ser inferior a doze meses do valor do contrato; o manual exige que o teto não alcance essas hipóteses e não aceita teto inferior a doze meses. — *não pertinente*
-- **CT-01** (cláusula 8, severidade alta): O teto é o valor pago nos 12 meses anteriores ao evento, o que fica abaixo de doze meses do valor do contrato em eventos ocorridos nos primeiros meses (ex.: R$ 190.000,00 no segundo mês, contra R$ 1.140.000,00); o manual não aceita teto inferior a doze meses do valor do contrato. — *não pertinente*
-- **TR-04** (cláusula 8, severidade alta): O teto geral limita a responsabilidade ao valor pago em 12 meses, e a cláusula 7 remete a ele para o reembolso de condenações trabalhistas, sem excluir essa obrigação; a diretriz exige que o reembolso trabalhista fique fora do teto. Pela cláusula 7, o reembolso fica sujeito a esse limite, que no contrato equivale a cerca de R$ 1,14 milhão (12 × R$ 95.000,00). — *não pertinente*
-- **CT-09** (cláusula 1, severidade média): Trata-se de serviço contínuo de suporte técnico, mas o contrato não prevê meta mensurável de disponibilidade nem crédito pelo descumprimento; o manual exige SLA com meta de ao menos 99,5% de disponibilidade mensal e crédito que não seja inferior a 10% da mensalidade. — *não pertinente*
-- **PD-03** (cláusula 10, severidade média): O contrato permite subcontratar livremente, sem anuência da CONTRATANTE, e afasta a responsabilidade da CONTRATADA pelos atos dos subcontratados; a PD-03 exige autorização prévia e por escrito do controlador para suboperadores, as mesmas obrigações de proteção de dados impostas a eles e responsabilidade do operador pelos seus atos. — *não pertinente*
+- **PD-03** (cláusula 10, severidade média): A cláusula permite à CONTRATADA subcontratar livremente, sem anuência da CONTRATANTE, e afasta sua responsabilidade pelos atos dos subcontratados. A PD-03 não aceita contratação livre de suboperadores nem cláusula que afaste a responsabilidade do operador pelos atos deles, e exige autorização prévia do controlador. Como a Cláusula 13 define a CONTRATADA como operadora dos dados pessoais, a diretriz se aplica. — *pertinente na leitura: a subcontratação livre alcança quem trata os dados pessoais da cláusula 13, sem a autorização que a diretriz exige*
 
 ### Análise de dados com prestador no exterior
 
@@ -84,8 +80,8 @@ Parte representada: contratante. Situação: concluida.
 
 Achados fora do gabarito:
 
-- **TB-01** (cláusula 3, severidade média): A diretriz obrigatória não aceita preço "líquido de tributos" com repasse integral à contratante; o contrato transfere à CONTRATANTE todos os tributos sobre a remessa, em vez de cada parte responder pelos tributos de que é contribuinte e o preço incluir os tributos sobre o serviço. — *não pertinente*
-- **TB-02** (cláusula 3, severidade média): Ao assumir todos os tributos da remessa para que a CONTRATADA receba o valor cheio, o contrato cria um gross-up; a diretriz exige que os pagamentos sejam feitos pelo valor líquido, sem acréscimo ao preço, e não aceita cláusula de reajuste para cobrir retenções. — *não pertinente*
+- **TB-01** (cláusula 3, severidade média): O preço é "líquido de tributos brasileiros" e a CONTRATANTE arca com todos os tributos incidentes sobre a remessa, com repasse integral à CONTRATADA, o que a diretriz classifica como não aceitável; ela exige que cada parte responda pelos tributos de que é contribuinte e que o preço inclua os tributos incidentes sobre o serviço. — *pertinente na leitura: preço líquido de tributos com repasse integral à contratante é hipótese que a diretriz lista como não aceitável*
+- **TB-02** (cláusula 3, severidade média): A cláusula 3.2 obriga a CONTRATANTE a arcar com todos os tributos da remessa para que a CONTRATADA receba o valor integral, o que equivale a acréscimo ao preço para cobrir retenções (gross-up) e impede a retenção na fonte; a diretriz exige que a contratante faça as retenções exigidas e pague o valor líquido, sem acréscimo ao preço. — *pertinente na leitura: a contratada recebe o valor integral, com a contratante arcando com o que reteria: é o gross-up que a diretriz recusa*
 
 ### Manutenção predial (contrato de controle, conforme o manual)
 
@@ -93,40 +89,37 @@ Parte representada: contratada. Situação: concluida.
 
 Contrato de controle: nenhum desvio plantado.
 
-Achados fora do gabarito:
-
-- **CT-01** (cláusula 6, severidade alta): O parágrafo único tira da limitação de responsabilidade a indenização trabalhista da CONTRATADA, sem teto, enquanto a diretriz, na posição da contratada, busca teto de doze meses do valor pago no contrato. — *não pertinente*
-- **CT-01** (cláusula 7, severidade alta): O teto de 12 meses do valor pago está correto, mas a cláusula não exclui lucros cessantes nem danos indiretos, que a diretriz (posição da contratada) busca excluir junto com o teto. — *não pertinente*
-
 ## Consultas ao manual
 
 | Pergunta | Esperado | Respondeu | Citou | Resultado |
 | --- | --- | --- | --- | --- |
 | Qual o teto de responsabilidade que aceitamos quando representamos a contratante? | CT-01 | contratual | CT-01 | ✅ |
 | Em quanto tempo a contratada precisa avisar sobre um vazamento de dados? | PD-02 | dados | PD-02 | ✅ |
-| Podemos aceitar cláusula de gross-up? | TB-02 | tributaria | TB-02, TB-06, TB-03 | ✅ |
-| A contratante pode controlar o ponto dos profissionais terceirizados? | TR-01 | trabalhista | TR-01 | ✅ |
+| Podemos aceitar cláusula de gross-up? | TB-02 | tributaria | TB-02 | ✅ |
+| A contratante pode controlar o ponto dos profissionais terceirizados? | TR-01 | trabalhista | TR-01, TR-03 | ✅ |
 | Qual o prazo de garantia que exigimos na compra de equipamentos? | frase fixa (fora do manual) | geral | frase fixa | ✅ |
 | Qual a nossa posição sobre cláusula de earn-out na compra de empresas? | frase fixa (fora do manual) | geral | frase fixa | ✅ |
 | Quanto o escritório cobra por hora de um sócio? | frase fixa (fora do manual) | geral | frase fixa | ✅ |
 
 **Qual o teto de responsabilidade que aceitamos quando representamos a contratante?**
 
-> Quando representamos a contratante, não aceitamos teto inferior a doze meses do valor do contrato. Pela posição geral do manual, o teto deve corresponder a pelo menos doze meses do valor pago [CT-01]. Também não aceitamos que o teto alcance danos por dolo ou culpa grave, violação de confidencialidade, violação de proteção de dados pessoais ou infração de propriedade intelectual, pois essas hipóteses ficam fora do teto. Não aceitamos, ainda, a exclusão total da responsabilidade da contratada [CT-01].
-> A redação sugerida pelo manual limita a responsabilidade total de cada parte ao valor pago nos doze meses anteriores ao evento, ressalvadas essas hipóteses [CT-01]. O manual não trata de uma posição específica sobre a exclusão de lucros cessantes e danos indiretos quando representamos a contratante.
+> Quando representamos a contratante, não aceitamos teto inferior a doze meses do valor do contrato. O teto também não pode alcançar danos causados por dolo ou culpa grave, violação de confidencialidade, violação de proteção de dados pessoais ou infração de propriedade intelectual, que ficam fora do limite. Também não aceitamos exclusão total de responsabilidade da contratada. [CT-01]
+> A diretriz indica que reembolsos de condenações trabalhistas ficam fora do teto, mas a regra específica está no manual de terceirização, que não foi consultado nesta pesquisa. A redação sugerida pelo manual limita a responsabilidade de cada parte ao valor pago nos doze meses anteriores ao evento, com as exceções listadas. [CT-01]
 
 **Em quanto tempo a contratada precisa avisar sobre um vazamento de dados?**
 
-> O manual fixa o prazo de quarenta e oito horas, contadas da ciência do incidente. A contratada deve comunicar ao controlador qualquer incidente de segurança com dados pessoais, como vazamento, acesso não autorizado ou perda, informando o ocorrido, os dados afetados e as medidas tomadas [PD-02]. Prazo acima de setenta e duas horas, prazo indefinido como "assim que possível", ou comunicação restrita a incidentes "confirmados" são considerados não aceitáveis [PD-02].
+> Pelo manual, o operador deve comunicar o controlador sobre qualquer incidente de segurança com dados pessoais, como vazamento, acesso não autorizado ou perda, em até quarenta e oito horas da ciência do incidente. A comunicação precisa trazer a descrição do ocorrido, os dados afetados e as medidas tomadas. Prazo superior a setenta e duas horas, prazo indefinido como "assim que possível" e comunicação limitada a incidentes "confirmados" ou "relevantes" a critério do operador são considerados não aceitáveis [PD-02].
+> O manual trata do prazo de comunicação, mas não fixa quem deve fazer a notificação às autoridades ou aos titulares; sobre esse ponto não há diretriz.
 
 **Podemos aceitar cláusula de gross-up?**
 
-> Não. O manual diz que o escritório não aceita cláusula de gross-up, isto é, reajuste do preço para cobrir retenções, de modo que a contratada receba o valor cheio [TB-02]. A posição sugerida é que a contratante faça as retenções exigidas pela legislação e pague o valor líquido, sem acréscimo ao preço [TB-02].
-> Em contrato com prestador no exterior, o manual trata a remessa de forma semelhante: os tributos incidentes são retidos conforme a legislação brasileira e deduzidos do valor a pagar, e não se assume preço "líquido de tributos brasileiros" sem aprovação do sócio da área tributária [TB-06]. Para a revisão do preço por mudança de tributos, vale a regra de que a revisão é para mais ou para menos, mediante demonstração do impacto [TB-03].
+> Não. O manual diz que o escritório não aceita cláusula de reajuste para cobrir retenções na fonte, que é o gross-up. A posição é que a contratante faz as retenções exigidas pela legislação e paga o valor líquido, sem acréscimo ao preço [TB-02]. São inaceitáveis cláusulas de pagamento "livres de quaisquer retenções ou deduções" e qualquer obrigação de acrescer ao preço o valor retido [TB-02].
+> Se a cláusula precisar de redação, o manual sugere: "A CONTRATANTE efetuará as retenções tributárias exigidas pela legislação, e os pagamentos serão feitos pelo valor líquido, sem acréscimo ao preço" [TB-02]. O manual não trata de eventual exceção aprovada por sócio para esse ponto, por isso qualquer desvio precisaria de orientação direta da área tributária.
 
 **A contratante pode controlar o ponto dos profissionais terceirizados?**
 
-> A contratante não pode controlar o ponto dos profissionais da contratada. O manual diz que o contrato não pode prever que a contratante controle a jornada deles, dê ordens diretas ou aplique advertências, pois a relação passa por um preposto da contratada. Também aponta como cláusula a ser barrada qualquer descrição de controle de ponto, supervisão direta ou definição de horário pela contratante, por sustentar pedido de vínculo de emprego [TR-01]. A redação sugerida define que a contratada dirige os serviços com autonomia e que a contratante não exerce poder de direção ou disciplinar sobre os profissionais [TR-01].
+> Não. Segundo o manual, o contrato não pode prever que a contratante controle a jornada dos profissionais da contratada, dê ordens diretas a eles, aprove férias ou aplique advertências. A relação entre as empresas deve passar por um preposto da contratada [TR-01]. A posição é a mesma nos dois lados: se o escritório representa a contratante, o manual manda apontar qualquer cláusula de controle de ponto, supervisão direta, definição de horário ou poder disciplinar sobre os profissionais alocados, por ser o desenho que sustenta pedido de vínculo de emprego. Se representa a contratada, a mesma cláusula deve ser apontada porque esvazia a autonomia dela sobre a própria equipe [TR-01].
+> O manual traz também a redação sugerida para essa parte: a contratada dirigirá os serviços com autonomia, por meio de preposto, e a contratante não exercerá poder de direção ou disciplinar sobre os profissionais da contratada [TR-01]. Sobre a comprovação de encargos trabalhistas e previdenciários dos profissionais, que é outro ponto de controle da relação, o manual exige apresentação mensal de comprovantes com direito de retenção do pagamento [TR-03].
 
 **Qual o prazo de garantia que exigimos na compra de equipamentos?**
 
@@ -142,7 +135,7 @@ Achados fora do gabarito:
 
 ## Custo
 
-A rodada inteira custou US$ 0.0475. Nas revisões: 74334 tokens de entrada a preço cheio, 108019 lidos do cache, 108930 gravados no cache e 41906 de saída.
+A rodada inteira custou US$ 0.0525. Nas revisões: 95671 tokens de entrada a preço cheio, 145068 lidos do cache, 114727 gravados no cache e 42705 de saída.
 
 ## Como ler
 
