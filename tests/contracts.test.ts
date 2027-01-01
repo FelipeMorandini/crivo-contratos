@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { ContractError, readContractText } from '../src/contracts/intake.js';
-import { findClause, normalizeClauseRef, segmentContract } from '../src/contracts/segment.js';
+import { segmentContract } from '../src/contracts/segment.js';
+import { findClause, normalizeClauseRef } from '../src/domain/clauses.js';
 import { canonical } from '../src/domain/text.js';
 
 const example = (name: string) => readFileSync(`exemplos/${name}.txt`, 'utf8');

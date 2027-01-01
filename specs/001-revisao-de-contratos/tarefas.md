@@ -28,13 +28,13 @@ testes dela passando.
 
 - [x] T030 `[T]` Definição dos especialistas em arquivos, com validação — RF-021
 - [x] T031 Quatro especialistas de exemplo
-- [ ] T032 `[T]` Conferência de achados — RF-009, RF-010
-- [ ] T033 Ferramentas `buscar_no_manual` e `registrar_achado` — RF-008, RF-010
-- [ ] T034 Triagem com queda para "todos" — RF-007
-- [ ] T035 Execução de um especialista: recuperação inicial, prompt e agente — RF-008, RF-014, RF-025
-- [ ] T036 `[T]` Consolidação e severidade do manual — RF-011, RF-012
-- [ ] T037 Resumo conferido, com queda para resumo por código — RF-012
-- [ ] T038 Pipeline com eventos de andamento e revisão parcial — RF-013, RF-017
+- [x] T032 `[T]` Conferência de achados — RF-009, RF-010
+- [x] T033 Ferramentas `buscar_no_manual` e `registrar_achado` — RF-008, RF-010
+- [x] T034 Triagem com queda para "todos" — RF-007
+- [x] T035 Execução de um especialista: recuperação inicial, prompt e agente — RF-008, RF-014, RF-025
+- [x] T036 `[T]` Consolidação e severidade do manual — RF-011, RF-012
+- [x] T037 Resumo conferido, com queda para resumo por código — RF-012
+- [x] T038 Pipeline com eventos de andamento e revisão parcial — RF-013, RF-017
 
 ## Fase 4 · Persistência, decisão e relatório (H3, H6)
 
@@ -51,7 +51,7 @@ testes dela passando.
 
 ## Fase 6 · Consulta ao manual (H5)
 
-- [ ] T060 Roteador, resposta do especialista e conferência das citações — RF-019, RF-020
+- [x] T060 Roteador, resposta do especialista e conferência das citações — RF-019, RF-020
 
 ## Fase 7 · API e interface
 

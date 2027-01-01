@@ -65,21 +65,26 @@ manual/ (Markdown)          especialistas/ (Markdown)         contrato (texto, .
 
 | Módulo | Responsabilidade | Não faz |
 | --- | --- | --- |
-| `domain` | Tipos e regras puras: severidade, normalização de texto, identificadores | Nenhuma entrada ou saída |
+| `domain` | Tipos e regras puras: severidade, normalização de texto, identidade de cláusula, códigos citados | Nenhuma entrada ou saída |
 | `manual` | Ler e validar os arquivos do manual (RF-001) | Não fala com o Weaviate |
 | `contracts` | Extrair texto de arquivos e dividir em cláusulas (RF-004 a RF-006) | Não interpreta o conteúdo |
 | `knowledge` | Vetores, esquema da coleção, indexação e busca (RF-002, RF-003) | Não sabe o que é um achado |
 | `agents` | Modelo, definição dos especialistas, ferramentas, triagem, execução de um especialista, resumo, consulta | Não grava em banco nem conhece HTTP |
-| `review` | Conferência, consolidação, relatório e o pipeline que encadeia tudo | Não monta prompt |
+| `review` | Conferência, registro de evidências, consolidação, relatório e o pipeline que encadeia tudo | Não monta prompt |
+| `consult` | Consulta ao manual: roteamento, resposta e conferência das citações | Não monta prompt |
 | `observability` | Rastro por execução, métricas, preço, logs | Não decide nada do fluxo |
 | `storage` | Esquema e repositórios do SQLite | Não conhece agentes |
 | `api` | Rotas, validação de entrada, fluxo de eventos | Nenhuma regra de negócio |
 | `cli` | Indexar o manual, validar, avaliar, rastreabilidade | |
 
 Dependências permitidas: `domain` não importa ninguém. `manual`, `contracts`, `knowledge`,
-`observability` e `storage` importam só `domain`. `agents` importa `domain`, `knowledge` e
-`observability`. `review` importa `domain` e `agents`. `api` e `cli` importam todos. Um teste
-lê os `import` e falha se isso for violado.
+`observability` e `storage` importam só `domain`. `agents` importa `domain` e `knowledge`.
+`review` e `consult` importam `domain`, `agents`, `knowledge` e `observability`. `api` e `cli`
+importam todos. Um teste lê os `import` e falha se isso for violado.
+
+A conferência (`review/verify`) é usada pela ferramenta de registro, que vive em `agents`.
+Para `agents` não depender de `review`, a ferramenta recebe um `EvidenceLedger` (interface
+definida em `agents/tools`), e `review/ledger` a implementa chamando a conferência.
 
 ### Portas (interfaces) que permitem testar sem rede
 
@@ -151,9 +156,11 @@ recebe um caminho para registrar um achado sem passar por ela (princípio 1).
 
 ### Resumo
 
-O resumo é gerado a partir da lista consolidada. Antes de ser guardado, o código confere que
-todo código de diretriz mencionado nele pertence a um achado conferido. Se não pertencer, ou
-se a chamada falhar, entra um resumo montado por código, com as contagens por severidade.
+O resumo tem duas partes. As contagens por severidade são sempre montadas por código. O
+modelo escreve só o parágrafo de prioridades, e o código confere que todo código de diretriz
+mencionado nele pertence a um achado conferido. Se não pertencer, ou se a chamada falhar, o
+resumo fica só com as contagens. (Na primeira execução real o modelo contou 10 achados onde
+havia 11; por isso a contagem deixou de ser pedida a ele.)
 
 ## Consulta ao manual
 
