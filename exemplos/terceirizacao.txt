@@ -1,0 +1,54 @@
+CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE SUPORTE TÉCNICO
+
+Pelo presente instrumento, REDE VITTA FARMÁCIAS S.A., com sede em Curitiba, Estado do Paraná, doravante CONTRATANTE, e APOIO SERVIÇOS DE TI LTDA., com sede em Joinville, Estado de Santa Catarina, doravante CONTRATADA, ajustam o seguinte.
+
+CLÁUSULA PRIMEIRA – DO OBJETO
+A CONTRATADA prestará à CONTRATANTE serviços de suporte técnico de informática, com equipe de seis profissionais alocados nas instalações da CONTRATANTE.
+
+CLÁUSULA SEGUNDA – DA EQUIPE
+Parágrafo primeiro. Os profissionais Carlos Menezes e Joana Prates, indicados no Anexo I, não poderão ser substituídos, e a saída de qualquer deles autoriza a rescisão imediata deste contrato pela CONTRATANTE.
+Parágrafo segundo. A alocação de qualquer novo profissional depende de entrevista e aprovação individual pela CONTRATANTE.
+
+CLÁUSULA TERCEIRA – DA EXECUÇÃO DOS SERVIÇOS
+Os profissionais da CONTRATADA cumprirão o horário das 8h às 18h definido pela CONTRATANTE, registrarão ponto no sistema dela e receberão ordens diretamente dos gestores da CONTRATANTE, que poderão aplicar advertências.
+
+CLÁUSULA QUARTA – DA EXCLUSIVIDADE
+Durante a vigência deste contrato, a CONTRATADA não poderá prestar serviços a quaisquer outros clientes, devendo manter dedicação exclusiva à CONTRATANTE.
+
+CLÁUSULA QUINTA – DO PREÇO E DO PAGAMENTO
+A CONTRATANTE pagará à CONTRATADA o valor mensal de R$ 95.000,00 (noventa e cinco mil reais), em 30 (trinta) dias do recebimento da nota fiscal.
+Parágrafo único. Os valores serão reajustados a cada 12 (doze) meses, contados da assinatura, pela variação positiva do IPCA no período.
+
+CLÁUSULA SEXTA – DOS TRIBUTOS
+Os tributos incidentes sobre este contrato serão suportados pelo respectivo contribuinte, conforme a legislação, e o preço inclui todos os tributos incidentes sobre os serviços.
+Parágrafo único. Todos os pagamentos serão feitos livres de quaisquer retenções ou deduções, devendo a CONTRATANTE acrescer ao preço os valores que for obrigada a reter.
+
+CLÁUSULA SÉTIMA – DA RESPONSABILIDADE TRABALHISTA
+A CONTRATADA reembolsará a CONTRATANTE das condenações em reclamações trabalhistas movidas por seus profissionais, observado o limite da Cláusula Oitava e somente após o trânsito em julgado da decisão.
+
+CLÁUSULA OITAVA – DO LIMITE DE RESPONSABILIDADE
+A responsabilidade total de cada parte fica limitada ao valor pago nos 12 (doze) meses anteriores ao evento, exceto nos casos de dolo, culpa grave, violação de confidencialidade, de proteção de dados pessoais ou de propriedade intelectual.
+
+CLÁUSULA NONA – DO NÃO ALICIAMENTO
+A CONTRATANTE não poderá contratar profissionais da CONTRATADA durante a vigência deste contrato e por 36 (trinta e seis) meses após o seu término, sob pena de multa de 24 (vinte e quatro) vezes a última remuneração mensal do profissional.
+
+CLÁUSULA DÉCIMA – DA SUBCONTRATAÇÃO
+A CONTRATADA poderá subcontratar livremente os serviços, sem necessidade de anuência da CONTRATANTE, não respondendo pelos atos dos subcontratados.
+
+CLÁUSULA DÉCIMA PRIMEIRA – DA VIGÊNCIA E DA RESCISÃO
+Este contrato vigora por 24 (vinte e quatro) meses. A CONTRATADA poderá resilir o contrato a qualquer tempo, mediante aviso de 10 (dez) dias. A CONTRATANTE somente poderá rescindi-lo em caso de descumprimento contratual.
+
+CLÁUSULA DÉCIMA SEGUNDA – DA CONFIDENCIALIDADE
+As partes manterão em sigilo as informações confidenciais recebidas uma da outra durante a vigência deste contrato e por 5 (cinco) anos após o seu término.
+
+CLÁUSULA DÉCIMA TERCEIRA – DA PROTEÇÃO DE DADOS
+Para os fins deste contrato, a CONTRATANTE é a controladora e a CONTRATADA é a operadora dos dados pessoais, que tratará exclusivamente conforme as instruções documentadas da CONTRATANTE.
+Parágrafo único. A CONTRATADA comunicará à CONTRATANTE, em até 48 (quarenta e oito) horas da ciência, qualquer incidente de segurança envolvendo dados pessoais, informando a natureza do incidente, os dados afetados e as medidas adotadas.
+
+CLÁUSULA DÉCIMA QUARTA – DO FORO
+Fica eleito o foro da comarca de Curitiba, Estado do Paraná, para dirimir as questões oriundas deste contrato, que é regido pelas leis brasileiras.
+
+Curitiba, 3 de dezembro de 2026.
+
+REDE VITTA FARMÁCIAS S.A.
+APOIO SERVIÇOS DE TI LTDA.

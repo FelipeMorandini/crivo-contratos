@@ -1,0 +1,58 @@
+CONTRATO DE LICENÇA DE USO DE SOFTWARE COMO SERVIÇO
+
+CONTRATANTE: Horizonte Logística Ltda., com sede em Campinas, Estado de São Paulo.
+CONTRATADA: Nuvem Sistemas S.A., com sede em Florianópolis, Estado de Santa Catarina.
+
+As partes acima celebram este contrato, que se rege pelas cláusulas seguintes.
+
+1. OBJETO
+1.1. A CONTRATADA licencia à CONTRATANTE, em caráter não exclusivo, o uso da plataforma de gestão de entregas "Rota", disponibilizada em nuvem, para até 200 usuários.
+1.2. A licença inclui suporte técnico em dias úteis, das 8h às 18h.
+
+2. VIGÊNCIA E RENOVAÇÃO
+2.1. Este contrato vigora por 12 (doze) meses, contados da assinatura.
+2.2. O contrato será renovado por períodos sucessivos de 12 (doze) meses, salvo se uma das partes comunicar a outra, por escrito, com 60 (sessenta) dias de antecedência do término.
+
+3. PREÇO E REAJUSTE
+3.1. Pela licença, a CONTRATANTE pagará à CONTRATADA a mensalidade de R$ 18.000,00 (dezoito mil reais).
+3.2. Os valores serão reajustados a cada 6 (seis) meses pelo índice que a CONTRATADA indicar, acrescido de 5% (cinco por cento).
+
+4. PAGAMENTO
+4.1. O pagamento será feito em 30 (trinta) dias do recebimento da nota fiscal. A nota fiscal emitida com incorreção será devolvida, e o prazo recomeçará da reapresentação.
+4.2. O atraso no pagamento sujeitará a CONTRATANTE a multa de 10% (dez por cento) e juros de 3% (três por cento) ao mês sobre o valor em atraso.
+
+5. TRIBUTOS
+5.1. Os tributos incidentes sobre este contrato serão suportados pelo respectivo contribuinte, conforme a legislação. O preço inclui todos os tributos incidentes sobre os serviços.
+5.2. A CONTRATANTE efetuará as retenções tributárias exigidas pela legislação, e os pagamentos serão feitos pelo valor líquido, sem acréscimo ao preço.
+
+6. DISPONIBILIDADE DA PLATAFORMA
+6.1. A CONTRATADA envidará seus melhores esforços para manter a plataforma disponível, sem garantia de disponibilidade mínima e sem direito da CONTRATANTE a créditos ou descontos por indisponibilidade.
+
+7. PROTEÇÃO DE DADOS
+7.1. As partes cumprirão a legislação de proteção de dados aplicável.
+7.2. Em caso de incidente de segurança envolvendo os dados dos clientes da CONTRATANTE, a CONTRATADA informará a CONTRATANTE em prazo razoável.
+7.3. Os dados poderão ser armazenados em servidores localizados em qualquer país, a critério da CONTRATADA.
+7.4. A CONTRATADA poderá utilizar os dados inseridos na plataforma, de forma anonimizada, para aprimorar seus produtos e treinar seus modelos.
+7.5. A CONTRATADA somente contratará suboperadores mediante autorização prévia e por escrito da CONTRATANTE, impondo a eles as mesmas obrigações deste contrato, e responderá pelos atos deles.
+7.6. Em até 30 (trinta) dias do término deste contrato, a CONTRATADA devolverá ou eliminará os dados, conforme indicar a CONTRATANTE, e declarará por escrito o cumprimento.
+
+8. LIMITAÇÃO DE RESPONSABILIDADE
+8.1. A responsabilidade total da CONTRATADA, por qualquer causa, inclusive violação de confidencialidade e de dados pessoais, fica limitada ao valor pago pela CONTRATANTE nos 3 (três) meses anteriores ao evento.
+
+9. RESCISÃO
+9.1. Qualquer das partes poderá resilir este contrato, sem ônus, mediante aviso prévio por escrito de 30 (trinta) dias.
+9.2. Se a CONTRATANTE rescindir este contrato antes do fim da vigência, pagará à CONTRATADA todas as mensalidades vincendas até o término do prazo contratado.
+
+10. PROPRIEDADE INTELECTUAL
+10.1. A plataforma e suas atualizações são de titularidade da CONTRATADA. Os dados inseridos na plataforma pertencem à CONTRATANTE.
+
+11. CESSÃO
+11.1. Nenhuma das partes poderá ceder este contrato ou subcontratar seu objeto sem a autorização prévia e por escrito da outra.
+
+12. FORO
+12.1. Fica eleito o foro da comarca de Campinas, Estado de São Paulo, para dirimir as questões oriundas deste contrato, que é regido pelas leis brasileiras.
+
+Campinas, 10 de novembro de 2026.
+
+Horizonte Logística Ltda.
+Nuvem Sistemas S.A.

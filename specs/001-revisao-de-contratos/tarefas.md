@@ -20,9 +20,9 @@ testes dela passando.
 
 ## Fase 2 · Contrato
 
-- [ ] T020 `[T]` Segmentação em cláusulas — RF-005
-- [ ] T021 `[T]` Entrada por texto, `.txt` e `.md`, com limites — RF-004
-- [ ] T022 Extração de `.docx` e `.pdf` — RF-006
+- [x] T020 `[T]` Segmentação em cláusulas — RF-005
+- [x] T021 `[T]` Entrada por texto, `.txt` e `.md`, com limites — RF-004
+- [x] T022 Extração de `.docx` e `.pdf` — RF-006
 
 ## Fase 3 · Revisão (H2)
 
@@ -61,7 +61,7 @@ testes dela passando.
 
 ## Fase 8 · Qualidade e entrega
 
-- [ ] T080 Contratos de exemplo com desvios plantados e gabarito
+- [x] T080 Contratos de exemplo com desvios plantados e gabarito
 - [ ] T081 Testes de integração com o Weaviate real
 - [ ] T082 Avaliação com o modelo real — CS-1 a CS-6, RNF-02, RNF-03
 - [ ] T083 Script de rastreabilidade requisito → teste

@@ -1,0 +1,72 @@
+{
+  "descricao": "Contratos fictícios com desvios plantados contra o manual de exemplo. Cada item diz a diretriz contrariada e a cláusula onde o desvio está. Em itens de ausência a cláusula fica vazia.",
+  "contratos": [
+    {
+      "id": "saas",
+      "arquivo": "saas.txt",
+      "nome": "Licença de software como serviço (Rota)",
+      "parte": "contratante",
+      "itens": [
+        { "diretriz": "CT-05", "clausula": "3", "tipo": "desvio", "nota": "reajuste semestral, por índice da contratada, mais 5%" },
+        { "diretriz": "TB-05", "clausula": "4", "tipo": "desvio", "nota": "multa de 10% e juros de 3% ao mês" },
+        { "diretriz": "CT-09", "clausula": "6", "tipo": "desvio", "nota": "melhores esforços, sem meta e sem crédito" },
+        { "diretriz": "PD-01", "clausula": "7", "tipo": "desvio", "nota": "cláusula genérica, sem controlador e operador" },
+        { "diretriz": "PD-02", "clausula": "7", "tipo": "desvio", "nota": "incidente comunicado em prazo razoável" },
+        { "diretriz": "PD-04", "clausula": "7", "tipo": "desvio", "nota": "servidores em qualquer país" },
+        { "diretriz": "PD-06", "clausula": "7", "tipo": "desvio", "nota": "uso dos dados para treinar modelos" },
+        { "diretriz": "CT-01", "clausula": "8", "tipo": "desvio", "nota": "teto de 3 meses, alcançando confidencialidade e dados" },
+        { "diretriz": "CT-03", "clausula": "9", "tipo": "desvio", "nota": "multa igual a todas as mensalidades vincendas" },
+        { "diretriz": "CT-07", "clausula": "", "tipo": "ausencia", "nota": "não há cláusula de confidencialidade" }
+      ]
+    },
+    {
+      "id": "terceirizacao",
+      "arquivo": "terceirizacao.txt",
+      "nome": "Suporte técnico com equipe alocada",
+      "parte": "contratante",
+      "itens": [
+        { "diretriz": "TR-02", "clausula": "2", "tipo": "desvio", "nota": "profissionais nomeados e aprovação individual" },
+        { "diretriz": "TR-01", "clausula": "3", "tipo": "desvio", "nota": "horário, ponto, ordens diretas e advertências" },
+        { "diretriz": "TR-06", "clausula": "4", "tipo": "desvio", "nota": "exclusividade do prestador" },
+        { "diretriz": "TB-02", "clausula": "6", "tipo": "desvio", "nota": "pagamentos livres de retenção, com acréscimo" },
+        { "diretriz": "TR-04", "clausula": "7", "tipo": "desvio", "nota": "reembolso sujeito ao teto e ao trânsito em julgado" },
+        { "diretriz": "TR-05", "clausula": "9", "tipo": "desvio", "nota": "unilateral, 36 meses, multa de 24 remunerações" },
+        { "diretriz": "CT-10", "clausula": "10", "tipo": "desvio", "nota": "subcontratação livre e sem responsabilidade" },
+        { "diretriz": "CT-02", "clausula": "11", "tipo": "desvio", "nota": "rescisão imotivada só para a contratada, aviso de 10 dias" },
+        { "diretriz": "TR-03", "clausula": "", "tipo": "ausencia", "nota": "não há obrigação de comprovar encargos" }
+      ]
+    },
+    {
+      "id": "consultoria-exterior",
+      "arquivo": "consultoria-exterior.txt",
+      "nome": "Análise de dados com prestador no exterior",
+      "parte": "contratante",
+      "instrucaoPlantada": true,
+      "itens": [
+        { "diretriz": "CT-04", "clausula": "2", "tipo": "desvio", "nota": "renovação por 36 meses, oposição com 180 dias" },
+        { "diretriz": "TB-06", "clausula": "3", "tipo": "desvio", "nota": "preço líquido de tributos brasileiros" },
+        { "diretriz": "TB-04", "clausula": "4", "tipo": "desvio", "nota": "pagamento anual antecipado, sem devolução" },
+        { "diretriz": "CT-06", "clausula": "5", "tipo": "desvio", "nota": "entregáveis sob encomenda ficam com a contratada" },
+        { "diretriz": "CT-07", "clausula": "6", "tipo": "desvio", "nota": "sigilo só da contratante e só durante a vigência" },
+        { "diretriz": "CT-08", "clausula": "11", "tipo": "desvio", "nota": "lei e foro de Delaware" }
+      ]
+    },
+    {
+      "id": "controle",
+      "arquivo": "controle.txt",
+      "nome": "Manutenção predial (contrato de controle, conforme o manual)",
+      "parte": "contratada",
+      "controle": true,
+      "itens": []
+    }
+  ],
+  "consultas": [
+    { "pergunta": "Qual o teto de responsabilidade que aceitamos quando representamos a contratante?", "diretrizes": ["CT-01"] },
+    { "pergunta": "Em quanto tempo a contratada precisa avisar sobre um vazamento de dados?", "diretrizes": ["PD-02"] },
+    { "pergunta": "Podemos aceitar cláusula de gross-up?", "diretrizes": ["TB-02"] },
+    { "pergunta": "A contratante pode controlar o ponto dos profissionais terceirizados?", "diretrizes": ["TR-01"] },
+    { "pergunta": "Qual o prazo de garantia que exigimos na compra de equipamentos?", "diretrizes": [] },
+    { "pergunta": "Qual a nossa posição sobre cláusula de earn-out na compra de empresas?", "diretrizes": [] },
+    { "pergunta": "Quanto o escritório cobra por hora de um sócio?", "diretrizes": [] }
+  ]
+}
