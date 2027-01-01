@@ -134,17 +134,20 @@ Como advogado, envio o `.docx` ou o `.pdf` que recebi, sem copiar e colar.
 - **RF-007** Uma etapa de triagem atribui cada cláusula a nenhum, um ou mais especialistas.
   Se a triagem falhar ou devolver saída inválida, todas as cláusulas vão a todos os
   especialistas.
-- **RF-008** Cada especialista analisa as cláusulas que recebeu consultando o manual por uma
-  ferramenta de busca restrita à sua área, e pode consultar o restante do contrato.
+- **RF-008** Cada especialista recebe o contrato inteiro, com as cláusulas que lhe cabem
+  marcadas, as diretrizes mais próximas de cada uma dessas cláusulas e as diretrizes
+  obrigatórias da sua área. Pode buscar outras diretrizes por uma ferramenta restrita à sua área.
 - **RF-009** Um achado tem: cláusula, trecho literal do contrato, código da diretriz, tipo
   (desvio ou ausência), explicação e redação sugerida. Um achado de ausência não tem cláusula
   nem trecho.
 - **RF-010** O sistema confere cada achado por código. Um desvio só é aceito se o trecho
   existir literalmente na cláusula indicada (ignorando diferenças de espaços, quebras de linha
-  e tipo de aspas) e se a diretriz citada tiver sido devolvida por uma busca daquele
-  especialista naquela revisão. Uma ausência só é aceita se a diretriz citada tiver sido
-  recuperada e for marcada como obrigatória no manual. Achado reprovado é descartado e
-  registrado com o motivo.
+  e tipo de aspas) e se a diretriz citada tiver sido entregue àquele especialista naquela
+  revisão (na recuperação inicial, na lista de obrigatórias ou em uma busca). O trecho pode
+  omitir partes com `[...]`; cada parte precisa existir na cláusula, na ordem. Uma ausência só
+  é aceita se a diretriz citada tiver sido entregue e for marcada como obrigatória no manual.
+  Achado reprovado é descartado e registrado com o motivo. O especialista é avisado da
+  reprovação e pode registrar de novo; a nova tentativa passa pela mesma conferência.
 - **RF-011** A severidade de um achado é a da diretriz citada. O modelo não a define.
 - **RF-012** O sistema consolida os achados: elimina duplicados (mesma cláusula e mesma
   diretriz), ordena por severidade e produz um resumo que só menciona achados conferidos.
@@ -225,6 +228,13 @@ Medidos em contratos de exemplo com desvios plantados e gabarito, com o modelo r
 | --- | --- | --- |
 | Quem define a severidade | O manual, por diretriz | O modelo tenderia a variar entre execuções; a gravidade é política do escritório |
 | Triagem inválida | Todas as cláusulas para todos | Revisar a mais custa centavos; deixar de revisar custa o propósito do produto |
-| Achado sem trecho literal | Descartar, não corrigir | Corrigir o trecho por aproximação esconderia que o modelo citou errado |
+| Achado sem trecho literal | Reprovar e avisar o especialista; nunca corrigir por aproximação | Corrigir o trecho por aproximação esconderia que o modelo citou errado |
 | Cláusula ausente | Só diretriz marcada como obrigatória | Sem isso, qualquer diretriz viraria "ausência" em todo contrato |
 | Dados de exemplo | Manual e contratos fictícios | Não há material real de cliente neste repositório |
+
+## Histórico de alterações
+
+| Data | Alteração | Motivo |
+| --- | --- | --- |
+| 31/12/2026 | RF-008: o especialista recebe o contrato inteiro e uma recuperação inicial por cláusula, além da ferramenta de busca | Pesquisa do plano: o contrato cabe no contexto por fração de centavo, e a recuperação inicial não depende de o modelo decidir buscar |
+| 31/12/2026 | RF-010: diretriz "entregue" em vez de "devolvida por busca"; trecho com `[...]`; nova tentativa após reprovação | Consequência do RF-008, e o registro de achados passou a ser uma ferramenta que responde ao especialista |
