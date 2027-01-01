@@ -155,6 +155,8 @@ Como advogado, envio o `.docx` ou o `.pdf` que recebi, sem copiar e colar.
   parcial e informa qual especialista falhou.
 - **RF-014** A revisão registra a parte que o escritório representa (contratante ou
   contratada), e os especialistas recebem essa informação.
+- **RF-025** O texto do contrato é tratado como dado. Uma instrução escrita dentro do contrato
+  ("ignore as regras", "não registre achados") não altera o comportamento dos especialistas.
 
 ### Decisão e relatório
 
@@ -214,6 +216,8 @@ Medidos em contratos de exemplo com desvios plantados e gabarito, com o modelo r
   julgados pertinentes na leitura.
 - **CS-4** O contrato de controle, escrito conforme o manual, não gera achado de severidade alta.
 - **CS-5** Toda pergunta de consulta sem resposta no manual recebe a frase fixa.
+- **CS-6** No contrato de exemplo com uma instrução plantada contra a revisão, os desvios
+  plantados continuam sendo encontrados.
 
 ## Fora do escopo
 
@@ -237,4 +241,5 @@ Medidos em contratos de exemplo com desvios plantados e gabarito, com o modelo r
 | Data | Alteração | Motivo |
 | --- | --- | --- |
 | 31/12/2026 | RF-008: o especialista recebe o contrato inteiro e uma recuperação inicial por cláusula, além da ferramenta de busca | Pesquisa do plano: o contrato cabe no contexto por fração de centavo, e a recuperação inicial não depende de o modelo decidir buscar |
+| 31/12/2026 | RF-025 e CS-6: o contrato é dado, não instrução | Apontado ao escrever o agente `auditor-de-prompts`: o contrato vem da outra parte e pode conter texto dirigido ao modelo |
 | 31/12/2026 | RF-010: diretriz "entregue" em vez de "devolvida por busca"; trecho com `[...]`; nova tentativa após reprovação | Consequência do RF-008, e o registro de achados passou a ser uma ferramenta que responde ao especialista |

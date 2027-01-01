@@ -31,7 +31,7 @@ testes dela passando.
 - [ ] T032 `[T]` Conferência de achados — RF-009, RF-010
 - [ ] T033 Ferramentas `buscar_no_manual` e `registrar_achado` — RF-008, RF-010
 - [ ] T034 Triagem com queda para "todos" — RF-007
-- [ ] T035 Execução de um especialista: recuperação inicial, prompt e agente — RF-008, RF-014
+- [ ] T035 Execução de um especialista: recuperação inicial, prompt e agente — RF-008, RF-014, RF-025
 - [ ] T036 `[T]` Consolidação e severidade do manual — RF-011, RF-012
 - [ ] T037 Resumo conferido, com queda para resumo por código — RF-012
 - [ ] T038 Pipeline com eventos de andamento e revisão parcial — RF-013, RF-017
@@ -63,7 +63,7 @@ testes dela passando.
 
 - [ ] T080 Contratos de exemplo com desvios plantados e gabarito
 - [ ] T081 Testes de integração com o Weaviate real
-- [ ] T082 Avaliação com o modelo real — CS-1 a CS-5, RNF-02, RNF-03
+- [ ] T082 Avaliação com o modelo real — CS-1 a CS-6, RNF-02, RNF-03
 - [ ] T083 Script de rastreabilidade requisito → teste
 - [ ] T084 Teste das dependências entre módulos
 - [ ] T085 Revisão independente contra a especificação e refatoração
@@ -71,6 +71,6 @@ testes dela passando.
 
 ## Ferramentas de IA do projeto (em paralelo)
 
-- [ ] T090 Comandos do fluxo de especificação: `/especificar`, `/planejar`, `/tarefas`, `/implementar`
-- [ ] T091 Skills: `novo-especialista`, `nova-diretriz`, `avaliar-revisor`
-- [ ] T092 Agentes: `revisor-de-spec`, `auditor-de-prompts`, `refatorador`
+- [x] T090 Comandos do fluxo de especificação: `/especificar`, `/planejar`, `/tarefas`, `/implementar`, `/registrar-ia`
+- [x] T091 Skills: `novo-especialista`, `nova-diretriz`, `avaliar-revisor`
+- [x] T092 Agentes: `revisor-de-spec`, `auditor-de-prompts`, `refatorador`
