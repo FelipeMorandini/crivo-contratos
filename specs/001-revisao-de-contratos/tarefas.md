@@ -6,17 +6,17 @@ testes dela passando.
 
 ## Fase 0 · Fundação
 
-- [ ] T001 Projeto: `tsconfig`, scripts do `package.json`, `.env.example`, `CLAUDE.md`
-- [ ] T002 Configuração por variáveis de ambiente, validada
-- [ ] T003 Tipos do domínio e normalização de texto
+- [x] T001 Projeto: `tsconfig`, scripts do `package.json`, `.env.example`, `CLAUDE.md`
+- [x] T002 Configuração por variáveis de ambiente, validada
+- [x] T003 Tipos do domínio e normalização de texto
 
 ## Fase 1 · Manual (H1)
 
-- [ ] T010 `[T]` Leitor e validador do manual — RF-001
-- [ ] T011 Manual de exemplo: quatro áreas (contratual, dados, trabalhista, tributária)
-- [ ] T012 Vetores locais (E5) atrás da interface `Embeddings`
-- [ ] T013 Esquema da coleção, indexação idempotente e busca híbrida — RF-002, RF-003
-- [ ] T014 Comandos `manual:validar` e `manual:indexar`
+- [x] T010 `[T]` Leitor e validador do manual — RF-001
+- [x] T011 Manual de exemplo: quatro áreas (contratual, dados, trabalhista, tributária)
+- [x] T012 Vetores locais (E5) atrás da interface `Embeddings`
+- [x] T013 Esquema da coleção, indexação idempotente e busca híbrida — RF-002, RF-003
+- [x] T014 Comandos `manual:validar` e `manual:indexar`
 
 ## Fase 2 · Contrato
 
@@ -26,8 +26,8 @@ testes dela passando.
 
 ## Fase 3 · Revisão (H2)
 
-- [ ] T030 `[T]` Definição dos especialistas em arquivos, com validação — RF-021
-- [ ] T031 Quatro especialistas de exemplo
+- [x] T030 `[T]` Definição dos especialistas em arquivos, com validação — RF-021
+- [x] T031 Quatro especialistas de exemplo
 - [ ] T032 `[T]` Conferência de achados — RF-009, RF-010
 - [ ] T033 Ferramentas `buscar_no_manual` e `registrar_achado` — RF-008, RF-010
 - [ ] T034 Triagem com queda para "todos" — RF-007
