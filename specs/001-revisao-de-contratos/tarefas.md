@@ -57,12 +57,12 @@ testes dela passando.
 
 - [x] T070 Rotas da API com validação de entrada
 - [x] T071 Andamento em tempo real (SSE) — RF-017
-- [ ] T072 Interface: revisões, detalhe com achados e decisões, rastro, manual, consulta
+- [x] T072 Interface: revisões, detalhe com achados e decisões, rastro, manual, consulta
 
 ## Fase 8 · Qualidade e entrega
 
 - [x] T080 Contratos de exemplo com desvios plantados e gabarito
-- [ ] T081 Testes de integração com o Weaviate real
+- [x] T081 Testes de integração com o Weaviate real
 - [ ] T082 Avaliação com o modelo real — CS-1 a CS-6, RNF-02, RNF-03
 - [ ] T083 Script de rastreabilidade requisito → teste
 - [ ] T084 Teste das dependências entre módulos
