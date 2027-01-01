@@ -5,7 +5,7 @@ import type { GuidelineSearch } from '../knowledge/search.js';
 import { messageText, renderContract, type RunOptions } from './messages.js';
 import { REVIEW_METHOD, specialistSystemPrompt } from './method.js';
 import type { ChatModel } from './model.js';
-import { createRegisterTool, createSearchTool, formatGuidelines, type EvidenceLedger, type SearchToolState } from './tools.js';
+import { createRegisterTool, createSearchTool, formatGuidelines, type EvidenceLedger } from './tools.js';
 
 /** Quantas diretrizes a recuperação inicial traz para cada cláusula atribuída. */
 export const INITIAL_PER_CLAUSE = 3;
@@ -81,19 +81,18 @@ export interface SpecialistRun {
  * Os achados ficam no ledger; o que volta daqui é só a nota final do agente.
  */
 export async function runSpecialistAgent(run: SpecialistRun, options: RunOptions = {}): Promise<{ note: string }> {
-  const state: SearchToolState = {};
+  const search = createSearchTool(run.search, run.ledger, { area: run.specialist.area });
   const agent = createAgent({
     model: run.model,
     name: run.specialist.id,
     systemPrompt: specialistSystemPrompt(REVIEW_METHOD, run.specialist),
-    tools: [createSearchTool(run.search, run.ledger, { area: run.specialist.area, state }), createRegisterTool(run.ledger)],
+    tools: [search.tool, createRegisterTool(run.ledger)],
   });
 
   // O contrato é relido a cada volta do laço; o ponto de cache faz as voltas seguintes custarem um décimo.
   const opening = new HumanMessage({ content: [{ type: 'text', text: buildReviewRequest(run.request), cache_control: { type: 'ephemeral' } }] });
   const result = await agent.invoke({ messages: [opening] }, { callbacks: options.callbacks ?? [], recursionLimit: MAX_STEPS, runName: `especialista:${run.specialist.id}` });
 
-  // Sem o manual o especialista não tem como trabalhar: melhor falhar do que devolver "nada encontrado".
-  if (state.failure) throw new Error(`busca no manual indisponível: ${state.failure.message}`);
+  search.assertAvailable();
   return { note: messageText(result.messages.at(-1)) };
 }

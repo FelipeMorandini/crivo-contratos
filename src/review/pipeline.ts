@@ -3,6 +3,7 @@ import { retrieveInitial, runSpecialistAgent } from '../agents/specialist-agent.
 import { writeSummary } from '../agents/summary.js';
 import { triage } from '../agents/triage.js';
 import { citesOnly } from '../domain/citations.js';
+import { TRACE } from '../domain/trace.js';
 import type { Clause, Finding, Guideline, Manual, Party, ReviewStatus, Specialist } from '../domain/types.js';
 import type { GuidelineSearch } from '../knowledge/search.js';
 import { event, type TraceSink, type TracerFactory } from '../observability/trace.js';
@@ -92,7 +93,7 @@ export async function reviewContract(deps: ReviewDeps, contract: { party: Party;
       for (const item of initial) {
         ledger.deliver(item.guidelines);
         deps.sink.record(
-          event({ kind: 'recuperacao', agent: specialist.id, name: 'recuperação inicial', durationMs: item.durationMs, detail: { clausula: item.clause, diretrizes: item.guidelines.map((guideline) => guideline.code) } }),
+          event({ kind: 'recuperacao', agent: specialist.id, name: TRACE.initialRetrieval, durationMs: item.durationMs, detail: { clausula: item.clause, diretrizes: item.guidelines.map((guideline) => guideline.code) } }),
         );
       }
       ledger.deliver(mandatory);
@@ -107,18 +108,18 @@ export async function reviewContract(deps: ReviewDeps, contract: { party: Party;
           event({
             kind: 'conferencia',
             agent: specialist.id,
-            name: 'achado reprovado',
+            name: TRACE.rejectedFinding,
             detail: { tipo: rejection.proposal.kind, clausula: rejection.proposal.clause, diretriz: rejection.proposal.guideline, trecho: rejection.proposal.excerpt, motivo: rejection.reason },
           }),
         );
       }
-      deps.sink.record(event({ kind: 'conferencia', agent: specialist.id, name: 'achados conferidos', detail: { aceitos: ledger.accepted.length, reprovados: ledger.rejected.length } }));
+      deps.sink.record(event({ kind: 'conferencia', agent: specialist.id, name: TRACE.checkedFindings, detail: { aceitos: ledger.accepted.length, reprovados: ledger.rejected.length } }));
       onProgress({ type: 'especialista', id: specialist.id, name: specialist.name, status: 'fim', findings: ledger.accepted.length });
       return { accepted: ledger.accepted.map((finding) => ({ ...finding, specialist: specialist.id })), delivered: ledger.delivered, rejected: ledger.rejected.length };
     } catch (error) {
       const message = describeModelError(error);
       failures.push({ specialist: specialist.id, message });
-      deps.sink.record(event({ kind: 'erro', agent: specialist.id, name: 'especialista falhou', detail: { mensagem: message } }));
+      deps.sink.record(event({ kind: 'erro', agent: specialist.id, name: TRACE.specialistFailed, detail: { mensagem: message } }));
       onProgress({ type: 'especialista', id: specialist.id, name: specialist.name, status: 'falha', message });
       return null;
     }

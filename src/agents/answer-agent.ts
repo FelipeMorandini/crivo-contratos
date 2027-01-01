@@ -5,9 +5,10 @@ import type { GuidelineSearch } from '../knowledge/search.js';
 import { messageText, type RunOptions } from './messages.js';
 import { ASK_METHOD } from './method.js';
 import type { ChatModel } from './model.js';
-import { createSearchTool, type EvidenceLedger, type SearchToolState } from './tools.js';
+import { createSearchTool, type EvidenceLedger } from './tools.js';
 
-const GENERAL = 'geral';
+/** Quem responde quando nenhum especialista é escolhido: busca em todas as áreas. */
+export const GENERAL = 'geral';
 
 const ROUTER_PROMPT = `Você encaminha perguntas de advogados ao especialista do escritório que cuida do assunto. Escolha o especialista pela descrição da área. Se a pergunta não cabe em nenhuma área, ou cabe em mais de uma, responda "${GENERAL}".`;
 
@@ -41,15 +42,15 @@ export interface AnswerRun {
 
 /** Responde a uma pergunta sobre o manual, buscando nele. Quem chama confere as citações. */
 export async function runAnswerAgent(run: AnswerRun, options: RunOptions = {}): Promise<string> {
-  const state: SearchToolState = {};
+  const search = createSearchTool(run.search, run.ledger, run.specialist ? { area: run.specialist.area } : {});
   const scope = run.specialist ? `\n\nVocê é o ${run.specialist.name.toLowerCase()} do escritório. Sua área: ${run.specialist.description}` : '';
   const agent = createAgent({
     model: run.model,
     name: run.specialist?.id ?? GENERAL,
     systemPrompt: `${ASK_METHOD}${scope}`,
-    tools: [createSearchTool(run.search, run.ledger, { ...(run.specialist ? { area: run.specialist.area } : {}), state })],
+    tools: [search.tool],
   });
   const result = await agent.invoke({ messages: [{ role: 'user', content: run.question }] }, { callbacks: options.callbacks ?? [], recursionLimit: 16, runName: `consulta:${run.specialist?.id ?? GENERAL}` });
-  if (state.failure) throw new Error(`busca no manual indisponível: ${state.failure.message}`);
+  search.assertAvailable();
   return messageText(result.messages.at(-1));
 }

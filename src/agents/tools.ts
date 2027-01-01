@@ -1,5 +1,6 @@
 import { tool } from 'langchain';
 import * as z from 'zod';
+import { TOOL } from '../domain/trace.js';
 import { FINDING_KINDS, type Guideline, type ProposedFinding } from '../domain/types.js';
 import type { GuidelineSearch } from '../knowledge/search.js';
 
@@ -24,14 +25,16 @@ export function formatGuidelines(guidelines: Guideline[]): string {
   return guidelines.map(formatGuideline).join('\n\n---\n\n');
 }
 
-export interface SearchToolState {
-  /** Preenchido se a busca falhar: quem executa o agente decide o que fazer com isso. */
-  failure?: Error;
-}
-
-/** Busca no manual, restrita a uma área quando informada. Tudo o que volta conta como entregue. */
-export function createSearchTool(search: GuidelineSearch, ledger: Pick<EvidenceLedger, 'deliver'>, options: { area?: string; state: SearchToolState }) {
-  return tool(
+/**
+ * Busca no manual, restrita a uma área quando informada. Tudo o que volta conta como entregue.
+ *
+ * Devolve a ferramenta e `assertAvailable`, que quem executa o agente chama no fim: se alguma
+ * busca falhou, a execução falha. Sem o manual o agente não tem como trabalhar, e devolver
+ * "nada encontrado" seria o lado inseguro.
+ */
+export function createSearchTool(search: GuidelineSearch, ledger: Pick<EvidenceLedger, 'deliver'>, options: { area?: string } = {}) {
+  let failure: Error | undefined;
+  const searchTool = tool(
     async ({ consulta }) => {
       try {
         const hits = await search.search(consulta, options.area ? { area: options.area } : {});
@@ -39,12 +42,12 @@ export function createSearchTool(search: GuidelineSearch, ledger: Pick<EvidenceL
         ledger.deliver(guidelines);
         return guidelines.length > 0 ? formatGuidelines(guidelines) : 'Nenhuma diretriz encontrada para essa consulta. Tente outras palavras.';
       } catch (error) {
-        options.state.failure = error instanceof Error ? error : new Error(String(error));
+        failure = error instanceof Error ? error : new Error(String(error));
         return 'A busca no manual está indisponível.';
       }
     },
     {
-      name: 'buscar_no_manual',
+      name: TOOL.search,
       description:
         'Busca diretrizes no manual do escritório, por significado e por palavras-chave. Devolve o código, o título e o texto de cada diretriz encontrada. Use quando as diretrizes que você já recebeu não tratam do assunto.',
       schema: z.object({
@@ -52,6 +55,12 @@ export function createSearchTool(search: GuidelineSearch, ledger: Pick<EvidenceL
       }),
     },
   );
+  return {
+    tool: searchTool,
+    assertAvailable: () => {
+      if (failure) throw new Error(`busca no manual indisponível: ${failure.message}`);
+    },
+  };
 }
 
 /** Registro de achado. A conferência acontece aqui, e o especialista recebe o resultado. */
@@ -70,7 +79,7 @@ export function createRegisterTool(ledger: Pick<EvidenceLedger, 'submit'>) {
       return result.duplicate ? `JÁ REGISTRADO: ${result.reason}` : `REPROVADO: ${result.reason}`;
     },
     {
-      name: 'registrar_achado',
+      name: TOOL.register,
       description:
         'Registra um ponto em que o contrato se afasta de uma diretriz do manual. A ferramenta confere o registro e responde REGISTRADO ou REPROVADO com o motivo. Um achado reprovado não conta: corrija e registre de novo.',
       schema: z.object({

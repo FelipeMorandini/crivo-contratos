@@ -78,9 +78,10 @@ manual/ (Markdown)          especialistas/ (Markdown)         contrato (texto, .
 | `cli` | Indexar o manual, validar, avaliar, rastreabilidade | |
 
 Dependências permitidas: `domain` não importa ninguém. `manual`, `contracts`, `knowledge`,
-`observability` e `storage` importam só `domain`. `agents` importa `domain` e `knowledge`.
-`review` e `consult` importam `domain`, `agents`, `knowledge` e `observability`. `api` e `cli`
-importam todos. Um teste lê os `import` e falha se isso for violado.
+`observability` e `storage` importam só `domain` (o tipo do evento de rastro, que `storage`
+grava e `observability` produz, fica em `domain/trace`). `agents` importa `domain` e `knowledge`.
+`review` e `consult` importam `domain`, `agents`, `knowledge` e `observability`. `evaluation`
+importa `domain` e `review`. `api` e `cli` importam todos. Um teste lê os `import` e falha se isso for violado.
 
 A conferência (`review/verify`) é usada pela ferramenta de registro, que vive em `agents`.
 Para `agents` não depender de `review`, a ferramenta recebe um `EvidenceLedger` (interface

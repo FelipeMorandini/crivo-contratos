@@ -19,7 +19,6 @@ export class ManualError extends Error {
 }
 
 const MIN_TEXT = 80;
-const CODE = /^[A-Z]{2}-\d{2}$/;
 const HEADING = /^([A-Z]{2}-\d{2})\s*[·:—–-]\s*(.+)$/;
 const ATTRIBUTE = /^-?\s*\*{0,2}([A-Za-zÀ-ú]+)\*{0,2}\s*:\s*(.+?)\s*$/;
 const SEVERITY_BY_LABEL: Record<string, Severity> = { alta: 'alta', media: 'media', baixa: 'baixa' };
@@ -168,8 +167,4 @@ export function loadManual(dir: string): Manual {
     throw new ManualError([{ file: dir, problem: 'pasta do manual não encontrada' }]);
   }
   return buildManual(names.map((name) => ({ file: name, content: readFileSync(join(dir, name), 'utf8') })));
-}
-
-export function isGuidelineCode(value: string): boolean {
-  return CODE.test(value);
 }

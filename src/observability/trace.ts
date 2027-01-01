@@ -2,30 +2,10 @@ import { BaseCallbackHandler } from '@langchain/core/callbacks/base';
 import type { Serialized } from '@langchain/core/load/serializable';
 import type { BaseMessage } from '@langchain/core/messages';
 import type { LLMResult } from '@langchain/core/outputs';
-import { citedCodes } from '../domain/citations.js';
+import { TOOL, type TraceDetail, type TraceEvent, type TraceSink } from '../domain/trace.js';
 import { NO_USAGE, addUsage, type Usage } from '../domain/types.js';
 
-export const TRACE_KINDS = ['etapa', 'modelo', 'ferramenta', 'recuperacao', 'conferencia', 'erro'] as const;
-export type TraceKind = (typeof TRACE_KINDS)[number];
-
-export type TraceDetail = Record<string, string | number | boolean | string[]>;
-
-/** Um passo de uma execução: uma chamada de modelo, uma busca, uma conferência, uma etapa. */
-export interface TraceEvent {
-  at: string;
-  kind: TraceKind;
-  /** Quem fez: "triagem", o id de um especialista, "resumo", "pipeline". */
-  agent: string;
-  name: string;
-  durationMs: number;
-  usage: Usage;
-  costUsd: number;
-  detail: TraceDetail;
-}
-
-export interface TraceSink {
-  record(event: TraceEvent): void;
-}
+export type { TraceDetail, TraceEvent, TraceKind, TraceSink } from '../domain/trace.js';
 
 /** Dólares por milhão de tokens. */
 export interface Price {
@@ -105,6 +85,14 @@ function parseInput(input: string): Record<string, unknown> {
 const str = (value: unknown): string => (typeof value === 'string' ? value : '');
 
 /**
+ * Os códigos das diretrizes que uma busca devolveu: os que abrem cada bloco, "[CT-01] Título".
+ * Um código citado no meio do texto de outra diretriz não conta como entregue.
+ */
+function deliveredCodes(result: string): string[] {
+  return [...result.matchAll(/^\[([A-Z]{2}-\d{2})\] /gm)].map((match) => match[1] ?? '');
+}
+
+/**
  * Callback do LangChain que transforma cada chamada de modelo e de ferramenta em um evento
  * de rastro, com duração, tokens e custo. Uma instância por agente.
  */
@@ -161,9 +149,11 @@ export class LangChainTracer extends BaseCallbackHandler {
     const input = parseInput(start.input);
     const result = textOf(output);
     const detail: TraceDetail =
-      start.name === 'buscar_no_manual'
-        ? { consulta: str(input.consulta), diretrizes: citedCodes(result) }
-        : { tipo: str(input.tipo), clausula: str(input.clausula), diretriz: str(input.diretriz), trecho: str(input.trecho), resultado: result.split('\n')[0] ?? '' };
+      start.name === TOOL.search
+        ? { consulta: str(input.consulta), diretrizes: deliveredCodes(result) }
+        : start.name === TOOL.register
+          ? { tipo: str(input.tipo), clausula: str(input.clausula), diretriz: str(input.diretriz), trecho: str(input.trecho), resultado: result.split('\n')[0] ?? '' }
+          : { resultado: result.split('\n')[0] ?? '' };
     this.sink.record(event({ kind: 'ferramenta', agent: this.agent, name: start.name, durationMs: start.durationMs, detail }));
   }
 

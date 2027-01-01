@@ -1,4 +1,4 @@
-import { routeQuestion, runAnswerAgent } from '../agents/answer-agent.js';
+import { GENERAL, routeQuestion, runAnswerAgent } from '../agents/answer-agent.js';
 import { NOT_IN_MANUAL } from '../agents/method.js';
 import type { ChatModel } from '../agents/model.js';
 import { citedCodes } from '../domain/citations.js';
@@ -45,7 +45,7 @@ export async function askManual(deps: AskDeps, question: string): Promise<Answer
   const attempts: (Specialist | null)[] = routed ? [routed, null] : [null];
 
   for (const specialist of attempts) {
-    const who = specialist?.id ?? 'geral';
+    const who = specialist?.id ?? GENERAL;
     const delivered = new Map<string, Guideline>();
     const ledger = { deliver: (guidelines: Guideline[]) => guidelines.forEach((guideline) => delivered.set(guideline.code, guideline)) };
     const answer = await runAnswerAgent({ model: deps.model, specialist, search: deps.search, ledger, question }, { callbacks: [deps.tracer(who)] });
@@ -55,5 +55,5 @@ export async function askManual(deps: AskDeps, question: string): Promise<Answer
     );
     if (citations) return { answer, grounded: true, specialist: who, citations };
   }
-  return { answer: NOT_IN_MANUAL, grounded: false, specialist: routed?.id ?? 'geral', citations: [] };
+  return { answer: NOT_IN_MANUAL, grounded: false, specialist: routed?.id ?? GENERAL, citations: [] };
 }

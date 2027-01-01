@@ -60,7 +60,7 @@ function findingCard(reviewId, finding, focusClause, refreshCounts) {
   const where =
     finding.kind === 'ausencia'
       ? h('p', { class: 'where' }, 'Cláusula obrigatória ausente do contrato.')
-      : h('p', { class: 'where' }, h('button', { type: 'button', class: 'link', onclick: () => focusClause(finding.clause) }, finding.clause === 'preâmbulo' ? 'Preâmbulo' : `Cláusula ${finding.clause}`), h('q', {}, finding.excerpt));
+      : h('p', { class: 'where' }, h('button', { type: 'button', class: 'link', onclick: () => focusClause(finding.clause) }, clauseLabel(finding.clause)), h('q', {}, finding.excerpt));
 
   const card = h(
     'article',
@@ -114,6 +114,51 @@ function traceTable(events) {
   return h('div', { class: 'table-wrap' }, h('table', {}, h('thead', {}, h('tr', {}, head.map((label) => h('th', {}, label)))), h('tbody', {}, rows)));
 }
 
+const clauseLabel = (number) => (number === 'preâmbulo' ? 'Preâmbulo' : `Cláusula ${number}`);
+
+/** O contrato, cláusula a cláusula, e a função que põe uma delas em destaque. */
+function contractPane(clauses) {
+  const nodes = new Map();
+  const node = h(
+    'aside',
+    { class: 'card contract' },
+    h('h2', {}, 'Contrato'),
+    clauses.map((clause) => {
+      const section = h('section', { class: 'clause' }, h('h4', {}, clauseLabel(clause.number)), h('pre', {}, clause.text));
+      nodes.set(clause.number, section);
+      return section;
+    }),
+  );
+  const focusClause = (number) => {
+    for (const section of nodes.values()) section.classList.remove('focus');
+    nodes.get(number)?.classList.add('focus');
+    nodes.get(number)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  return { node, focusClause };
+}
+
+/** O rastro da execução, carregado só quando alguém o abre. */
+function tracePanel(id, review) {
+  const body = h('div', {});
+  const details = h(
+    'details',
+    {
+      class: 'card',
+      ontoggle: async () => {
+        if (!details.open || body.childElementCount > 0) return;
+        try {
+          replace(body, traceTable((await api.get(`/api/revisoes/${id}/rastro`)).events));
+        } catch (error) {
+          replace(body, errorBox(error));
+        }
+      },
+    },
+    h('summary', {}, `Rastro da execução · ${review.modelCalls} chamadas ao modelo · ${usd(review.costUsd)} · ${review.rejected} registro(s) reprovado(s) pela conferência`),
+    body,
+  );
+  return details;
+}
+
 export async function reviewView(id) {
   const root = h('div', {});
   let progress = null;
@@ -132,26 +177,8 @@ export async function reviewView(id) {
       return replace(root, header, progress.node);
     }
 
-    // ---- contrato, à direita
-    const clauseNodes = new Map();
-    const contract = h(
-      'aside',
-      { class: 'card contract' },
-      h('h2', {}, 'Contrato'),
-      review.clauses.map((clause) => {
-        const node = h('section', { class: 'clause' }, h('h4', {}, clause.number === 'preâmbulo' ? 'Preâmbulo' : `Cláusula ${clause.number}`), h('pre', {}, clause.text));
-        clauseNodes.set(clause.number, node);
-        return node;
-      }),
-    );
-    const focusClause = (number) => {
-      for (const node of clauseNodes.values()) node.classList.remove('focus');
-      const node = clauseNodes.get(number);
-      node?.classList.add('focus');
-      node?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    };
+    const contract = contractPane(review.clauses);
 
-    // ---- achados, à esquerda
     const counts = h('p', { class: 'meta' });
     const refreshCounts = () => {
       const total = (decision) => review.findings.filter((finding) => finding.decision === decision).length;
@@ -168,34 +195,16 @@ export async function reviewView(id) {
 
     const findings =
       review.findings.length > 0
-        ? review.findings.map((finding) => findingCard(id, finding, focusClause, refreshCounts))
+        ? review.findings.map((finding) => findingCard(id, finding, contract.focusClause, refreshCounts))
         : h('p', { class: 'empty' }, review.status === 'falhou' ? '' : 'Nenhum ponto de atenção em relação ao manual.');
-
-    const tracePanel = h('div', {});
-    const traceDetails = h(
-      'details',
-      {
-        class: 'card',
-        ontoggle: async () => {
-          if (!traceDetails.open || tracePanel.childElementCount > 0) return;
-          try {
-            replace(tracePanel, traceTable((await api.get(`/api/revisoes/${id}/rastro`)).events));
-          } catch (error) {
-            replace(tracePanel, errorBox(error));
-          }
-        },
-      },
-      h('summary', {}, `Rastro da execução · ${review.modelCalls} chamadas ao modelo · ${usd(review.costUsd)} · ${review.rejected} registro(s) reprovado(s) pela conferência`),
-      tracePanel,
-    );
 
     replace(
       root,
       header,
       notices,
       h('section', { class: 'card summary' }, h('h2', {}, 'Resumo'), h('p', {}, review.summary), h('a', { class: 'button', href: `/api/revisoes/${id}/relatorio.md`, download: `revisao-${id}.md` }, 'Exportar relatório (.md)')),
-      h('div', { class: 'review-grid' }, h('section', {}, h('h2', {}, 'Pontos de atenção'), counts, findings), contract),
-      traceDetails,
+      h('div', { class: 'review-grid' }, h('section', {}, h('h2', {}, 'Pontos de atenção'), counts, findings), contract.node),
+      tracePanel(id, review),
     );
   };
 

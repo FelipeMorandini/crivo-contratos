@@ -1,5 +1,5 @@
 import { Counter, Histogram, Registry } from 'prom-client';
-import type { TraceEvent, TraceSink } from './trace.js';
+import { TOOL, TRACE, type TraceEvent, type TraceSink } from '../domain/trace.js';
 
 /**
  * Métricas no formato Prometheus (RF-022). Um registro por aplicação, e não o global da
@@ -37,9 +37,9 @@ export class Metrics {
       this.llmDuration.observe({ agent: item.agent }, item.durationMs / 1000);
     } else if (item.kind === 'recuperacao') {
       this.searches.inc({ origin: 'inicial' });
-    } else if (item.kind === 'ferramenta' && item.name === 'buscar_no_manual') {
+    } else if (item.kind === 'ferramenta' && item.name === TOOL.search) {
       this.searches.inc({ origin: 'agente' });
-    } else if (item.kind === 'conferencia' && item.name === 'achados conferidos') {
+    } else if (item.kind === 'conferencia' && item.name === TRACE.checkedFindings) {
       this.findings.inc({ specialist: item.agent, result: 'aceito' }, Number(item.detail.aceitos ?? 0));
       this.findings.inc({ specialist: item.agent, result: 'reprovado' }, Number(item.detail.reprovados ?? 0));
     } else if (item.kind === 'erro') {

@@ -1,3 +1,4 @@
+import { TOOL, TRACE } from '../domain/trace.js';
 import type { Clause, Finding, Guideline, Specialist, Usage } from '../domain/types.js';
 import { verifyFinding } from '../review/verify.js';
 
@@ -129,9 +130,9 @@ export function diagnose(item: GoldItem, run: ContractRun, guidelines: ReadonlyM
     return `triagem: a cláusula ${item.clausula} não foi atribuída ao especialista ${specialist.id}`;
   }
   const own = run.trace.filter((row) => row.agent === specialist.id);
-  const delivered = guideline.mandatory || own.some((row) => (row.kind === 'recuperacao' || row.name === 'buscar_no_manual') && list(row.detail.diretrizes).includes(item.diretriz));
+  const delivered = guideline.mandatory || own.some((row) => (row.kind === 'recuperacao' || row.name === TOOL.search) && list(row.detail.diretrizes).includes(item.diretriz));
   if (!delivered) return `recuperação: a diretriz ${item.diretriz} não foi entregue ao especialista ${specialist.id}`;
-  const rejection = own.find((row) => row.name === 'achado reprovado' && row.detail.diretriz === item.diretriz);
+  const rejection = own.find((row) => row.name === TRACE.rejectedFinding && row.detail.diretriz === item.diretriz);
   if (rejection) return `conferência: registro reprovado (${String(rejection.detail.motivo)})`;
   return `especialista: ${specialist.id} recebeu a cláusula e a diretriz e não registrou`;
 }

@@ -27,7 +27,7 @@ const ALLOWED: Record<string, string[]> = {
   contracts: ['domain'],
   knowledge: ['domain'],
   observability: ['domain'],
-  storage: ['domain', 'observability'],
+  storage: ['domain'],
   agents: ['domain', 'knowledge'],
   review: ['domain', 'agents', 'knowledge', 'observability'],
   consult: ['domain', 'agents', 'knowledge', 'observability'],
@@ -88,7 +88,8 @@ describe('arquitetura', () => {
 
   it('só o registro de evidências chama a conferência, e só ele alimenta a lista de achados aceitos (princípio 1)', () => {
     const callers = sources.filter(({ path, content }) => path !== 'review/verify.ts' && /\bverifyFinding\(/.test(content)).map(({ path }) => path);
-    assert.deepEqual(callers, ['review/ledger.ts']);
+    // A avaliação confere de novo, de fora do pipeline (CS-2). Dentro dele, só o registro de evidências.
+    assert.deepEqual(callers.sort(), ['evaluation/score.ts', 'review/ledger.ts']);
     const ledger = sources.find(({ path }) => path === 'review/ledger.ts')?.content ?? '';
     assert.equal(ledger.match(/this\.accepted\.push\(/g)?.length, 1, 'um único ponto acrescenta achados aceitos');
     assert.ok(ledger.indexOf('verifyFinding(') < ledger.indexOf('this.accepted.push('), 'a conferência vem antes do aceite');

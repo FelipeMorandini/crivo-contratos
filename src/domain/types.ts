@@ -53,16 +53,6 @@ export interface Clause {
 export const PARTIES = ['contratante', 'contratada'] as const;
 export type Party = (typeof PARTIES)[number];
 
-export interface Contract {
-  id: string;
-  name: string;
-  /** A parte que o escritório representa. */
-  party: Party;
-  text: string;
-  clauses: Clause[];
-  createdAt: string;
-}
-
 export const FINDING_KINDS = ['desvio', 'ausencia'] as const;
 export type FindingKind = (typeof FINDING_KINDS)[number];
 

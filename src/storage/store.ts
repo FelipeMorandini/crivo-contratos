@@ -2,7 +2,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { DECISIONS, type Clause, type Decision, type Finding, type Guideline, type Party, type ReviewStatus, type Severity, type Usage } from '../domain/types.js';
-import type { TraceEvent, TraceSink } from '../observability/trace.js';
+import type { TraceEvent, TraceSink } from '../domain/trace.js';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS reviews (
